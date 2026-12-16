@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>東京・草津・橫濱 冬日玩樂行程（12/24–12/31）</title>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1E293B;
+      --slate-900: #0F172A;
+      --rose-50: #FFF1F2;
+      --rose-100: #FFE4E6;
+      --rose-200: #FECDD3;
+      --rose-500: #F43F5E;
+      --rose-600: #E11D48;
+      --rose-700: #BE123C;
+      --amber-50: #FFFBEB;
+      --amber-100: #FEF3C7;
+      --amber-200: #FDE68A;
+      --amber-500: #F59E0B;
+      --amber-700: #B45309;
+      --emerald-50: #ECFDF5;
+      --emerald-100: #D1FAE5;
+      --emerald-200: #A7F3D0;
+      --emerald-500: #10B981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --sky-50: #F0F9FF;
+      --sky-100: #E0F2FE;
+      --sky-200: #BAE6FD;
+      --sky-300: #7DD3FC;
+      --sky-500: #0EA5E9;
+      --sky-700: #0369A1;
+      --violet-50: #F5F3FF;
+      --violet-100: #EDE9FE;
+      --violet-200: #DDD6FE;
+      --violet-500: #8B5CF6;
+      --violet-700: #6D28D9;
+      --indigo-50: #EEF2FF;
+      --indigo-200: #C7D2FE;
+      --indigo-700: #4338CA;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--bg); color: var(--slate-800); }
+    body { background: var(--bg); color: var(--slate-800); font-family: var(--font-sans); line-height: 1.6; font-size: 14px; }
+    a { text-decoration: none; color: inherit; }
+
+    .page-wrap { max-width: 1024px; margin: 0 auto; padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
+
+    /* Hero */
+    .hero { background: var(--surface); border: 1px solid var(--slate-200); border-radius: 24px; box-shadow: var(--shadow-sm); overflow: hidden; }
+    .hero-bar { height: 8px; width: 100%; background: linear-gradient(90deg, #FB7185, #FBBF24, #38BDF8); }
+    .hero-body { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--rose-50); color: var(--rose-600); border: 1px solid var(--rose-200); margin-bottom: 8px; }
+    .hero h1 { font-size: clamp(22px, 4vw, 30px); font-weight: 800; color: var(--slate-900); line-height: 1.25; }
+    .hero-sub { font-size: 13px; color: var(--slate-500); margin-top: 4px; }
+    .print-btn { border: 1px solid var(--slate-200); background: var(--slate-100); color: var(--slate-700); font-size: 12px; font-weight: 700; padding: 8px 16px; border-radius: 999px; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+    .print-btn:hover { background: var(--slate-200); }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .summary-card { border-radius: 16px; padding: 14px; font-size: 12px; line-height: 1.6; border: 1px solid; transition: transform 0.15s, box-shadow 0.15s; }
+    .summary-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .summary-card.sky { background: #F0F9FF; border-color: var(--sky-200); }
+    .summary-card.amber { background: #FFFBEB; border-color: var(--amber-200); }
+    .summary-card.emerald { background: #ECFDF5; border-color: var(--emerald-200); }
+    .summary-card.rose { background: #FFF1F2; border-color: var(--rose-200); }
+    .summary-label { font-weight: 700; margin-bottom: 4px; }
+    .summary-card.sky .summary-label { color: var(--sky-700); }
+    .summary-card.amber .summary-label { color: var(--amber-700); }
+    .summary-card.emerald .summary-label { color: var(--emerald-700); }
+    .summary-card.rose .summary-label { color: var(--rose-700); }
+    .summary-card strong { color: var(--slate-900); }
+
+    /* Sticky Nav */
+    .nav-wrap { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); padding: 10px 0; border-bottom: 1px solid var(--slate-200); }
+    .tabs { display: flex; align-items: center; gap: 8px; overflow-x: auto; white-space: nowrap; padding-bottom: 2px; }
+    .tab-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; font-family: inherit; transition: all 0.15s; flex-shrink: 0; background: var(--slate-100); color: var(--slate-600); }
+    .tab-btn:hover { background: var(--slate-200); }
+    .tab-btn.active { background: var(--rose-500); color: #FFFFFF; box-shadow: var(--shadow-sm); }
+    .tab-badge { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: #FFFFFF; color: var(--slate-700); border: 1px solid var(--slate-200); }
+    .tab-btn.active .tab-badge { background: rgba(255, 255, 255, 0.25); color: #FFFFFF; border-color: transparent; }
+
+    /* View Panels */
+    .view-panel { display: flex; flex-direction: column; gap: 16px; }
+    .view-panel.hidden { display: none; }
+
+    /* Controls */
+    .controls-card { background: var(--surface); border: 1px solid var(--slate-200); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px; }
+    .day-chips { display: flex; gap: 8px; overflow-x: auto; white-space: nowrap; padding-bottom: 4px; }
+    .day-chip { flex-shrink: 0; text-align: left; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--slate-200); cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    .day-chip-top { font-size: 12px; font-weight: 700; }
+    .day-chip-sub { font-size: 12px; opacity: 0.8; }
+
+    .chip-all-idle { background: var(--slate-50); color: var(--slate-700); }
+    .chip-all-active { background: var(--slate-900); color: #FFFFFF; border-color: var(--slate-900); box-shadow: var(--shadow-sm); }
+    .chip-rose-idle { background: var(--rose-50); color: var(--slate-700); border-color: var(--rose-200); }
+    .chip-rose-active { background: var(--rose-500); color: #FFFFFF; border-color: var(--rose-500); box-shadow: var(--shadow-sm); }
+    .chip-amber-idle { background: var(--amber-50); color: var(--slate-700); border-color: var(--amber-200); }
+    .chip-amber-active { background: var(--amber-500); color: #FFFFFF; border-color: var(--amber-500); box-shadow: var(--shadow-sm); }
+    .chip-violet-idle { background: var(--violet-50); color: var(--slate-700); border-color: var(--violet-200); }
+    .chip-violet-active { background: var(--violet-500); color: #FFFFFF; border-color: var(--violet-500); box-shadow: var(--shadow-sm); }
+    .chip-sky-idle { background: var(--sky-50); color: var(--slate-700); border-color: var(--sky-200); }
+    .chip-sky-active { background: var(--sky-500); color: #FFFFFF; border-color: var(--sky-500); box-shadow: var(--shadow-sm); }
+
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--slate-100); }
+    .filter-row.no-border { padding-top: 0; border-top: none; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-pill { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; border: 1px solid var(--slate-200); transition: all 0.15s; }
+    .pill-all-idle { background: var(--slate-100); color: var(--slate-600); }
+    .pill-all-active { background: var(--slate-900); color: #FFFFFF; border-color: var(--slate-900); }
+    .pill-confirmed-idle { background: var(--emerald-50); color: var(--emerald-700); border-color: var(--emerald-200); }
+    .pill-confirmed-active { background: var(--emerald-500); color: #FFFFFF; border-color: var(--emerald-500); }
+    .pill-pending-idle { background: var(--rose-50); color: var(--rose-700); border-color: var(--rose-200); }
+    .pill-pending-active { background: var(--rose-500); color: #FFFFFF; border-color: var(--rose-500); }
+    .pill-flex-idle, .pill-included-idle { background: var(--amber-50); color: var(--amber-700); border-color: var(--amber-200); }
+    .pill-flex-active, .pill-included-active { background: var(--amber-500); color: #FFFFFF; border-color: var(--amber-500); }
+    .result-hint { font-size: 12px; font-weight: 500; color: var(--slate-500); }
+
+    /* Day Sections */
+    .day-card { background: var(--surface); border: 1px solid var(--slate-200); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
+    .day-header { padding: 14px 20px; border-bottom: 1px solid var(--slate-100); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .day-header.rose { background: linear-gradient(90deg, #FFF1F2, #FDF2F8, #FFFFFF); border-color: var(--rose-100); }
+    .day-header.amber { background: linear-gradient(90deg, #FFFBEB, #FFF7ED, #FFFFFF); border-color: var(--amber-100); }
+    .day-header.violet { background: linear-gradient(90deg, #F5F3FF, #FAF5FF, #FFFFFF); border-color: var(--violet-100); }
+    .day-header.sky { background: linear-gradient(90deg, #F0F9FF, #ECFEFF, #FFFFFF); border-color: var(--sky-100); }
+
+    .day-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .day-badge { padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; color: #FFFFFF; }
+    .day-badge.rose { background: var(--rose-500); }
+    .day-badge.amber { background: var(--amber-500); }
+    .day-badge.violet { background: var(--violet-500); }
+    .day-badge.sky { background: var(--sky-500); }
+    .day-date { font-size: 17px; font-weight: 800; color: var(--slate-900); }
+    .day-theme { font-size: 13px; font-weight: 500; color: var(--slate-600); }
+
+    .day-stay { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #FFFFFF; border: 1px solid; }
+    .day-stay.rose { color: var(--rose-700); border-color: var(--rose-200); }
+    .day-stay.amber { color: var(--amber-700); border-color: var(--amber-200); }
+    .day-stay.violet { color: var(--violet-700); border-color: var(--violet-200); }
+    .day-stay.sky { color: var(--sky-700); border-color: var(--sky-200); }
+
+    /* Timeline */
+    .timeline { padding: 4px 20px; }
+    .timeline-item { display: grid; grid-template-columns: 138px 18px 1fr; gap: 12px; padding: 14px 0; }
+    .timeline-item + .timeline-item { border-top: 1px solid var(--slate-100); }
+    .time-col { text-align: right; padding-top: 2px; }
+    .time-badge { display: inline-block; padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; border: 1px solid; }
+    .time-confirmed { background: var(--emerald-50); color: var(--emerald-700); border-color: var(--emerald-200); }
+    .time-pending { background: var(--rose-50); color: var(--rose-700); border-color: var(--rose-200); }
+    .time-flex { background: var(--amber-50); color: var(--amber-700); border-color: var(--amber-200); }
+    .time-normal { background: var(--sky-50); color: var(--sky-700); border-color: var(--sky-200); }
+
+    .dot-col { display: flex; justify-content: center; padding-top: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-confirmed { background: var(--emerald-500); box-shadow: 0 0 0 4px var(--emerald-100); }
+    .dot-pending { background: var(--rose-500); box-shadow: 0 0 0 4px var(--rose-100); }
+    .dot-flex { background: var(--amber-500); box-shadow: 0 0 0 4px var(--amber-100); }
+    .dot-normal { background: var(--sky-500); box-shadow: 0 0 0 4px var(--sky-100); }
+
+    .content-col { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .item-title { font-size: 15px; font-weight: 700; color: var(--slate-900); }
+    .meta-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .map-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--sky-50); color: var(--sky-700); border: 1px solid var(--sky-200); transition: all 0.15s; }
+    .map-pill:hover { background: var(--sky-100); border-color: var(--sky-300); }
+    .trans-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; background: #FFFFFF; color: var(--slate-600); border: 1px solid var(--slate-200); }
+    .status-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid; }
+    .status-confirmed { background: var(--emerald-50); color: var(--emerald-700); border-color: var(--emerald-200); }
+    .status-pending { background: var(--rose-50); color: var(--rose-700); border-color: var(--rose-200); }
+    .status-flex { background: var(--amber-50); color: var(--amber-700); border-color: var(--amber-200); }
+    .item-note { font-size: 13px; color: var(--slate-600); line-height: 1.6; }
+
+    /* Dining */
+    .dining-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .dining-card { background: var(--surface); border: 1px solid var(--slate-200); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; transition: transform 0.15s, box-shadow 0.15s; }
+    .dining-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .dining-card.confirmed { border-left: 4px solid var(--emerald-500); }
+    .dining-card.included { border-left: 4px solid var(--amber-500); }
+    .dining-card.pending { border-left: 4px solid var(--rose-500); }
+    .dining-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .dining-date { padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; background: var(--sky-50); color: var(--sky-700); border: 1px solid var(--sky-200); }
+    .dining-venue { font-size: 16px; font-weight: 800; color: var(--slate-900); }
+    .dining-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .meal-pill { padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--slate-100); color: var(--slate-700); }
+    .cuisine-pill { padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--slate-50); color: var(--slate-600); border: 1px solid var(--slate-200); }
+    .dining-note { font-size: 12px; color: var(--slate-600); line-height: 1.6; padding-top: 10px; margin-top: auto; border-top: 1px solid var(--slate-100); }
+
+    /* Logistics */
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .info-card { background: var(--surface); border: 1px solid var(--slate-200); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px; }
+    .info-card h2 { font-size: 16px; font-weight: 700; color: var(--slate-900); }
+    .flight-box { border-radius: 12px; padding: 14px; border: 1px solid; display: flex; flex-direction: column; gap: 6px; }
+    .flight-box.out { background: #F0F9FF; border-color: var(--sky-200); }
+    .flight-box.back { background: var(--indigo-50); border-color: var(--indigo-200); }
+    .flight-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--slate-900); }
+    .flight-time { padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #FFFFFF; border: 1px solid var(--slate-200); }
+    .flight-box p { font-size: 12px; color: var(--slate-600); line-height: 1.6; }
+
+    .stay-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+    .stay-box { border-radius: 12px; padding: 8px 6px; text-align: center; border: 1px solid; display: block; transition: background 0.15s; }
+    .stay-box.rose { background: var(--rose-50); border-color: var(--rose-200); color: var(--rose-600); }
+    .stay-box.rose:hover { background: var(--rose-100); }
+    .stay-box.amber { background: var(--amber-50); border-color: var(--amber-200); color: var(--amber-700); }
+    .stay-box.amber:hover { background: var(--amber-100); }
+    .stay-box.violet { background: var(--violet-50); border-color: var(--violet-200); color: var(--violet-700); }
+    .stay-box.violet:hover { background: var(--violet-100); }
+    .stay-box.sky { background: var(--sky-50); border-color: var(--sky-200); color: var(--sky-700); }
+    .stay-box.sky:hover { background: var(--sky-100); }
+    .stay-date { font-size: 12px; font-weight: 600; }
+    .stay-name { font-size: 12px; font-weight: 700; color: var(--slate-800); margin-top: 2px; }
+
+    .bullet-list { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--slate-600); line-height: 1.6; }
+    .bullet-list strong { color: var(--slate-900); }
+
+    .raw-card { background: var(--surface); border: 1px solid var(--slate-200); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
+    .raw-toggle { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 20px; background: var(--slate-50); border: none; border-bottom: 1px solid var(--slate-200); cursor: pointer; font-family: inherit; text-align: left; }
+    .raw-toggle:hover { background: var(--slate-100); }
+    .raw-toggle-title { font-size: 14px; font-weight: 700; color: var(--slate-900); }
+    .raw-toggle-badge { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #FFFFFF; color: var(--slate-700); border: 1px solid var(--slate-200); }
+    .raw-body { overflow-x: auto; }
+    .raw-body.hidden { display: none; }
+    table.ref-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.ref-table th, table.ref-table td { padding: 10px 16px; border-bottom: 1px solid var(--slate-100); text-align: left; vertical-align: top; }
+    table.ref-table th { background: var(--slate-100); color: var(--slate-700); font-weight: 700; }
+    table.ref-table td:first-child { width: 48px; color: var(--slate-400); font-weight: 700; }
+    table.ref-table td:nth-child(2) { width: 165px; font-weight: 700; color: var(--slate-900); }
+    table.ref-table td:nth-child(3) { color: var(--slate-600); }
+
+    /* Checklist */
+    .checklist-card { background: var(--surface); border: 1px solid var(--slate-200); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 14px; }
+    .checklist-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .checklist-top h2 { font-size: 16px; font-weight: 700; color: var(--slate-900); }
+    .checklist-sub { font-size: 12px; color: var(--slate-500); margin-top: 2px; }
+    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--slate-100); border: 1px solid var(--slate-200); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #34D399, #14B8A6); transition: width 0.25s ease; }
+    .checklist-list { display: flex; flex-direction: column; gap: 10px; }
+    .check-row { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border-radius: 12px; border: 1px solid var(--slate-200); background: var(--slate-50); cursor: pointer; transition: all 0.15s; }
+    .check-row:hover { background: #FFFFFF; border-color: var(--rose-300, #FDA4AF); }
+    .check-row.done { background: var(--emerald-50); border-color: var(--emerald-200); }
+    .check-row input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--emerald-600); cursor: pointer; flex-shrink: 0; }
+    .check-title { font-size: 14px; font-weight: 700; color: var(--slate-900); }
+    .check-row.done .check-title { text-decoration: line-through; color: var(--slate-400); }
+    .check-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--slate-500); }
+    .check-day { padding: 2px 8px; border-radius: 6px; background: #FFFFFF; border: 1px solid var(--slate-200); font-weight: 700; color: var(--slate-700); }
+
+    .empty-state { background: var(--surface); border: 1px dashed var(--slate-300); border-radius: 16px; padding: 32px; text-align: center; font-size: 14px; color: var(--slate-500); }
+    .footer-note { text-align: center; font-size: 12px; color: var(--slate-400); padding-top: 8px; }
+
+    @media (max-width: 900px) {
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dining-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+      .stay-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .summary-grid, .dining-grid { grid-template-columns: 1fr; }
+      .stay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline { padding: 4px 16px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 6px; }
+      .time-col { text-align: left; }
+      .dot-col { display: none; }
+      .hero-body { padding: 16px; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .view-panel.hidden { display: flex !important; margin-bottom: 24px; }
+      .raw-body.hidden { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-bar"></div>
+      <div class="hero-body">
+        <div class="hero-top">
+          <div>
+            <div class="eyebrow">🎄 2026 WINTER TRIP · 12/24 – 12/31 · 8天7夜</div>
+            <h1>東京・草津・橫濱 冬日玩樂行程 ✈️</h1>
+            <p class="hero-sub">2026/12/12 更新｜已訂餐廳標示固定時間，其餘時段為暫定估算</p>
+          </div>
+          <button type="button" onclick="window.print()" class="print-btn no-print">🖨️ 列印 / PDF</button>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-card sky">
+            <div class="summary-label">✈️ 航班資訊｜星宇航空</div>
+            <div>去程 <strong>12/24 15:00–19:00</strong>（台灣→成田）<br />回程 <strong>12/31 20:10–23:20</strong>（成田→台灣）</div>
+          </div>
+          <div class="summary-card amber">
+            <div class="summary-label">🏨 7晚住宿分布</div>
+            <div><strong>Remm 六本木</strong>（12/24–25、27–28，共4晚）<br /><strong>草津溫泉旅館</strong>（12/26）→ <strong>橫濱 OMO7</strong>（12/29–30）</div>
+          </div>
+          <div class="summary-card emerald">
+            <div class="summary-label">🍽️ 已訂位餐廳（3間）</div>
+            <div>12/25 20:30 <strong>SUKIYAKI 六松</strong><br />12/27 20:00 <strong>新宿熱情荷爾蒙</strong>（想改19:00）<br />12/28 17:00 <strong>TORI TOKYO EBISU</strong></div>
+          </div>
+          <div class="summary-card rose">
+            <div class="summary-label">✨ 行程亮點節奏</div>
+            <div>Day1–2 六本木聖誕燈飾・豪德寺還願<br />Day3–4 朋友自駕草津｜Day5 中目黑・惠比壽<br />Day6–8 東京車站・橫濱港區跨年前返台</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Tabs -->
+    <nav class="nav-wrap no-print" aria-label="主導覽">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="itinerary" class="tab-btn active">
+          🗓️ 每日行程 <span class="tab-badge">8天</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="dining" class="tab-btn">
+          🍴 餐廳＆咖啡 <span class="tab-badge">12</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="logistics" class="tab-btn">
+          🚆 交通＆住宿 <span class="tab-badge">24項</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="checklist" class="tab-btn">
+          ✅ 待確認清單 <span id="checklistBadge" class="tab-badge">13待辦</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- VIEW 1: DAILY ITINERARY -->
+    <section id="view-itinerary" class="view-panel">
+      <div class="controls-card no-print">
+        <div id="dayChips" class="day-chips"></div>
+        <div class="filter-row">
+          <div id="itineraryFilterPills" class="filter-pills">
+            <button type="button" data-filter="all" class="filter-pill pill-all-active">全部時段 (36)</button>
+            <button type="button" data-filter="confirmed" class="filter-pill pill-confirmed-idle">✓ 已訂位</button>
+            <button type="button" data-filter="pending" class="filter-pill pill-pending-idle">! 待確認・待補</button>
+            <button type="button" data-filter="flex" class="filter-pill pill-flex-idle">◎ 彈性備案</button>
+          </div>
+          <span id="itineraryCountHint" class="result-hint">顯示全部 8 天共 36 筆行程</span>
+        </div>
+      </div>
+      <div id="itineraryContainer" style="display:flex;flex-direction:column;gap:16px;"></div>
+    </section>
+
+    <!-- VIEW 2: DINING & CAFE -->
+    <section id="view-dining" class="view-panel hidden">
+      <div class="controls-card no-print">
+        <div class="filter-row no-border">
+          <div id="diningFilterPills" class="filter-pills">
+            <button type="button" data-filter="all" class="filter-pill pill-all-active">全部 (12)</button>
+            <button type="button" data-filter="confirmed" class="filter-pill pill-confirmed-idle">✓ 已訂位 (3)</button>
+            <button type="button" data-filter="included" class="filter-pill pill-included-idle">♨️ 住宿包含 (1)</button>
+            <button type="button" data-filter="pending" class="filter-pill pill-pending-idle">未訂・待定／候選 (8)</button>
+          </div>
+          <span id="diningCountHint" class="result-hint">依日期排序顯示 12 筆餐飲安排</span>
+        </div>
+      </div>
+      <div id="diningContainer" class="dining-grid"></div>
+    </section>
+
+    <!-- VIEW 3: LOGISTICS & ACCOMMODATION -->
+    <section id="view-logistics" class="view-panel hidden">
+      <div class="two-col">
+        <div class="info-card">
+          <h2>✈️ 星宇航空來回航班（各地當地時間）</h2>
+          <div class="flight-box out">
+            <div class="flight-head">
+              <span>去程｜12/24（四）台灣 → 成田機場</span>
+              <span class="flight-time" style="color:var(--sky-700);border-color:var(--sky-200);">15:00 – 19:00</span>
+            </div>
+            <p>抵達後以順利入境、前往飯店為主。暫選 N’EX 到東京站，再搭計程車至 Remm 六本木（依出關後班次決定，預估 21:30–22:15 抵達）。</p>
+          </div>
+          <div class="flight-box back">
+            <div class="flight-head">
+              <span>回程｜12/31（四）成田機場 → 台灣</span>
+              <span class="flight-time" style="color:var(--indigo-700);border-color:var(--indigo-200);">20:10 – 23:20</span>
+            </div>
+            <p>14:00–14:30 由橫濱取行李出發，預留年末交通及機場報到時間，建議約 17:00 前後抵達成田機場（N’EX 列首選，班次待核對）。</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h2>🏨 7 晚住宿分布與行李提醒</h2>
+          <div class="stay-grid">
+            <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%AC%E3%83%A0%E5%85%AD%E6%9C%AC%E6%9C%A8" target="_blank" rel="noopener noreferrer" class="stay-box rose">
+              <div class="stay-date">12/24</div><div class="stay-name">Remm ↗</div>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%AC%E3%83%A0%E5%85%AD%E6%9C%AC%E6%9C%A8" target="_blank" rel="noopener noreferrer" class="stay-box rose">
+              <div class="stay-date">12/25</div><div class="stay-name">Remm ↗</div>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E8%8D%89%E6%B4%A5%E6%B8%A9%E6%B3%89" target="_blank" rel="noopener noreferrer" class="stay-box amber">
+              <div class="stay-date">12/26</div><div class="stay-name">草津旅館 ↗</div>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%AC%E3%83%A0%E5%85%AD%E6%9C%AC%E6%9C%A8" target="_blank" rel="noopener noreferrer" class="stay-box rose">
+              <div class="stay-date">12/27</div><div class="stay-name">Remm ↗</div>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%AC%E3%83%A0%E5%85%AD%E6%9C%AC%E6%9C%A8" target="_blank" rel="noopener noreferrer" class="stay-box violet">
+              <div class="stay-date">12/28</div><div class="stay-name">Remm ↗</div>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=OMO7%E6%A8%AA%E6%B5%9C%20%E9%96%A2%E5%86%85" target="_blank" rel="noopener noreferrer" class="stay-box sky">
+              <div class="stay-date">12/29</div><div class="stay-name">OMO7 ↗</div>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=OMO7%E6%A8%AA%E6%B5%9C%20%E9%96%A2%E5%86%85" target="_blank" rel="noopener noreferrer" class="stay-box sky">
+              <div class="stay-date">12/30</div><div class="stay-name">OMO7 ↗</div>
+            </a>
+          </div>
+          <ul class="bullet-list">
+            <li><strong>12/26 草津外宿行李：</strong>大件行李是否能隔夜寄放 Remm 六本木需先確認；草津旅館名稱、晚餐時間與退房時間待補。</li>
+            <li><strong>12/29 換宿橫濱：</strong>Remm 退房帶行李至東京車站寄放（方式待確認），逛完取行李搭 JR 前往關內，希望 15:00 天亮前抵達 OMO7 拍照。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h2>🚆 交通銜接重點</h2>
+          <ul class="bullet-list">
+            <li><strong>成田 → 六本木（12/24）：</strong>暫選 N’EX 到東京站＋計程車至 Remm，依出關及接車時間調整。</li>
+            <li><strong>東京 ↔ 草津（12/26–27）：</strong>日本朋友自駕，去程順路可停八ッ場休息（不特地繞路）；回程約 13:00–13:30 出發，預留塞車緩衝。</li>
+            <li><strong>東京站 → 關內 OMO7（12/29）：</strong>JR 加轉乘約 45–60 分鐘估算，另留東京站取行李及步行時間。</li>
+            <li><strong>橫濱 → 成田機場（12/31）：</strong>N’EX 列首選，實際班次待核對；目標 17:00 抵達。</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h2>📌 特別注意與「不排清單」</h2>
+          <ul class="bullet-list">
+            <li><strong>休館／結束提醒：</strong>山手西洋館 12/29–1/3 休館（12/30 以公共街道賞外觀為主，部分庭園也可能關閉）；紅磚倉庫聖誕市集已結束；12/29 不排聖誕市集。</li>
+            <li><strong>明確不排項目：</strong>12/24 不排上野燒肉；12/27 不排 montbell；不排下北澤、銀座；12/29 以東京車站為主。</li>
+            <li><strong>時間取捨原則：</strong>12/29 極味屋若 15:00 才吃將難兼顧天亮拍 OMO7，午餐需提早（候位過久再取捨）；東京鐵塔（Shiba Park Area 4）暫放 12/27 晚餐後彈性。</li>
+            <li><strong>OMO7 頂樓：</strong>暫排 12/29 19:30–20:30；露台至 23:00、飲品至 22:00，入住時再確認。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="raw-card">
+        <button id="toggleRawTable" type="button" aria-expanded="true" class="raw-toggle">
+          <span class="raw-toggle-title">📋 工作表「交通＆待確認」完整 24 項對照表</span>
+          <span id="toggleRawLabel" class="raw-toggle-badge">收合 ▲</span>
+        </button>
+        <div id="rawTableBody" class="raw-body">
+          <table class="ref-table">
+            <thead>
+              <tr><th>#</th><th>項目</th><th>內容</th></tr>
+            </thead>
+            <tbody id="rawLogisticsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CHECKLIST -->
+    <section id="view-checklist" class="view-panel hidden">
+      <div class="checklist-card">
+        <div class="checklist-top">
+          <div>
+            <h2>✅ 出發前待確認／待補事項</h2>
+            <p id="checklistProgressText" class="checklist-sub">已完成 0 / 13 項（勾選狀態會自動儲存在此瀏覽器）</p>
+          </div>
+          <button id="resetChecklistBtn" type="button" class="filter-pill pill-all-idle no-print">重設全部勾選</button>
+        </div>
+        <div class="progress-track">
+          <div id="checklistProgressBar" class="progress-fill"></div>
+        </div>
+        <div id="checklistContainer" class="checklist-list"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      東京・草津・橫濱 8天7夜冬日行程｜資料依據：2026/12/12 版行程試算表（36 筆每日行程、12 筆餐飲＆咖啡、24 筆交通＆待確認）
+    </footer>
+  </div>
+
+  <script>
+    const DAYS_META = [
+      { day: 1, date: "12/24（四）", title: "抵達東京・入住六本木", area: "成田機場 → 六本木", stay: "夜宿：Remm 六本木", theme: "rose", emoji: "🎄" },
+      { day: 2, date: "12/25（五）", title: "豪德寺還願・六本木＆麻布台聖誕・六松壽喜燒", area: "豪德寺／六本木／麻布台", stay: "夜宿：Remm 六本木", theme: "rose", emoji: "🎄" },
+      { day: 3, date: "12/26（六）", title: "朋友自駕前往草津溫泉・湯畑・湯揉", area: "東京 → 草津溫泉", stay: "夜宿：草津溫泉旅館", theme: "amber", emoji: "♨️" },
+      { day: 4, date: "12/27（日）", title: "草津早晨・返抵東京・新宿熱情荷爾蒙", area: "草津 → 新宿／芝公園", stay: "夜宿：Remm 六本木", theme: "amber", emoji: "♨️" },
+      { day: 5, date: "12/28（一）", title: "中目黑・代官山蔦屋・惠比壽燒鳥＆水晶吊燈", area: "中目黑／代官山／惠比壽", stay: "夜宿：Remm 六本木", theme: "violet", emoji: "☕️" },
+      { day: 6, date: "12/29（二）", title: "東京車站・極味屋・入住橫濱 OMO7", area: "東京車站 → 橫濱關內", stay: "夜宿：橫濱 OMO7", theme: "sky", emoji: "⚓️" },
+      { day: 7, date: "12/30（三）", title: "山手洋房街・元町中華街・港邊夕景＆餐酒館", area: "山手／元町／橫濱港", stay: "夜宿：橫濱 OMO7", theme: "sky", emoji: "⚓️" },
+      { day: 8, date: "12/31（四）", title: "日本大通散步・前往成田・返抵台灣", area: "橫濱關內 → 成田機場", stay: "返抵台灣（23:20）", theme: "sky", emoji: "✈️" }
+    ];
+
+    const ITINERARY_ROWS = [
+      { index: 1, day: 1, dateLabel: "12/24（四）Day1", time: "15:00–19:00", title: "台灣 → 東京", location: "成田機場", transport: "星宇航空", note: "抵達後以順利入境、前往飯店為主", status: "normal", maps: [{ label: "成田機場", query: "成田国際空港" }] },
+      { index: 2, day: 1, dateLabel: "12/24（四）Day1", time: "出關後", title: "成田 → 六本木／Remm入住", location: "六本木", transport: "N’EX＋東京站計程車（暫定）", note: "依出關及接車時間調整，預估21:30–22:15抵達", status: "flex", maps: [{ label: "Remm 六本木", query: "レム六本木" }] },
+      { index: 3, day: 1, dateLabel: "12/24（四）Day1", time: "入住後", title: "附近吃拉麵、回飯店休息", location: "六本木飯店周邊", transport: "步行", note: "竹虎或AFURI為候選，依抵達時間選擇", status: "flex", maps: [{ label: "竹虎 六本木", query: "麺匠 竹虎 六本木店" }, { label: "AFURI 六本木", query: "AFURI 六本木" }] },
+
+      { index: 4, day: 2, dateLabel: "12/25（五）Day2", time: "約08:00", title: "六本木出發前往豪德寺", location: "六本木 → 豪德寺", transport: "電車＋步行", note: "暫定提早出門還願", status: "flex", maps: [{ label: "豪德寺", query: "豪徳寺" }] },
+      { index: 5, day: 2, dateLabel: "12/25（五）Day2", time: "上午", title: "豪德寺還願、返回六本木", location: "豪德寺／六本木", transport: "電車＋步行", note: "上午不加其他遠程景點", status: "normal", maps: [{ label: "豪德寺", query: "豪徳寺" }] },
+      { index: 6, day: 2, dateLabel: "12/25（五）Day2", time: "中午～下午", title: "午餐、六本木聖誕市集", location: "Roppongi Hills", transport: "步行", note: "午餐未定，市集小食與熱飲可彈性安排", status: "flex", maps: [{ label: "Roppongi Hills", query: "六本木ヒルズ" }] },
+      { index: 7, day: 2, dateLabel: "12/25（五）Day2", time: "下午", title: "麻布台之丘聖誕活動", location: "麻布台", transport: "步行／地鐵", note: "與六本木市集擇重點，視體力調整", status: "flex", maps: [{ label: "麻布台之丘", query: "麻布台ヒルズ" }] },
+      { index: 8, day: 2, dateLabel: "12/25（五）Day2", time: "傍晚～晚餐前", title: "六本木櫸坂燈飾、散步", location: "六本木", transport: "步行", note: "東京鐵塔改列27日晚餐後彈性行程", status: "normal", maps: [{ label: "六本木櫸坂", query: "六本木けやき坂通り" }] },
+      { index: 9, day: 2, dateLabel: "12/25（五）Day2", time: "20:30（已訂）", title: "SUKIYAKI 六松壽喜燒", location: "六本木", transport: "步行／計程車", note: "目標20:15到店；原Shabuzen訂位已取消", status: "confirmed", maps: [{ label: "SUKIYAKI 六松", query: "SUKIYAKI 六松 六本木" }] },
+      { index: 10, day: 2, dateLabel: "12/25（五）Day2", time: "晚餐後", title: "回Remm休息／附近酒吧", location: "六本木", transport: "步行", note: "酒吧彈性安排，隔天與朋友出發草津", status: "flex", maps: [{ label: "Remm 六本木", query: "レム六本木" }] },
+
+      { index: 11, day: 3, dateLabel: "12/26（六）Day3", time: "上午（待定）", title: "與日本朋友自駕前往草津", location: "東京 → 草津", transport: "朋友開車", note: "會合時間待確認；順路可停八ッ場休息，不特地繞路", status: "pending", maps: [{ label: "八ッ場道の駅", query: "道の駅 八ッ場ふるさと館" }, { label: "草津溫泉", query: "草津温泉" }] },
+      { index: 12, day: 3, dateLabel: "12/26（六）Day3", time: "中午～下午", title: "午餐、湯畑及溫泉街、湯揉表演", location: "草津溫泉／熱乃湯", transport: "步行", note: "暫排16:00表演，場次再確認；來不及改27日上午", status: "pending", maps: [{ label: "草津湯畑", query: "草津温泉 湯畑" }, { label: "熱乃湯", query: "熱乃湯 草津温泉" }] },
+      { index: 13, day: 3, dateLabel: "12/26（六）Day3", time: "入住後～晚上", title: "旅館晚餐、休息、湯畑夜景", location: "草津溫泉旅館", transport: "步行", note: "住宿已含旅館晚餐；旅館名稱與供餐時間待補", status: "pending", maps: [{ label: "草津溫泉湯畑", query: "草津温泉 湯畑" }] },
+
+      { index: 14, day: 4, dateLabel: "12/27（日）Day4", time: "上午", title: "旅館早餐、溫泉街散步／湯揉表演", location: "草津溫泉", transport: "步行", note: "若前一天已看表演，改散步、咖啡；退房時間依旅館", status: "flex", maps: [{ label: "草津溫泉街", query: "草津温泉 湯畑" }] },
+      { index: 15, day: 4, dateLabel: "12/27（日）Day4", time: "午餐後約13:00", title: "草津出發，慢慢返回東京", location: "草津 → 東京", transport: "朋友開車", note: "約13:00–13:30暫定；途中休息，預留塞車緩衝", status: "flex", maps: [{ label: "草津溫泉", query: "草津温泉" }, { label: "Remm 六本木", query: "レム六本木" }] },
+      { index: 16, day: 4, dateLabel: "12/27（日）Day4", time: "20:00（已訂）", title: "新宿熱情荷爾蒙；飯後拍鐵塔可選", location: "新宿／芝公園4號地", transport: "電車／計程車", note: "想提早至19:00，尚未改訂。朋友可能同行；不排montbell", status: "confirmed", maps: [{ label: "新宿熱情荷爾蒙", query: "新宿 情熱ホルモン" }, { label: "芝公園4號地", query: "芝公園 4号地" }] },
+
+      { index: 17, day: 5, dateLabel: "12/28（一）Day5", time: "上午", title: "睡飽、早餐、慢慢準備出門", location: "Remm六本木", transport: "—", note: "豪德寺已移至25日上午", status: "normal", maps: [{ label: "Remm 六本木", query: "レム六本木" }] },
+      { index: 18, day: 5, dateLabel: "12/28（一）Day5", time: "約12:00–13:30", title: "中目黑午餐、目黑川散步", location: "中目黑", transport: "電車＋步行", note: "咖啡店及午餐未定，可彈性短逛", status: "flex", maps: [{ label: "中目黑／目黑川", query: "中目黒 目黒川" }] },
+      { index: 19, day: 5, dateLabel: "12/28（一）Day5", time: "13:30–15:30", title: "代官山蔦屋書店、選物與咖啡", location: "代官山", transport: "步行／電車", note: "與中目黑可擇一重點逛，不排太滿", status: "flex", maps: [{ label: "代官山蔦屋書店", query: "代官山 蔦屋書店" }] },
+      { index: 20, day: 5, dateLabel: "12/28（一）Day5", time: "15:30–16:45", title: "前往惠比壽、附近散步與候餐", location: "惠比壽", transport: "步行／電車", note: "預留前往餐廳的時間，地址待補", status: "pending", maps: [{ label: "惠比壽", query: "恵比寿駅" }] },
+      { index: 21, day: 5, dateLabel: "12/28（一）Day5", time: "17:00（已訂）", title: "TORI TOKYO EBISU晚餐", location: "惠比壽", transport: "步行", note: "已訂17:00；用餐結束時間依套餐", status: "confirmed", maps: [{ label: "TORI TOKYO EBISU", query: "TORI TOKYO EBISU 恵比寿" }] },
+      { index: 22, day: 5, dateLabel: "12/28（一）Day5", time: "晚餐後", title: "惠比壽花園廣場看燈、回六本木", location: "惠比壽／六本木", transport: "步行／地鐵", note: "欣賞Baccarat水晶吊燈，住宿Remm六本木", status: "normal", maps: [{ label: "惠比壽花園廣場", query: "恵比寿ガーデンプレイス" }] },
+
+      { index: 23, day: 6, dateLabel: "12/29（二）Day6", time: "上午", title: "Remm退房 → 東京車站", location: "東京車站", transport: "地鐵／計程車", note: "帶行李到東京站寄放，方式待確認", status: "pending", maps: [{ label: "東京車站", query: "東京駅" }] },
+      { index: 24, day: 6, dateLabel: "12/29（二）Day6", time: "上午～午餐", title: "東京車站、KITTE、極味屋午餐", location: "東京／丸之內", transport: "步行", note: "為天亮抵達OMO7，午餐需較原想15:00提前，時間待定", status: "pending", maps: [{ label: "KITTE 丸之內", query: "KITTE 丸の内" }, { label: "極味屋 東京車站", query: "極味や 東京駅店" }] },
+      { index: 25, day: 6, dateLabel: "12/29（二）Day6", time: "約13:30–17:00", title: "前往橫濱、OMO7入住及白天拍照", location: "關內／OMO7／BASEGATE", transport: "JR＋步行", note: "暫定15:00到飯店；排隊與交通若延誤需取捨", status: "flex", maps: [{ label: "OMO7 橫濱", query: "OMO7横浜 関内" }, { label: "BASEGATE 橫濱關內", query: "BASEGATE横浜関内" }] },
+      { index: 26, day: 6, dateLabel: "12/29（二）Day6", time: "17:30後", title: "晚餐、飯店頂樓、外出酒吧可選", location: "OMO7／關內周邊", transport: "步行", note: "19:30–20:30頂樓暫定；21:00後有精神再外出喝一杯", status: "flex", maps: [{ label: "OMO7 橫濱", query: "OMO7横浜 関内" }] },
+
+      { index: 27, day: 7, dateLabel: "12/30（三）Day7", time: "10:00–12:00", title: "山手洋房街、港見丘公園方向", location: "山手", transport: "電車／計程車＋步行", note: "西洋館12/29–1/3休館，以公共街道賞外觀為主", status: "normal", maps: [{ label: "山手洋房街", query: "山手西洋館" }, { label: "港見丘公園", query: "港の見える丘公園" }] },
+      { index: 28, day: 7, dateLabel: "12/30（三）Day7", time: "12:00–13:00", title: "元町散步、選店午餐", location: "元町", transport: "步行", note: "依胃口可留到中華街吃午餐", status: "flex", maps: [{ label: "橫濱元町", query: "横浜元町ショッピングストリート" }] },
+      { index: 29, day: 7, dateLabel: "12/30（三）Day7", time: "13:00–14:30", title: "橫濱中華街、午餐或小食", location: "橫濱中華街", transport: "步行", note: "避免吃太飽，晚上保留餐酒館", status: "flex", maps: [{ label: "橫濱中華街", query: "横浜中華街" }] },
+      { index: 30, day: 7, dateLabel: "12/30（三）Day7", time: "14:30–16:30", title: "山下公園、港邊散步與咖啡", location: "橫濱港", transport: "步行", note: "大棧橋視體力再加", status: "flex", maps: [{ label: "山下公園", query: "山下公園" }, { label: "大棧橋", query: "横浜港大さん橋国際客船ターミナル" }] },
+      { index: 31, day: 7, dateLabel: "12/30（三）Day7", time: "傍晚（彈性）", title: "紅磚倉庫、港灣夕景", location: "紅磚倉庫／港未來", transport: "步行／車", note: "有餘裕再去；聖誕市集已結束", status: "flex", maps: [{ label: "橫濱紅磚倉庫", query: "横浜赤レンガ倉庫" }] },
+      { index: 32, day: 7, dateLabel: "12/30（三）Day7", time: "晚上（時間待定）", title: "先生想去的餐酒館＋酒吧", location: "橫濱", transport: "依店址安排", note: "店名、地址與訂位狀態待補", status: "pending", maps: [{ label: "橫濱關內", query: "関内駅 横浜" }] },
+
+      { index: 33, day: 8, dateLabel: "12/31（四）Day8", time: "上午～12:30", title: "退房寄行李、日本大通散步", location: "關內／日本大通", transport: "步行", note: "建築外觀、咖啡，避免跑太遠", status: "normal", maps: [{ label: "日本大通", query: "日本大通り 横浜" }] },
+      { index: 34, day: 8, dateLabel: "12/31（四）Day8", time: "12:30–13:30", title: "午餐、回飯店取行李", location: "橫濱", transport: "步行", note: "預留前往車站時間", status: "normal", maps: [{ label: "OMO7 橫濱", query: "OMO7横浜 関内" }] },
+      { index: 35, day: 8, dateLabel: "12/31（四）Day8", time: "約14:00–17:00", title: "橫濱 → 成田機場", location: "成田機場", transport: "N’EX等方案待確認", note: "14:00–14:30出發，目標17:00抵達，班次待核對", status: "pending", maps: [{ label: "橫濱站", query: "横浜駅" }, { label: "成田機場", query: "成田国際空港" }] },
+      { index: 36, day: 8, dateLabel: "12/31（四）Day8", time: "20:10–23:20", title: "東京 → 台灣", location: "成田機場", transport: "星宇航空", note: "建議約17:00前後抵達機場", status: "normal", maps: [{ label: "成田機場", query: "成田国際空港" }] }
+    ];
+
+    const DINING_ROWS = [
+      { index: 7, sortKey: "12/24-1", meal: "晚餐／宵夜", date: "12/24", cuisine: "拉麵", venue: "竹虎／六本木", note: "入住放行李後簡單吃、休息，未訂位", status: "pending", statusText: "候選・未訂位", mapQuery: "麺匠 竹虎 六本木店" },
+      { index: 10, sortKey: "12/24-2", meal: "拉麵備案", date: "12/24", cuisine: "柚子鹽拉麵", venue: "AFURI／六本木", note: "依抵達時間與當天營業選擇", status: "pending", statusText: "備案", mapQuery: "AFURI 六本木" },
+      { index: 1, sortKey: "12/25-1", meal: "聖誕晚餐", date: "12/25 20:30", cuisine: "壽喜燒", venue: "SUKIYAKI 六松／六本木", note: "已訂20:30，原Shabuzen已取消", status: "confirmed", statusText: "已訂位 20:30", mapQuery: "SUKIYAKI 六松 六本木" },
+      { index: 8, sortKey: "12/26-1", meal: "晚餐", date: "12/26", cuisine: "旅館料理", venue: "草津住宿旅館", note: "住宿已含晚餐，供餐時間待旅館確認", status: "included", statusText: "住宿已含・時間待補", mapQuery: "草津温泉" },
+      { index: 9, sortKey: "12/27-1", meal: "晚餐", date: "12/27 20:00", cuisine: "內臟燒肉", venue: "新宿熱情荷爾蒙", note: "目前已訂20:00，想改19:00但尚未改訂；朋友可能同行", status: "confirmed", statusText: "已訂 20:00（想改19:00）", mapQuery: "新宿 情熱ホルモン" },
+      { index: 3, sortKey: "12/28-1", meal: "午餐／咖啡", date: "12/28", cuisine: "午餐、咖啡與甜點", venue: "中目黑／代官山", note: "店家未定，視散步進度安排", status: "pending", statusText: "店家未定", mapQuery: "中目黒 代官山" },
+      { index: 2, sortKey: "12/28-2", meal: "晚餐", date: "12/28 17:00", cuisine: "燒鳥", venue: "TORI TOKYO EBISU／惠比壽", note: "已訂17:00，地址及套餐依確認信", status: "confirmed", statusText: "已訂位 17:00", mapQuery: "TORI TOKYO EBISU 恵比寿" },
+      { index: 4, sortKey: "12/29-1", meal: "午餐", date: "12/29", cuisine: "漢堡排", venue: "極味屋／東京車站", note: "原想15:00後，為天亮拍飯店改以較早午餐為方向，尚未定時間", status: "pending", statusText: "時間未定（排隊店）", mapQuery: "極味や 東京駅店" },
+      { index: 11, sortKey: "12/29-2", meal: "晚餐／頂樓", date: "12/29", cuisine: "晚餐、飲品", venue: "OMO7／附近", note: "晚餐未定，暫排19:30–20:30頂樓，之後可外出酒吧", status: "pending", statusText: "晚餐未定", mapQuery: "OMO7横浜 関内" },
+      { index: 5, sortKey: "12/30-1", meal: "午餐", date: "12/30", cuisine: "中華料理等", venue: "元町／橫濱中華街", note: "店家未定，依胃口選擇", status: "pending", statusText: "店家未定", mapQuery: "横浜中華街" },
+      { index: 6, sortKey: "12/30-2", meal: "晚餐／酒吧", date: "12/30", cuisine: "餐酒館、酒吧", venue: "橫濱", note: "先生想去的店，店名與訂位待補", status: "pending", statusText: "店名・訂位待補", mapQuery: "横浜 関内" },
+      { index: 12, sortKey: "12/31-1", meal: "午餐", date: "12/31", cuisine: "料理待選", venue: "關內／飯店周邊", note: "午餐後取行李，往成田機場", status: "pending", statusText: "料理待選", mapQuery: "関内駅 横浜" }
+    ];
+
+    const LOGISTICS_ROWS = [
+      { index: 1, item: "去程航班", detail: "12/24星宇15:00–19:00，台灣 → 成田；各地當地時間" },
+      { index: 2, item: "回程航班", detail: "12/31星宇20:10–23:20，成田 → 台灣；各地當地時間" },
+      { index: 3, item: "成田 → 六本木", detail: "暫選N’EX到東京站，再搭計程車至Remm；依出關後班次決定" },
+      { index: 4, item: "橫濱 → 成田", detail: "N’EX列首選，實際班次待核對；目標17:00抵達機場" },
+      { index: 5, item: "12/29行李", detail: "六本木退房帶行李至東京站寄放；逛完取行李往橫濱" },
+      { index: 6, item: "東京站 → 關內", detail: "JR加轉乘約45–60分鐘估算，另留取行李及步行時間" },
+      { index: 7, item: "12/25安排", detail: "約08:00出發豪德寺；下午市集、傍晚燈飾，20:30六松已訂" },
+      { index: 8, item: "12/26–27草津", detail: "朋友自駕、住一晚，已含旅館晚餐；旅館名稱與會合時間待補" },
+      { index: 9, item: "12/28已訂位", detail: "TORI TOKYO EBISU 17:00；白天中目黑／代官山，晚餐後惠比壽花園廣場" },
+      { index: 10, item: "橫濱住宿", detail: "OMO7：12/29、30兩晚，12/31退房；29日希望天亮拍飯店" },
+      { index: 11, item: "12/31機場", detail: "約14:00–14:30取行李出發，預留年末交通及機場報到時間" },
+      { index: 12, item: "六本木住宿", detail: "Remm：12/24、25、27、28四晚；12/26草津外宿，12/29退房" },
+      { index: 13, item: "草津住宿與行李", detail: "12/26大件行李是否能隔夜寄放Remm需確認；旅館晚餐時間待補" },
+      { index: 14, item: "草津湯揉表演", detail: "暫排12/26 16:00；場次及購票方式待核對，來不及改27日上午" },
+      { index: 15, item: "12/27晚餐", detail: "新宿熱情荷爾蒙目前20:00已訂；希望改19:00，未改訂前以20:00為準" },
+      { index: 16, item: "東京鐵塔拍照", detail: "暫放27日晚餐後，Shiba Park Area 4；視回程時間與體力決定" },
+      { index: 17, item: "時間使用方式", detail: "2026/12/12更新。已訂餐廳標示固定時間，其餘時段為暫定估算" },
+      { index: 18, item: "山手洋房街", detail: "12/30以洋房街散步為主；西洋館12/29–1/3休館，部分庭園也可能關閉" },
+      { index: 19, item: "第一晚晚餐", detail: "先到六本木放行李，附近吃拉麵後休息；不排上野燒肉" },
+      { index: 20, item: "OMO7頂樓", detail: "暫排29日19:30–20:30；露台至23:00、飲品至22:00，入住時再確認" },
+      { index: 21, item: "29日午餐取捨", detail: "極味屋若15:00才吃，難兼顧15:00到OMO7；午餐提早，候位過久再取捨" },
+      { index: 22, item: "30日晚餐待補", detail: "先生想去的餐酒館與酒吧：店名、地址、訂位時間待補" },
+      { index: 23, item: "購物與備案", detail: "27日不排montbell；下北澤、銀座不排，29日以東京車站為主" },
+      { index: 24, item: "年底營業確認", detail: "市集、燈飾、餐廳與酒吧年底營業再核對，29日不安排聖誕市集" }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: "c1", day: "12/24・全行程", title: "核對年底期間市集、燈飾、餐廳與酒吧營業時間", detail: "包含 12/24 晚上六本木竹虎／AFURI 拉麵營業狀況" },
+      { id: "c2", day: "12/26", title: "補齊草津溫泉旅館名稱、供餐時間及退房時間", detail: "住宿已含旅館晚餐，需確認實際晚餐與退房時間" },
+      { id: "c3", day: "12/26", title: "確認 12/26 與日本朋友自駕出發的會合時間", detail: "上午從東京出發往草津，順路可停八ッ場休息" },
+      { id: "c4", day: "12/26", title: "確認 12/26 大件行李是否可隔夜寄放 Remm 六本木", detail: "12/26 外宿草津一晚，12/27 返回續住 Remm" },
+      { id: "c5", day: "12/26–27", title: "核對草津熱乃湯「湯揉表演」場次與購票方式", detail: "暫排 12/26 16:00，若來不及則改 12/27 上午" },
+      { id: "c6", day: "12/27", title: "確認「新宿熱情荷爾蒙」是否改訂至 19:00（目前維持 20:00 已訂）", detail: "並確認日本朋友是否同行及飯後芝公園 4 號地拍鐵塔體力" },
+      { id: "c7", day: "12/28", title: "補齊 TORI TOKYO EBISU 餐廳地址與確認信套餐時間", detail: "17:00 已訂，15:30–16:45 先前往惠比壽周邊候餐" },
+      { id: "c8", day: "12/28", title: "挑選中目黑／代官山午餐與咖啡店家（彈性）", detail: "兩區可擇一重點逛，避免排太滿" },
+      { id: "c9", day: "12/29", title: "確認 12/29 東京車站行李寄放方式", detail: "上午 Remm 退房後帶行李至東京站寄放，逛完再取往橫濱" },
+      { id: "c10", day: "12/29", title: "確認極味屋午餐時間安排", detail: "需較原想 15:00 提前，以兼顧 15:00 天亮抵達 OMO7 拍照；候位過久需取捨" },
+      { id: "c11", day: "12/29", title: "入住時確認橫濱 OMO7 頂樓開放時間", detail: "暫排 19:30–20:30（露台至 23:00、飲品至 22:00）" },
+      { id: "c12", day: "12/30", title: "補齊先生想去的橫濱餐酒館＋酒吧資訊", detail: "需確認店名、地址與訂位狀態，安排於 12/30 晚上" },
+      { id: "c13", day: "12/31", title: "核對 12/31 橫濱 → 成田機場 N’EX 實際班次", detail: "預計 14:00–14:30 出發，目標 17:00 前後抵達機場" }
+    ];
+
+    const STORAGE_KEY = "japan_trip_2026_checklist_v1";
+    let selectedDay = "all";
+    let itineraryFilter = "all";
+    let diningFilter = "all";
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function mapsUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function getTransportIcon(transport) {
+      if (!transport || transport === "—") return "";
+      if (transport.includes("航空")) return "✈️";
+      if (transport.includes("開車")) return "🚗";
+      if (transport.includes("計程車") && !transport.includes("電車") && !transport.includes("地鐵")) return "🚕";
+      if (transport.includes("電車") || transport.includes("地鐵") || transport.includes("JR") || transport.includes("N’EX")) return "🚆";
+      if (transport.includes("步行")) return "🚶";
+      return "🧭";
+    }
+
+    function getStatusBadge(status) {
+      if (status === "confirmed") return '<span class="status-pill status-confirmed">✓ 已訂位</span>';
+      if (status === "pending") return '<span class="status-pill status-pending">! 待確認／待補</span>';
+      if (status === "flex") return '<span class="status-pill status-flex">◎ 彈性／暫定</span>';
+      return "";
+    }
+
+    function renderDayChips() {
+      const container = document.getElementById("dayChips");
+      const allChip = `
+        <button type="button" data-day="all" class="day-chip ${selectedDay === "all" ? "chip-all-active" : "chip-all-idle"}">
+          <div class="day-chip-top">🌈 全部 8 天</div>
+          <div class="day-chip-sub">12/24 – 12/31</div>
+        </button>
+      `;
+
+      const chips = DAYS_META.map(d => {
+        const cls = selectedDay === d.day ? `chip-${d.theme}-active` : `chip-${d.theme}-idle`;
+        return `
+          <button type="button" data-day="${d.day}" class="day-chip ${cls}">
+            <div class="day-chip-top">${d.emoji} Day ${d.day} · ${escapeHtml(d.date.slice(0, 5))}</div>
+            <div class="day-chip-sub">${escapeHtml(d.area)}</div>
+          </button>
+        `;
+      }).join("");
+
+      container.innerHTML = allChip + chips;
+      container.querySelectorAll(".day-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-day");
+          selectedDay = val === "all" ? "all" : Number(val);
+          renderDayChips();
+          renderItinerary();
+        });
+      });
+    }
+
+    function renderItinerary() {
+      const container = document.getElementById("itineraryContainer");
+      const hint = document.getElementById("itineraryCountHint");
+
+      const daysToShow = selectedDay === "all" ? DAYS_META : DAYS_META.filter(d => d.day === selectedDay);
+      let totalShown = 0;
+
+      const sectionsHtml = daysToShow.map(meta => {
+        const rows = ITINERARY_ROWS.filter(r => {
+          if (r.day !== meta.day) return false;
+          if (itineraryFilter === "all") return true;
+          return r.status === itineraryFilter;
+        });
+
+        if (rows.length === 0) return "";
+        totalShown += rows.length;
+
+        const itemsHtml = rows.map(row => {
+          const icon = getTransportIcon(row.transport);
+          const timeClass = `time-${row.status}`;
+          const dotClass = `dot-${row.status}`;
+          const mapPills = (row.maps || []).map(m => `
+            <a href="${mapsUrl(m.query)}" target="_blank" rel="noopener noreferrer" class="map-pill">
+              📍 ${escapeHtml(m.label)} <span aria-hidden="true">↗</span>
+            </a>
+          `).join("");
+
+          return `
+            <div class="timeline-item">
+              <div class="time-col">
+                <span class="time-badge ${timeClass}">${escapeHtml(row.time)}</span>
+              </div>
+              <div class="dot-col">
+                <span class="dot ${dotClass}"></span>
+              </div>
+              <div class="content-col">
+                <h3 class="item-title">${escapeHtml(row.title)}</h3>
+                <div class="meta-tags">
+                  ${mapPills}
+                  ${row.transport && row.transport !== "—" ? `<span class="trans-pill">${icon} ${escapeHtml(row.transport)}</span>` : ""}
+                  ${getStatusBadge(row.status)}
+                </div>
+                <p class="item-note">${escapeHtml(row.note)}</p>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="day-card">
+            <header class="day-header ${meta.theme}">
+              <div class="day-title-group">
+                <span class="day-badge ${meta.theme}">${meta.emoji} DAY ${meta.day}</span>
+                <h2 class="day-date">${escapeHtml(meta.date)}</h2>
+                <span class="day-theme">${escapeHtml(meta.title)}</span>
+              </div>
+              <span class="day-stay ${meta.theme}">🏨 ${escapeHtml(meta.stay)}</span>
+            </header>
+            <div class="timeline">
+              ${itemsHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (totalShown === 0) {
+        container.innerHTML = '<div class="empty-state">目前篩選條件下沒有符合的行程項目，請切換其他天數或狀態。</div>';
+      } else {
+        container.innerHTML = sectionsHtml;
+      }
+
+      const dayText = selectedDay === "all" ? "全部 8 天" : `Day ${selectedDay}`;
+      hint.textContent = `顯示 ${dayText} 共 ${totalShown} 筆行程`;
+    }
+
+    function renderDining() {
+      const container = document.getElementById("diningContainer");
+      const hint = document.getElementById("diningCountHint");
+
+      const rows = DINING_ROWS.filter(r => diningFilter === "all" || r.status === diningFilter);
+
+      container.innerHTML = rows.map(r => {
+        const statusBadge = r.status === "confirmed"
+          ? `<span class="status-pill status-confirmed">✓ ${escapeHtml(r.statusText)}</span>`
+          : (r.status === "included"
+            ? `<span class="status-pill status-flex">♨️ ${escapeHtml(r.statusText)}</span>`
+            : `<span class="status-pill status-pending">${escapeHtml(r.statusText)}</span>`);
+
+        return `
+          <article class="dining-card ${r.status}">
+            <div class="dining-top">
+              <span class="dining-date">${escapeHtml(r.date)}</span>
+              ${statusBadge}
+            </div>
+            <h3 class="dining-venue">${escapeHtml(r.venue)}</h3>
+            <div class="dining-pills">
+              <span class="meal-pill">${escapeHtml(r.meal)}</span>
+              <span class="cuisine-pill">${escapeHtml(r.cuisine)}</span>
+              <a href="${mapsUrl(r.mapQuery)}" target="_blank" rel="noopener noreferrer" class="map-pill">
+                📍 Google Maps <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p class="dining-note">${escapeHtml(r.note)}</p>
+          </article>
+        `;
+      }).join("");
+
+      hint.textContent = `依日期排序顯示 ${rows.length} 筆餐飲安排`;
+    }
+
+    function renderLogisticsTable() {
+      const tbody = document.getElementById("rawLogisticsTbody");
+      tbody.innerHTML = LOGISTICS_ROWS.map(r => `
+        <tr>
+          <td>${r.index}</td>
+          <td>${escapeHtml(r.item)}</td>
+          <td>${escapeHtml(r.detail)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function loadChecklistState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveChecklistState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklistContainer");
+      const progressText = document.getElementById("checklistProgressText");
+      const progressBar = document.getElementById("checklistProgressBar");
+      const badge = document.getElementById("checklistBadge");
+      const state = loadChecklistState();
+
+      let doneCount = 0;
+      container.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const checked = Boolean(state[item.id]);
+        if (checked) doneCount += 1;
+        return `
+          <label for="chk-${item.id}" class="check-row ${checked ? "done" : ""}">
+            <input type="checkbox" id="chk-${item.id}" data-id="${item.id}" ${checked ? "checked" : ""} />
+            <div>
+              <div class="check-title">${escapeHtml(item.title)}</div>
+              <div class="check-meta">
+                <span class="check-day">${escapeHtml(item.day)}</span>
+                <span>${escapeHtml(item.detail)}</span>
+              </div>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      const total = CHECKLIST_ITEMS.length;
+      const pct = Math.round((doneCount / total) * 100);
+      progressText.textContent = `已完成 ${doneCount} / ${total} 項（勾選狀態會自動儲存在此瀏覽器）`;
+      progressBar.style.width = `${pct}%`;
+      badge.textContent = `${total - doneCount}待辦`;
+
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener("change", () => {
+          const nextState = loadChecklistState();
+          nextState[cb.getAttribute("data-id")] = cb.checked;
+          saveChecklistState(nextState);
+          renderChecklist();
+        });
+      });
+    }
+
+    function updatePillGroup(selector, activeVal) {
+      document.querySelectorAll(selector).forEach(btn => {
+        const val = btn.getAttribute("data-filter");
+        const isActive = val === activeVal;
+        btn.className = `filter-pill pill-${val}-${isActive ? "active" : "idle"}`;
+      });
+    }
+
+    function setupTabs() {
+      const buttons = document.querySelectorAll(".tab-btn");
+      const panels = {
+        itinerary: document.getElementById("view-itinerary"),
+        dining: document.getElementById("view-dining"),
+        logistics: document.getElementById("view-logistics"),
+        checklist: document.getElementById("view-checklist")
+      };
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          buttons.forEach(b => {
+            const active = b === btn;
+            b.setAttribute("aria-selected", active ? "true" : "false");
+            b.classList.toggle("active", active);
+          });
+          Object.keys(panels).forEach(key => {
+            panels[key].classList.toggle("hidden", key !== target);
+          });
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function setupFilters() {
+      document.querySelectorAll("#itineraryFilterPills .filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          itineraryFilter = btn.getAttribute("data-filter");
+          updateFilterPills("#itineraryFilterPills .filter-pill", itineraryFilter);
+          renderItinerary();
+        });
+      });
+
+      document.querySelectorAll("#diningFilterPills .filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          diningFilter = btn.getAttribute("data-filter");
+          updateFilterPills("#diningFilterPills .filter-pill", diningFilter);
+          renderDining();
+        });
+      });
+
+      const toggleRaw = document.getElementById("toggleRawTable");
+      const rawBody = document.getElementById("rawTableBody");
+      const rawLabel = document.getElementById("toggleRawLabel");
+      toggleRaw.addEventListener("click", () => {
+        const hidden = rawBody.classList.toggle("hidden");
+        rawLabel.textContent = hidden ? "展開 ▼" : "收合 ▲";
+        toggleRaw.setAttribute("aria-expanded", hidden ? "false" : "true");
+      });
+
+      document.getElementById("resetChecklistBtn").addEventListener("click", () => {
+        saveChecklistState({});
+        renderChecklist();
+      });
+    }
+
+    function updateFilterPills(selector, activeVal) {
+      updatePillGroup(selector, activeVal);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setupTabs();
+      setupFilters();
+      renderDayChips();
+      renderItinerary();
+      renderDining();
+      renderLogisticsTable();
+      renderChecklist();
+    });
+  </script>
+</body>
+</html>
