@@ -192,6 +192,10 @@
     .dining-card.confirmed { border-left: 4px solid var(--emerald-500); }
     .dining-card.included { border-left: 4px solid var(--amber-500); }
     .dining-card.pending { border-left: 4px solid var(--rose-500); }
+    .dining-card.candidate { border-left: 4px solid var(--sky-500); }
+    .status-candidate { background: var(--sky-50); color: var(--sky-700); border-color: var(--sky-200); }
+    .candidate-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+    .candidate-section-title { font-size: 16px; font-weight: 800; color: var(--slate-900); display: inline-flex; align-items: center; gap: 8px; }
     .dining-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .dining-date { padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; background: var(--sky-50); color: var(--sky-700); border: 1px solid var(--sky-200); }
     .dining-venue { font-size: 16px; font-weight: 800; color: var(--slate-900); }
@@ -305,7 +309,7 @@
           </div>
           <div class="summary-card amber">
             <div class="summary-label">🏨 7晚住宿分布</div>
-            <div><strong>Remm 六本木</strong>（12/24–25、27–28，共4晚）<br /><strong>草津溫泉旅館</strong>（12/26）→ <strong>橫濱 OMO7</strong>（12/29–30）</div>
+            <div><strong>Remm 六本木</strong>（12/24–25、27–28，共4晚）<br /><strong>草津舘</strong>（12/26）→ <strong>橫濱 OMO7</strong>（12/29–30）</div>
           </div>
           <div class="summary-card emerald">
             <div class="summary-label">🍽️ 已訂位餐廳（3間）</div>
@@ -326,7 +330,7 @@
           🗓️ 每日行程 <span class="tab-badge">8天</span>
         </button>
         <button type="button" role="tab" aria-selected="false" data-tab="dining" class="tab-btn">
-          🍴 餐廳＆咖啡 <span class="tab-badge">12</span>
+          🍴 餐廳＆咖啡 <span id="diningTabBadge" class="tab-badge">13</span>
         </button>
         <button type="button" role="tab" aria-selected="false" data-tab="logistics" class="tab-btn">
           🚆 交通＆住宿 <span class="tab-badge">24項</span>
@@ -368,6 +372,13 @@
         </div>
       </div>
       <div id="diningContainer" class="dining-grid"></div>
+      <div id="yokohamaCandidatesSection" style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
+        <div class="candidate-section-head">
+          <h2 class="candidate-section-title">⚓️ 橫濱待選名單 <span id="yokohamaCandidatesBadge" class="tab-badge">1 間</span></h2>
+          <span class="result-hint">12/29–12/31 橫濱餐飲候選口袋名單</span>
+        </div>
+        <div id="yokohamaCandidatesContainer" class="dining-grid"></div>
+      </div>
     </section>
 
     <!-- VIEW 3: LOGISTICS & ACCOMMODATION -->
@@ -400,8 +411,8 @@
             <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%AC%E3%83%A0%E5%85%AD%E6%9C%AC%E6%9C%A8" target="_blank" rel="noopener noreferrer" class="stay-box rose">
               <div class="stay-date">12/25</div><div class="stay-name">Remm ↗</div>
             </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=%E8%8D%89%E6%B4%A5%E6%B8%A9%E6%B3%89" target="_blank" rel="noopener noreferrer" class="stay-box amber">
-              <div class="stay-date">12/26</div><div class="stay-name">草津旅館 ↗</div>
+            <a href="https://maps.app.goo.gl/4uNVkCBp1XP8mEYo7?g_st=ic" target="_blank" rel="noopener noreferrer" class="stay-box amber">
+              <div class="stay-date">12/26</div><div class="stay-name">草津舘 ↗</div>
             </a>
             <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%AC%E3%83%A0%E5%85%AD%E6%9C%AC%E6%9C%A8" target="_blank" rel="noopener noreferrer" class="stay-box rose">
               <div class="stay-date">12/27</div><div class="stay-name">Remm ↗</div>
@@ -417,7 +428,7 @@
             </a>
           </div>
           <ul class="bullet-list">
-            <li><strong>12/26 草津外宿行李：</strong>大件行李是否能隔夜寄放 Remm 六本木需先確認；草津旅館名稱、晚餐時間與退房時間待補。</li>
+            <li><strong>12/26 草津外宿行李：</strong>大件行李是否能隔夜寄放 Remm 六本木需先確認；草津住宿為<strong>草津舘（草津館）</strong>，位於湯畑正前方，官網標準為入住 14:00–17:00、晚餐 18:00、早餐 08:00、退房 10:00（免費停車，退房後可停至 12:00）。</li>
             <li><strong>12/29 換宿橫濱：</strong>Remm 退房帶行李至東京車站寄放（方式待確認），逛完取行李搭 JR 前往關內，希望 15:00 天亮前抵達 OMO7 拍照。</li>
           </ul>
         </div>
@@ -487,7 +498,7 @@
     const DAYS_META = [
       { day: 1, date: "12/24（四）", title: "抵達東京・入住六本木", area: "成田機場 → 六本木", stay: "夜宿：Remm 六本木", theme: "rose", emoji: "🎄" },
       { day: 2, date: "12/25（五）", title: "豪德寺還願・六本木＆麻布台聖誕・六松壽喜燒", area: "豪德寺／六本木／麻布台", stay: "夜宿：Remm 六本木", theme: "rose", emoji: "🎄" },
-      { day: 3, date: "12/26（六）", title: "朋友自駕前往草津溫泉・湯畑・湯揉", area: "東京 → 草津溫泉", stay: "夜宿：草津溫泉旅館", theme: "amber", emoji: "♨️" },
+      { day: 3, date: "12/26（六）", title: "朋友自駕前往草津溫泉・湯畑・湯揉", area: "東京 → 草津溫泉", stay: "夜宿：草津舘（草津館）", theme: "amber", emoji: "♨️" },
       { day: 4, date: "12/27（日）", title: "草津早晨・返抵東京・新宿熱情荷爾蒙", area: "草津 → 新宿／芝公園", stay: "夜宿：Remm 六本木", theme: "amber", emoji: "♨️" },
       { day: 5, date: "12/28（一）", title: "中目黑・代官山蔦屋・惠比壽燒鳥＆水晶吊燈", area: "中目黑／代官山／惠比壽", stay: "夜宿：Remm 六本木", theme: "violet", emoji: "☕️" },
       { day: 6, date: "12/29（二）", title: "東京車站・極味屋・入住橫濱 OMO7", area: "東京車站 → 橫濱關內", stay: "夜宿：橫濱 OMO7", theme: "sky", emoji: "⚓️" },
@@ -510,9 +521,9 @@
 
       { index: 11, day: 3, dateLabel: "12/26（六）Day3", time: "上午（待定）", title: "與日本朋友自駕前往草津", location: "東京 → 草津", transport: "朋友開車", note: "會合時間待確認；順路可停八ッ場休息，不特地繞路", status: "pending", maps: [{ label: "八ッ場道の駅", query: "道の駅 八ッ場ふるさと館" }, { label: "草津溫泉", query: "草津温泉" }] },
       { index: 12, day: 3, dateLabel: "12/26（六）Day3", time: "中午～下午", title: "午餐、湯畑及溫泉街、湯揉表演", location: "草津溫泉／熱乃湯", transport: "步行", note: "暫排16:00表演，場次再確認；來不及改27日上午", status: "pending", maps: [{ label: "草津湯畑", query: "草津温泉 湯畑" }, { label: "熱乃湯", query: "熱乃湯 草津温泉" }] },
-      { index: 13, day: 3, dateLabel: "12/26（六）Day3", time: "入住後～晚上", title: "旅館晚餐、休息、湯畑夜景", location: "草津溫泉旅館", transport: "步行", note: "住宿已含旅館晚餐；旅館名稱與供餐時間待補", status: "pending", maps: [{ label: "草津溫泉湯畑", query: "草津温泉 湯畑" }] },
+      { index: 13, day: 3, dateLabel: "12/26（六）Day3", time: "入住後～晚上", title: "草津舘晚餐、休息、湯畑夜景", location: "草津舘（湯畑正前方）", transport: "步行", note: "住宿已含晚餐（官網 18:00 開餐，依實際方案再確認）；館內有自家源泉「若乃湯」與白旗源泉；免費停車（開至玄關卸行李由工作人員代停）", status: "flex", maps: [{ label: "草津舘", query: "草津館 群馬県吾妻郡草津町草津419", url: "https://maps.app.goo.gl/4uNVkCBp1XP8mEYo7?g_st=ic" }, { label: "草津溫泉湯畑", query: "草津温泉 湯畑" }] },
 
-      { index: 14, day: 4, dateLabel: "12/27（日）Day4", time: "上午", title: "旅館早餐、溫泉街散步／湯揉表演", location: "草津溫泉", transport: "步行", note: "若前一天已看表演，改散步、咖啡；退房時間依旅館", status: "flex", maps: [{ label: "草津溫泉街", query: "草津温泉 湯畑" }] },
+      { index: 14, day: 4, dateLabel: "12/27（日）Day4", time: "上午", title: "草津舘早餐、溫泉街散步／湯揉表演", location: "草津溫泉", transport: "步行", note: "官網早餐 08:00、退房 10:00（退房後可寄行李、免費停車至 12:00）；若前一天已看表演，改散步、咖啡", status: "flex", maps: [{ label: "草津舘", query: "草津館 群馬県吾妻郡草津町草津419", url: "https://maps.app.goo.gl/4uNVkCBp1XP8mEYo7?g_st=ic" }, { label: "草津溫泉街", query: "草津温泉 湯畑" }] },
       { index: 15, day: 4, dateLabel: "12/27（日）Day4", time: "午餐後約13:00", title: "草津出發，慢慢返回東京", location: "草津 → 東京", transport: "朋友開車", note: "約13:00–13:30暫定；途中休息，預留塞車緩衝", status: "flex", maps: [{ label: "草津溫泉", query: "草津温泉" }, { label: "Remm 六本木", query: "レム六本木" }] },
       { index: 16, day: 4, dateLabel: "12/27（日）Day4", time: "20:00（已訂）", title: "新宿熱情荷爾蒙；飯後拍鐵塔可選", location: "新宿／芝公園4號地", transport: "電車／計程車", note: "想提早至19:00，尚未改訂。朋友可能同行；不排montbell", status: "confirmed", maps: [{ label: "新宿熱情荷爾蒙", query: "新宿 情熱ホルモン" }, { label: "芝公園4號地", query: "芝公園 4号地" }] },
 
@@ -545,7 +556,7 @@
       { index: 7, sortKey: "12/24-1", meal: "晚餐／宵夜", date: "12/24", cuisine: "拉麵", venue: "竹虎／六本木", note: "入住放行李後簡單吃、休息，未訂位", status: "pending", statusText: "候選・未訂位", mapQuery: "麺匠 竹虎 六本木店" },
       { index: 10, sortKey: "12/24-2", meal: "拉麵備案", date: "12/24", cuisine: "柚子鹽拉麵", venue: "AFURI／六本木", note: "依抵達時間與當天營業選擇", status: "pending", statusText: "備案", mapQuery: "AFURI 六本木" },
       { index: 1, sortKey: "12/25-1", meal: "聖誕晚餐", date: "12/25 20:30", cuisine: "壽喜燒", venue: "SUKIYAKI 六松／六本木", note: "已訂20:30，原Shabuzen已取消", status: "confirmed", statusText: "已訂位 20:30", mapQuery: "SUKIYAKI 六松 六本木" },
-      { index: 8, sortKey: "12/26-1", meal: "晚餐", date: "12/26", cuisine: "旅館料理", venue: "草津住宿旅館", note: "住宿已含晚餐，供餐時間待旅館確認", status: "included", statusText: "住宿已含・時間待補", mapQuery: "草津温泉" },
+      { index: 8, sortKey: "12/26-1", meal: "晚餐", date: "12/26 18:00", cuisine: "旅館料理", venue: "草津舘（草津館）", note: "住宿已含晚餐（官網 18:00、早餐 08:00，於 1F 食事處；以實際入住方案確認為準）。地址：群馬県吾妻郡草津町草津419", status: "included", statusText: "住宿已含・暫定18:00", mapQuery: "草津館 群馬県吾妻郡草津町草津419", mapUrl: "https://maps.app.goo.gl/4uNVkCBp1XP8mEYo7?g_st=ic" },
       { index: 9, sortKey: "12/27-1", meal: "晚餐", date: "12/27 20:00", cuisine: "內臟燒肉", venue: "新宿熱情荷爾蒙", note: "目前已訂20:00，想改19:00但尚未改訂；朋友可能同行", status: "confirmed", statusText: "已訂 20:00（想改19:00）", mapQuery: "新宿 情熱ホルモン" },
       { index: 3, sortKey: "12/28-1", meal: "午餐／咖啡", date: "12/28", cuisine: "午餐、咖啡與甜點", venue: "中目黑／代官山", note: "店家未定，視散步進度安排", status: "pending", statusText: "店家未定", mapQuery: "中目黒 代官山" },
       { index: 2, sortKey: "12/28-2", meal: "晚餐", date: "12/28 17:00", cuisine: "燒鳥", venue: "TORI TOKYO EBISU／惠比壽", note: "已訂17:00，地址及套餐依確認信", status: "confirmed", statusText: "已訂位 17:00", mapQuery: "TORI TOKYO EBISU 恵比寿" },
@@ -556,6 +567,18 @@
       { index: 12, sortKey: "12/31-1", meal: "午餐", date: "12/31", cuisine: "料理待選", venue: "關內／飯店周邊", note: "午餐後取行李，往成田機場", status: "pending", statusText: "料理待選", mapQuery: "関内駅 横浜" }
     ];
 
+    const YOKOHAMA_CANDIDATES = [
+      {
+        area: "橫濱站西口",
+        meal: "晚餐",
+        cuisine: "燒肉",
+        venue: "燒肉 Ponga 橫濱店（焼肉ぽんが）",
+        statusText: "橫濱待選・建議預約",
+        mapUrl: "https://maps.app.goo.gl/JyWYHQqTWRxvf3VA6?g_st=il",
+        note: "地址：神奈川県横浜市西区北幸2-6-5 GEMS横浜 7F（橫濱站西口步行約 3–5 分鐘）。營業：平日 16:00–23:30（料理 L.O. 22:30）、週末假日及 12/31 為 15:00–23:00，年中無休。適合作為 12/29 或 12/30 橫濱晚餐候選，年底建議提前預約。"
+      }
+    ];
+
     const LOGISTICS_ROWS = [
       { index: 1, item: "去程航班", detail: "12/24星宇15:00–19:00，台灣 → 成田；各地當地時間" },
       { index: 2, item: "回程航班", detail: "12/31星宇20:10–23:20，成田 → 台灣；各地當地時間" },
@@ -564,12 +587,12 @@
       { index: 5, item: "12/29行李", detail: "六本木退房帶行李至東京站寄放；逛完取行李往橫濱" },
       { index: 6, item: "東京站 → 關內", detail: "JR加轉乘約45–60分鐘估算，另留取行李及步行時間" },
       { index: 7, item: "12/25安排", detail: "約08:00出發豪德寺；下午市集、傍晚燈飾，20:30六松已訂" },
-      { index: 8, item: "12/26–27草津", detail: "朋友自駕、住一晚，已含旅館晚餐；旅館名稱與會合時間待補" },
+      { index: 8, item: "12/26–27草津", detail: "朋友自駕、住草津舘（〒377-1711 群馬県吾妻郡草津町草津419，湯畑正前方）；含晚餐，入住14:00–17:00、晚餐18:00、早餐08:00、退房10:00；會合時間待補" },
       { index: 9, item: "12/28已訂位", detail: "TORI TOKYO EBISU 17:00；白天中目黑／代官山，晚餐後惠比壽花園廣場" },
       { index: 10, item: "橫濱住宿", detail: "OMO7：12/29、30兩晚，12/31退房；29日希望天亮拍飯店" },
       { index: 11, item: "12/31機場", detail: "約14:00–14:30取行李出發，預留年末交通及機場報到時間" },
       { index: 12, item: "六本木住宿", detail: "Remm：12/24、25、27、28四晚；12/26草津外宿，12/29退房" },
-      { index: 13, item: "草津住宿與行李", detail: "12/26大件行李是否能隔夜寄放Remm需確認；旅館晚餐時間待補" },
+      { index: 13, item: "草津住宿與行李", detail: "12/26大件行李是否能隔夜寄放Remm需確認；草津舘免費停車9台，抵達先開至玄關卸行李由工作人員移車，退房後可停至12:00" },
       { index: 14, item: "草津湯揉表演", detail: "暫排12/26 16:00；場次及購票方式待核對，來不及改27日上午" },
       { index: 15, item: "12/27晚餐", detail: "新宿熱情荷爾蒙目前20:00已訂；希望改19:00，未改訂前以20:00為準" },
       { index: 16, item: "東京鐵塔拍照", detail: "暫放27日晚餐後，Shiba Park Area 4；視回程時間與體力決定" },
@@ -585,7 +608,7 @@
 
     const CHECKLIST_ITEMS = [
       { id: "c1", day: "12/24・全行程", title: "核對年底期間市集、燈飾、餐廳與酒吧營業時間", detail: "包含 12/24 晚上六本木竹虎／AFURI 拉麵營業狀況" },
-      { id: "c2", day: "12/26", title: "補齊草津溫泉旅館名稱、供餐時間及退房時間", detail: "住宿已含旅館晚餐，需確認實際晚餐與退房時間" },
+      { id: "c2", day: "12/26", title: "核對草津舘（草津館）訂房方案的供餐與入住時間", detail: "已確認住宿為草津舘；官網標準為入住 14:00–17:00、晚餐 18:00、早餐 08:00、退房 10:00" },
       { id: "c3", day: "12/26", title: "確認 12/26 與日本朋友自駕出發的會合時間", detail: "上午從東京出發往草津，順路可停八ッ場休息" },
       { id: "c4", day: "12/26", title: "確認 12/26 大件行李是否可隔夜寄放 Remm 六本木", detail: "12/26 外宿草津一晚，12/27 返回續住 Remm" },
       { id: "c5", day: "12/26–27", title: "核對草津熱乃湯「湯揉表演」場次與購票方式", detail: "暫排 12/26 16:00，若來不及則改 12/27 上午" },
@@ -686,7 +709,7 @@
           const timeClass = `time-${row.status}`;
           const dotClass = `dot-${row.status}`;
           const mapPills = (row.maps || []).map(m => `
-            <a href="${mapsUrl(m.query)}" target="_blank" rel="noopener noreferrer" class="map-pill">
+            <a href="${escapeHtml(m.url || mapsUrl(m.query))}" target="_blank" rel="noopener noreferrer" class="map-pill">
               📍 ${escapeHtml(m.label)} <span aria-hidden="true">↗</span>
             </a>
           `).join("");
@@ -762,7 +785,7 @@
             <div class="dining-pills">
               <span class="meal-pill">${escapeHtml(r.meal)}</span>
               <span class="cuisine-pill">${escapeHtml(r.cuisine)}</span>
-              <a href="${mapsUrl(r.mapQuery)}" target="_blank" rel="noopener noreferrer" class="map-pill">
+              <a href="${escapeHtml(r.mapUrl || mapsUrl(r.mapQuery))}" target="_blank" rel="noopener noreferrer" class="map-pill">
                 📍 Google Maps <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -772,6 +795,36 @@
       }).join("");
 
       hint.textContent = `依日期排序顯示 ${rows.length} 筆餐飲安排`;
+    }
+
+    function renderYokohamaCandidates() {
+      const container = document.getElementById("yokohamaCandidatesContainer");
+      const badge = document.getElementById("yokohamaCandidatesBadge");
+      const tabBadge = document.getElementById("diningTabBadge");
+
+      container.innerHTML = YOKOHAMA_CANDIDATES.map(r => {
+        const href = r.mapUrl || mapsUrl(r.mapQuery);
+        return `
+          <article class="dining-card candidate">
+            <div class="dining-top">
+              <span class="dining-date">${escapeHtml(r.area)}</span>
+              <span class="status-pill status-candidate">${escapeHtml(r.statusText)}</span>
+            </div>
+            <h3 class="dining-venue">${escapeHtml(r.venue)}</h3>
+            <div class="dining-pills">
+              <span class="meal-pill">${escapeHtml(r.meal)}</span>
+              <span class="cuisine-pill">${escapeHtml(r.cuisine)}</span>
+              <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="map-pill">
+                📍 Google Maps <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p class="dining-note">${escapeHtml(r.note)}</p>
+          </article>
+        `;
+      }).join("");
+
+      if (badge) badge.textContent = `${YOKOHAMA_CANDIDATES.length} 間`;
+      if (tabBadge) tabBadge.textContent = `${DINING_ROWS.length + YOKOHAMA_CANDIDATES.length}`;
     }
 
     function renderLogisticsTable() {
@@ -918,6 +971,7 @@
       renderDayChips();
       renderItinerary();
       renderDining();
+      renderYokohamaCandidates();
       renderLogisticsTable();
       renderChecklist();
     });
