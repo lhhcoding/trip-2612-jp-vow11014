@@ -297,7 +297,7 @@
           <div>
             <div class="eyebrow">🎄 2026 WINTER TRIP · 12/24 – 12/31 · 8天7夜</div>
             <h1>東京・草津・橫濱 冬日玩樂行程 ✈️</h1>
-            <p class="hero-sub">2026/12/12 更新｜已訂餐廳標示固定時間，其餘時段為暫定估算</p>
+            <p class="hero-sub">2026/12/21 更新｜已訂餐廳標示固定時間，其餘時段為暫定估算</p>
           </div>
           <button type="button" onclick="window.print()" class="print-btn no-print">🖨️ 列印 / PDF</button>
         </div>
@@ -330,13 +330,13 @@
           🗓️ 每日行程 <span class="tab-badge">8天</span>
         </button>
         <button type="button" role="tab" aria-selected="false" data-tab="dining" class="tab-btn">
-          🍴 餐廳＆咖啡 <span id="diningTabBadge" class="tab-badge">13</span>
+          🍴 餐廳＆咖啡 <span id="diningTabBadge" class="tab-badge">16</span>
         </button>
         <button type="button" role="tab" aria-selected="false" data-tab="logistics" class="tab-btn">
           🚆 交通＆住宿 <span class="tab-badge">24項</span>
         </button>
         <button type="button" role="tab" aria-selected="false" data-tab="checklist" class="tab-btn">
-          ✅ 待確認清單 <span id="checklistBadge" class="tab-badge">13待辦</span>
+          ✅ 待確認清單 <span id="checklistBadge" class="tab-badge">14待辦</span>
         </button>
       </div>
     </nav>
@@ -347,12 +347,12 @@
         <div id="dayChips" class="day-chips"></div>
         <div class="filter-row">
           <div id="itineraryFilterPills" class="filter-pills">
-            <button type="button" data-filter="all" class="filter-pill pill-all-active">全部時段 (36)</button>
+            <button type="button" data-filter="all" class="filter-pill pill-all-active">全部時段 (39)</button>
             <button type="button" data-filter="confirmed" class="filter-pill pill-confirmed-idle">✓ 已訂位</button>
             <button type="button" data-filter="pending" class="filter-pill pill-pending-idle">! 待確認・待補</button>
             <button type="button" data-filter="flex" class="filter-pill pill-flex-idle">◎ 彈性備案</button>
           </div>
-          <span id="itineraryCountHint" class="result-hint">顯示全部 8 天共 36 筆行程</span>
+          <span id="itineraryCountHint" class="result-hint">顯示全部 8 天共 39 筆行程</span>
         </div>
       </div>
       <div id="itineraryContainer" style="display:flex;flex-direction:column;gap:16px;"></div>
@@ -363,12 +363,12 @@
       <div class="controls-card no-print">
         <div class="filter-row no-border">
           <div id="diningFilterPills" class="filter-pills">
-            <button type="button" data-filter="all" class="filter-pill pill-all-active">全部 (12)</button>
+            <button type="button" data-filter="all" class="filter-pill pill-all-active">全部 (15)</button>
             <button type="button" data-filter="confirmed" class="filter-pill pill-confirmed-idle">✓ 已訂位 (3)</button>
             <button type="button" data-filter="included" class="filter-pill pill-included-idle">♨️ 住宿包含 (1)</button>
-            <button type="button" data-filter="pending" class="filter-pill pill-pending-idle">未訂・待定／候選 (8)</button>
+            <button type="button" data-filter="pending" class="filter-pill pill-pending-idle">未訂・待定／候選 (11)</button>
           </div>
-          <span id="diningCountHint" class="result-hint">依日期排序顯示 12 筆餐飲安排</span>
+          <span id="diningCountHint" class="result-hint">依日期排序顯示 15 筆餐飲安排</span>
         </div>
       </div>
       <div id="diningContainer" class="dining-grid"></div>
@@ -501,9 +501,9 @@
       { day: 3, date: "12/26（六）", title: "朋友自駕前往草津溫泉・湯畑・湯揉", area: "東京 → 草津溫泉", stay: "夜宿：草津舘（草津館）", theme: "amber", emoji: "♨️" },
       { day: 4, date: "12/27（日）", title: "草津早晨・返抵東京・新宿熱情荷爾蒙", area: "草津 → 新宿／芝公園", stay: "夜宿：Remm 六本木", theme: "amber", emoji: "♨️" },
       { day: 5, date: "12/28（一）", title: "中目黑・代官山蔦屋・惠比壽燒鳥＆水晶吊燈", area: "中目黑／代官山／惠比壽", stay: "夜宿：Remm 六本木", theme: "violet", emoji: "☕️" },
-      { day: 6, date: "12/29（二）", title: "東京車站・極味屋・入住橫濱 OMO7", area: "東京車站 → 橫濱關內", stay: "夜宿：橫濱 OMO7", theme: "sky", emoji: "⚓️" },
-      { day: 7, date: "12/30（三）", title: "山手洋房街・元町中華街・港邊夕景＆餐酒館", area: "山手／元町／橫濱港", stay: "夜宿：橫濱 OMO7", theme: "sky", emoji: "⚓️" },
-      { day: 8, date: "12/31（四）", title: "日本大通散步・前往成田・返抵台灣", area: "橫濱關內 → 成田機場", stay: "返抵台灣（23:20）", theme: "sky", emoji: "✈️" }
+      { day: 6, date: "12/29（二）", title: "東京車站・極味屋・OMO7・美心酒家・Bar Prima", area: "東京車站 → 關內／中華街", stay: "夜宿：橫濱 OMO7", theme: "sky", emoji: "⚓️" },
+      { day: 7, date: "12/30（三）", title: "山手元町港區・空中纜車・Newjack・AMANDA・黄金家", area: "山手／港未來／橫濱站／野毛", stay: "夜宿：橫濱 OMO7", theme: "sky", emoji: "⚓️" },
+      { day: 8, date: "12/31（四）", title: "日本大通散步・關內大晦日午餐・返抵台灣", area: "橫濱關內 → 成田機場", stay: "返抵台灣（23:20）", theme: "sky", emoji: "✈️" }
     ];
 
     const ITINERARY_ROWS = [
@@ -536,20 +536,23 @@
 
       { index: 23, day: 6, dateLabel: "12/29（二）Day6", time: "上午", title: "Remm退房 → 東京車站", location: "東京車站", transport: "地鐵／計程車", note: "帶行李到東京站寄放，方式待確認", status: "pending", maps: [{ label: "東京車站", query: "東京駅" }] },
       { index: 24, day: 6, dateLabel: "12/29（二）Day6", time: "上午～午餐", title: "東京車站、KITTE、極味屋午餐", location: "東京／丸之內", transport: "步行", note: "為天亮抵達OMO7，午餐需較原想15:00提前，時間待定", status: "pending", maps: [{ label: "KITTE 丸之內", query: "KITTE 丸の内" }, { label: "極味屋 東京車站", query: "極味や 東京駅店" }] },
-      { index: 25, day: 6, dateLabel: "12/29（二）Day6", time: "約13:30–17:00", title: "前往橫濱、OMO7入住及白天拍照", location: "關內／OMO7／BASEGATE", transport: "JR＋步行", note: "暫定15:00到飯店；排隊與交通若延誤需取捨", status: "flex", maps: [{ label: "OMO7 橫濱", query: "OMO7横浜 関内" }, { label: "BASEGATE 橫濱關內", query: "BASEGATE横浜関内" }] },
-      { index: 26, day: 6, dateLabel: "12/29（二）Day6", time: "17:30後", title: "晚餐、飯店頂樓、外出酒吧可選", location: "OMO7／關內周邊", transport: "步行", note: "19:30–20:30頂樓暫定；21:00後有精神再外出喝一杯", status: "flex", maps: [{ label: "OMO7 橫濱", query: "OMO7横浜 関内" }] },
+      { index: 25, day: 6, dateLabel: "12/29（二）Day6", time: "約13:30–17:00", title: "前往橫濱、OMO7入住及白天拍照", location: "關內／OMO7／BASEGATE", transport: "JR＋步行", note: "15:00 抵達 OMO7 橫濱（關內）入住、趁天亮拍飯店與 BASEGATE", status: "flex", maps: [{ label: "OMO7 橫濱", query: "OMO7横浜 関内" }, { label: "BASEGATE 橫濱關內", query: "BASEGATE横浜関内" }] },
+      { index: 26, day: 6, dateLabel: "12/29（二）Day6", time: "17:30（待訂）", title: "美心酒家晚餐・中華街紅燈籠散步", location: "橫濱中華街（香港路）", transport: "步行", note: "從關內散步往東南到中華街；週二正常營業（週三公休）。推薦必點：香港風鮮蝦雲吞麵、麻婆豆腐花（恩熙俊造訪）。順便看夜晚中華街紅燈籠", status: "pending", maps: [{ label: "美心酒家（中華街）", query: "美心酒家 横浜中華街" }] },
+      { index: 27, day: 6, dateLabel: "12/29（二）Day6", time: "19:30–20:30", title: "回 OMO7 頂樓露台看夜景喝一杯", location: "OMO7 橫濱", transport: "步行", note: "暫排 19:30–20:30；露台至 23:00、飲品至 22:00，入住時再確認", status: "flex", maps: [{ label: "OMO7 橫濱", query: "OMO7横浜 関内" }] },
+      { index: 28, day: 6, dateLabel: "12/29（二）Day6", time: "21:00後（可選）", title: "Bar Prima 睡前調酒", location: "關內（萬代町）", transport: "步行 3 分鐘", note: "就在 OMO7 旁，喝完直接走回飯店。恩熙俊造訪；推薦必點：得獎調酒 Apple Bouquet（蘋果花束）、Bloody「旨味」、季節水果調酒", status: "flex", maps: [{ label: "Bar Prima（關內）", query: "Bar Prima 横浜 関内" }] },
 
-      { index: 27, day: 7, dateLabel: "12/30（三）Day7", time: "10:00–12:00", title: "山手洋房街、港見丘公園方向", location: "山手", transport: "電車／計程車＋步行", note: "西洋館12/29–1/3休館，以公共街道賞外觀為主", status: "normal", maps: [{ label: "山手洋房街", query: "山手西洋館" }, { label: "港見丘公園", query: "港の見える丘公園" }] },
-      { index: 28, day: 7, dateLabel: "12/30（三）Day7", time: "12:00–13:00", title: "元町散步、選店午餐", location: "元町", transport: "步行", note: "依胃口可留到中華街吃午餐", status: "flex", maps: [{ label: "橫濱元町", query: "横浜元町ショッピングストリート" }] },
-      { index: 29, day: 7, dateLabel: "12/30（三）Day7", time: "13:00–14:30", title: "橫濱中華街、午餐或小食", location: "橫濱中華街", transport: "步行", note: "避免吃太飽，晚上保留餐酒館", status: "flex", maps: [{ label: "橫濱中華街", query: "横浜中華街" }] },
-      { index: 30, day: 7, dateLabel: "12/30（三）Day7", time: "14:30–16:30", title: "山下公園、港邊散步與咖啡", location: "橫濱港", transport: "步行", note: "大棧橋視體力再加", status: "flex", maps: [{ label: "山下公園", query: "山下公園" }, { label: "大棧橋", query: "横浜港大さん橋国際客船ターミナル" }] },
-      { index: 31, day: 7, dateLabel: "12/30（三）Day7", time: "傍晚（彈性）", title: "紅磚倉庫、港灣夕景", location: "紅磚倉庫／港未來", transport: "步行／車", note: "有餘裕再去；聖誕市集已結束", status: "flex", maps: [{ label: "橫濱紅磚倉庫", query: "横浜赤レンガ倉庫" }] },
-      { index: 32, day: 7, dateLabel: "12/30（三）Day7", time: "晚上（時間待定）", title: "先生想去的餐酒館＋酒吧", location: "橫濱", transport: "依店址安排", note: "店名、地址與訂位狀態待補", status: "pending", maps: [{ label: "橫濱關內", query: "関内駅 横浜" }] },
+      { index: 29, day: 7, dateLabel: "12/30（三）Day7", time: "10:00–12:00", title: "山手洋房街、港見丘公園", location: "山手", transport: "電車／計程車＋步行", note: "先搭車到最南邊高地，由高往低走最省力；西洋館 12/29–1/3 休館，純散步看外觀與港灣風景", status: "normal", maps: [{ label: "山手洋房街", query: "山手西洋館" }, { label: "港見丘公園", query: "港の見える丘公園" }] },
+      { index: 30, day: 7, dateLabel: "12/30（三）Day7", time: "12:00–14:00", title: "元町商店街 → 橫濱中華街小食", location: "元町／中華街", transport: "步行", note: "順坡走下來逛元町老街咖啡、買伴手禮；經過中華街可簡單吃小點心（不吃太飽留胃給晚上；留意美心酒家週三公休）", status: "flex", maps: [{ label: "橫濱元町", query: "横浜元町ショッピングストリート" }, { label: "橫濱中華街", query: "横浜中華街" }] },
+      { index: 31, day: 7, dateLabel: "12/30（三）Day7", time: "14:00–16:30", title: "山下公園 → 大棧橋港邊散步", location: "橫濱港", transport: "步行", note: "沿著海邊往北散步，看海港與跨港視野", status: "flex", maps: [{ label: "山下公園", query: "山下公園" }, { label: "大棧橋", query: "横浜港大さん橋国際客船ターミナル" }] },
+      { index: 32, day: 7, dateLabel: "12/30（三）Day7", time: "16:30–18:30", title: "紅磚倉庫夕景 → 港未來空中纜車／地標塔", location: "紅磚倉庫／港未來 21", transport: "步行／纜車", note: "看紅磚倉庫港灣夕景與點燈（聖誕市集已結束），接著可搭 YOKOHAMA AIR CABIN 橫濱空中纜車，或上橫濱地標塔 69F Sky Garden 看高空夜景", status: "flex", maps: [{ label: "橫濱紅磚倉庫", query: "横浜赤レンガ倉庫" }, { label: "YOKOHAMA AIR CABIN", query: "YOKOHAMA AIR CABIN 運河パーク駅" }, { label: "橫濱地標塔", query: "横浜ランドマークタワー" }] },
+      { index: 33, day: 7, dateLabel: "12/30（三）Day7", time: "18:45–20:30（待訂）", title: "橫濱站西口「Newjack」餐酒＋調酒", location: "橫濱站西口（鶴屋町）", transport: "電車 1 站＋步行 4 分", note: "恩熙俊 17:30 造訪，人氣名店建議先預約。推薦必點：新鮮水果調酒、棉花糖／煙燻創意調酒、肉類燒烤與創作義式餐酒料理（若先生另有指定餐酒館可彈性對調）", status: "pending", maps: [{ label: "Newjack（橫濱站）", query: "Newjack 横浜 鶴屋町" }] },
+      { index: 34, day: 7, dateLabel: "12/30（三）Day7", time: "21:00–22:30", title: "野毛「AMANDA」立飲酒吧第二攤", location: "野毛（宮川町）", transport: "電車至櫻木町／日ノ出町", note: "恩熙俊 37:59 造訪，立飲酒吧通常免訂位直接入店。推薦必點：精選蘭姆酒、龍舌蘭、Mezcal 調酒與橫濱精釀啤酒", status: "flex", maps: [{ label: "AMANDA（野毛）", query: "AMANDA 横浜 宮川町" }] },
+      { index: 35, day: 7, dateLabel: "12/30（三）Day7", time: "22:30–23:30", title: "黃金町「黄金家」家系拉麵宵夜收尾", location: "黃金町・日ノ出町", transport: "步行 5–7 分", note: "恩熙俊 57:58 造訪，週三營業至 01:00（週二公休）。推薦必點：濃厚金色豚骨家系拉麵 ＋ 必點「蛋飯（目玉焼き丼）」；吃完散步或搭一站回 OMO7", status: "flex", maps: [{ label: "横浜家系ラーメン 黄金家", query: "横浜家系ラーメン 黄金家" }] },
 
-      { index: 33, day: 8, dateLabel: "12/31（四）Day8", time: "上午～12:30", title: "退房寄行李、日本大通散步", location: "關內／日本大通", transport: "步行", note: "建築外觀、咖啡，避免跑太遠", status: "normal", maps: [{ label: "日本大通", query: "日本大通り 横浜" }] },
-      { index: 34, day: 8, dateLabel: "12/31（四）Day8", time: "12:30–13:30", title: "午餐、回飯店取行李", location: "橫濱", transport: "步行", note: "預留前往車站時間", status: "normal", maps: [{ label: "OMO7 橫濱", query: "OMO7横浜 関内" }] },
-      { index: 35, day: 8, dateLabel: "12/31（四）Day8", time: "約14:00–17:00", title: "橫濱 → 成田機場", location: "成田機場", transport: "N’EX等方案待確認", note: "14:00–14:30出發，目標17:00抵達，班次待核對", status: "pending", maps: [{ label: "橫濱站", query: "横浜駅" }, { label: "成田機場", query: "成田国際空港" }] },
-      { index: 36, day: 8, dateLabel: "12/31（四）Day8", time: "20:10–23:20", title: "東京 → 台灣", location: "成田機場", transport: "星宇航空", note: "建議約17:00前後抵達機場", status: "normal", maps: [{ label: "成田機場", query: "成田国際空港" }] }
+      { index: 36, day: 8, dateLabel: "12/31（四）Day8", time: "上午～12:30", title: "退房寄行李、日本大通散步", location: "關內／日本大通", transport: "步行", note: "行李寄放 OMO7，散步橫濱開港紀念會館、神奈川縣廳歷史建築群＋咖啡，保持在關內周邊不跑遠", status: "normal", maps: [{ label: "日本大通", query: "日本大通り 横浜" }, { label: "橫濱開港紀念會館", query: "横浜市開港記念会館" }] },
+      { index: 37, day: 8, dateLabel: "12/31（四）Day8", time: "12:30–13:30", title: "關內／日本大通大晦日午餐・取行李", location: "關內／日本大通", transport: "步行", note: "12/31 許多老店（如勝烈庵）公休！建議備選：① 關內／BASEGATE 或大型飯店餐廳（如 Hyatt Regency 橫濱）② 馬車道 PRIMO 年末特別午餐（需預約）③ 中華街或黄金家（建議提前確認當日營業）；飯後回 OMO7 取行李", status: "pending", maps: [{ label: "OMO7 橫濱", query: "OMO7横浜 関内" }, { label: "PRIMO（馬車道）", query: "PRIMO 馬車道 横浜" }] },
+      { index: 38, day: 8, dateLabel: "12/31（四）Day8", time: "約14:00–17:00", title: "橫濱 → 成田機場", location: "成田機場", transport: "N’EX等方案待確認", note: "14:00–14:30出發，目標17:00抵達，班次待核對", status: "pending", maps: [{ label: "橫濱站", query: "横浜駅" }, { label: "成田機場", query: "成田国際空港" }] },
+      { index: 39, day: 8, dateLabel: "12/31（四）Day8", time: "20:10–23:20", title: "東京 → 台灣", location: "成田機場", transport: "星宇航空", note: "建議約17:00前後抵達機場", status: "normal", maps: [{ label: "成田機場", query: "成田国際空港" }] }
     ];
 
     const DINING_ROWS = [
@@ -561,10 +564,13 @@
       { index: 3, sortKey: "12/28-1", meal: "午餐／咖啡", date: "12/28", cuisine: "午餐、咖啡與甜點", venue: "中目黑／代官山", note: "店家未定，視散步進度安排", status: "pending", statusText: "店家未定", mapQuery: "中目黒 代官山" },
       { index: 2, sortKey: "12/28-2", meal: "晚餐", date: "12/28 17:00", cuisine: "燒鳥", venue: "TORI TOKYO EBISU／惠比壽", note: "已訂17:00，地址及套餐依確認信", status: "confirmed", statusText: "已訂位 17:00", mapQuery: "TORI TOKYO EBISU 恵比寿" },
       { index: 4, sortKey: "12/29-1", meal: "午餐", date: "12/29", cuisine: "漢堡排", venue: "極味屋／東京車站", note: "原想15:00後，為天亮拍飯店改以較早午餐為方向，尚未定時間", status: "pending", statusText: "時間未定（排隊店）", mapQuery: "極味や 東京駅店" },
-      { index: 11, sortKey: "12/29-2", meal: "晚餐／頂樓", date: "12/29", cuisine: "晚餐、飲品", venue: "OMO7／附近", note: "晚餐未定，暫排19:30–20:30頂樓，之後可外出酒吧", status: "pending", statusText: "晚餐未定", mapQuery: "OMO7横浜 関内" },
-      { index: 5, sortKey: "12/30-1", meal: "午餐", date: "12/30", cuisine: "中華料理等", venue: "元町／橫濱中華街", note: "店家未定，依胃口選擇", status: "pending", statusText: "店家未定", mapQuery: "横浜中華街" },
-      { index: 6, sortKey: "12/30-2", meal: "晚餐／酒吧", date: "12/30", cuisine: "餐酒館、酒吧", venue: "橫濱", note: "先生想去的店，店名與訂位待補", status: "pending", statusText: "店名・訂位待補", mapQuery: "横浜 関内" },
-      { index: 12, sortKey: "12/31-1", meal: "午餐", date: "12/31", cuisine: "料理待選", venue: "關內／飯店周邊", note: "午餐後取行李，往成田機場", status: "pending", statusText: "料理待選", mapQuery: "関内駅 横浜" }
+      { index: 11, sortKey: "12/29-2", meal: "晚餐", date: "12/29 17:30", cuisine: "香港屋台料理", venue: "美心酒家／橫濱中華街", note: "週二營業（週三公休）。推薦必點：香港風鮮蝦雲吞麵、麻婆豆腐花（恩熙俊 8:28 造訪）。可由 HotPepper／ぐるなび線上訂位或致電 045-228-9888 確認年末營業", status: "pending", statusText: "待訂位 17:30", mapQuery: "美心酒家 横浜中華街" },
+      { index: 13, sortKey: "12/29-3", meal: "頂樓＆酒吧", date: "12/29 21:00後", cuisine: "夜景露台／調酒", venue: "OMO7 頂樓 ＋ Bar Prima（關內）", note: "19:30–20:30 OMO7 頂樓露台；21:00 後步行 3 分至 Bar Prima（恩熙俊 49:35 造訪）。推薦必點：得獎調酒 Apple Bouquet 蘋果花束、Bloody「旨味」、季節水果調酒", status: "pending", statusText: "可選・建議預約", mapQuery: "Bar Prima 横浜 関内" },
+      { index: 5, sortKey: "12/30-1", meal: "午餐／小食", date: "12/30", cuisine: "咖啡／中華街小點", venue: "元町／橫濱中華街", note: "中午逛元町老街咖啡＋中華街簡單吃小點心（留胃給晚上；留意美心酒家週三公休）", status: "pending", statusText: "彈性小食", mapQuery: "横浜中華街" },
+      { index: 6, sortKey: "12/30-2", meal: "晚餐／酒吧1", date: "12/30 18:45", cuisine: "餐酒館・創意調酒", venue: "Newjack（橫濱站西口）", note: "恩熙俊 17:30 造訪，人氣店建議先用 HotPepper／Tabelog 線上訂位。推薦必點：新鮮水果調酒、棉花糖／煙燻創意調酒、肉類燒烤與創作義式料理", status: "pending", statusText: "待訂位 18:45", mapQuery: "Newjack 横浜 鶴屋町" },
+      { index: 14, sortKey: "12/30-3", meal: "酒吧2", date: "12/30 21:00", cuisine: "立飲酒吧", venue: "AMANDA（野毛・宮川町）", note: "恩熙俊 37:59 造訪，立飲酒吧通常免訂位直接入店（17:00–24:00，週日公休）。推薦必點：精選蘭姆酒、龍舌蘭、Mezcal 調酒與橫濱精釀啤酒", status: "pending", statusText: "立飲・免訂位", mapQuery: "AMANDA 横浜 宮川町" },
+      { index: 15, sortKey: "12/30-4", meal: "宵夜拉麵", date: "12/30 22:30", cuisine: "家系拉麵", venue: "横浜家系ラーメン 黄金家（黃金町）", note: "恩熙俊 57:58 造訪，週三營業至 01:00（週二公休）。推薦必點：濃厚金色豚骨家系拉麵 ＋ 必點「蛋飯（目玉焼き丼）」", status: "pending", statusText: "免訂位・營業至01:00", mapQuery: "横浜家系ラーメン 黄金家" },
+      { index: 12, sortKey: "12/31-1", meal: "大晦日午餐", date: "12/31 12:30", cuisine: "年末特別營業店", venue: "關內／日本大通周邊", note: "12/31 多數老店公休，推薦備選：① 馬車道 PRIMO 年末午餐（需預約）② Hyatt Regency 等飯店餐廳／BASEGATE ③ 中華街或黄金家（建議先確認大晦日營業）", status: "pending", statusText: "需確認12/31營業", mapQuery: "PRIMO 馬車道 横浜" }
     ];
 
     const YOKOHAMA_CANDIDATES = [
@@ -618,8 +624,9 @@
       { id: "c9", day: "12/29", title: "確認 12/29 東京車站行李寄放方式", detail: "上午 Remm 退房後帶行李至東京站寄放，逛完再取往橫濱" },
       { id: "c10", day: "12/29", title: "確認極味屋午餐時間安排", detail: "需較原想 15:00 提前，以兼顧 15:00 天亮抵達 OMO7 拍照；候位過久需取捨" },
       { id: "c11", day: "12/29", title: "入住時確認橫濱 OMO7 頂樓開放時間", detail: "暫排 19:30–20:30（露台至 23:00、飲品至 22:00）" },
-      { id: "c12", day: "12/30", title: "補齊先生想去的橫濱餐酒館＋酒吧資訊", detail: "需確認店名、地址與訂位狀態，安排於 12/30 晚上" },
-      { id: "c13", day: "12/31", title: "核對 12/31 橫濱 → 成田機場 N’EX 實際班次", detail: "預計 14:00–14:30 出發，目標 17:00 前後抵達機場" }
+      { id: "c12", day: "12/29–30", title: "線上訂位：美心酒家（12/29 17:30）與 Newjack（12/30 18:45）", detail: "美心酒家可用 HotPepper／ぐるなび或電話 045-228-9888 確認年末營業；Newjack 用 HotPepper／Tabelog 訂位；AMANDA 為立飲免訂位" },
+      { id: "c13", day: "12/31", title: "確認 12/31 大晦日午餐餐廳營業與訂位（PRIMO / 飯店 / 中華街）", detail: "勝烈庵等老店 12/31 通常公休，建議提前確認或預約馬車道 PRIMO 年末午餐" },
+      { id: "c14", day: "12/31", title: "核對 12/31 橫濱 → 成田機場 N’EX 實際班次", detail: "預計 14:00–14:30 出發，目標 17:00 前後抵達機場" }
     ];
 
     const STORAGE_KEY = "japan_trip_2026_checklist_v1";
