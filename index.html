@@ -178,6 +178,8 @@
     .meta-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .map-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--sky-50); color: var(--sky-700); border: 1px solid var(--sky-200); transition: all 0.15s; }
     .map-pill:hover { background: var(--sky-100); border-color: var(--sky-300); }
+    .proof-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--emerald-50); color: var(--emerald-700); border: 1px solid var(--emerald-200); transition: all 0.15s; }
+    .proof-pill:hover { background: var(--emerald-100); border-color: var(--emerald-500); }
     .trans-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; background: #FFFFFF; color: var(--slate-600); border: 1px solid var(--slate-200); }
     .status-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid; }
     .status-confirmed { background: var(--emerald-50); color: var(--emerald-700); border-color: var(--emerald-200); }
@@ -312,8 +314,8 @@
             <div><strong>Remm 六本木</strong>（12/24–25、27–28，共4晚）<br /><strong>草津舘</strong>（12/26）→ <strong>橫濱 OMO7</strong>（12/29–30）</div>
           </div>
           <div class="summary-card emerald">
-            <div class="summary-label">🍽️ 已訂位餐廳（3間）</div>
-            <div>12/25 20:30 <strong>SUKIYAKI 六松</strong><br />12/27 20:00 <strong>新宿熱情荷爾蒙</strong>（想改19:00）<br />12/28 17:00 <strong>TORI TOKYO EBISU</strong></div>
+            <div class="summary-label">🍽️ 已訂位餐廳（4間）</div>
+            <div>12/25 20:30 <strong>SUKIYAKI 六松</strong><br />12/27 20:00 <strong>新宿熱情荷爾蒙</strong>（想改19:00）<br />12/28 17:00 <strong>TORI TOKYO EBISU</strong><br />12/29 17:30 <strong>美心酒家</strong>（SED159597）</div>
           </div>
           <div class="summary-card rose">
             <div class="summary-label">✨ 行程亮點節奏</div>
@@ -364,9 +366,9 @@
         <div class="filter-row no-border">
           <div id="diningFilterPills" class="filter-pills">
             <button type="button" data-filter="all" class="filter-pill pill-all-active">全部 (15)</button>
-            <button type="button" data-filter="confirmed" class="filter-pill pill-confirmed-idle">✓ 已訂位 (3)</button>
+            <button type="button" data-filter="confirmed" class="filter-pill pill-confirmed-idle">✓ 已訂位 (4)</button>
             <button type="button" data-filter="included" class="filter-pill pill-included-idle">♨️ 住宿包含 (1)</button>
-            <button type="button" data-filter="pending" class="filter-pill pill-pending-idle">未訂・待定／候選 (11)</button>
+            <button type="button" data-filter="pending" class="filter-pill pill-pending-idle">未訂・待定／候選 (10)</button>
           </div>
           <span id="diningCountHint" class="result-hint">依日期排序顯示 15 筆餐飲安排</span>
         </div>
@@ -537,7 +539,7 @@
       { index: 23, day: 6, dateLabel: "12/29（二）Day6", time: "上午", title: "Remm退房 → 東京車站", location: "東京車站", transport: "地鐵／計程車", note: "帶行李到東京站寄放，方式待確認", status: "pending", maps: [{ label: "東京車站", query: "東京駅" }] },
       { index: 24, day: 6, dateLabel: "12/29（二）Day6", time: "上午～午餐", title: "東京車站、KITTE、極味屋午餐", location: "東京／丸之內", transport: "步行", note: "為天亮抵達OMO7，午餐需較原想15:00提前，時間待定", status: "pending", maps: [{ label: "KITTE 丸之內", query: "KITTE 丸の内" }, { label: "極味屋 東京車站", query: "極味や 東京駅店" }] },
       { index: 25, day: 6, dateLabel: "12/29（二）Day6", time: "約13:30–17:00", title: "前往橫濱、OMO7入住及白天拍照", location: "關內／OMO7／BASEGATE", transport: "JR＋步行", note: "15:00 抵達 OMO7 橫濱（關內）入住、趁天亮拍飯店與 BASEGATE", status: "flex", maps: [{ label: "OMO7 橫濱", query: "OMO7横浜 関内" }, { label: "BASEGATE 橫濱關內", query: "BASEGATE横浜関内" }] },
-      { index: 26, day: 6, dateLabel: "12/29（二）Day6", time: "17:30（待訂）", title: "美心酒家晚餐・中華街紅燈籠散步", location: "橫濱中華街（香港路）", transport: "步行", note: "從關內散步往東南到中華街；週二正常營業（週三公休）。推薦必點：麻婆豆腐花（影片留言有提到）、香港風鮮蝦雲吞麵（店家招牌）。順便看夜晚中華街紅燈籠", status: "pending", maps: [{ label: "美心酒家（中華街）", query: "美心酒家 横浜中華街" }] },
+      { index: 26, day: 6, dateLabel: "12/29（二）Day6", time: "17:30（已訂）", title: "美心酒家晚餐・中華街紅燈籠散步", location: "橫濱中華街（香港路）", transport: "步行", note: "已於 HotPepper 予約確定（2名／禁煙桌／席のみ予約／編號 SED159597，12/28 23:00 前可更改取消）。從關內散步往東南到中華街；週二正常營業（週三公休）。推薦必點：麻婆豆腐花（影片留言有提到）、香港風鮮蝦雲吞麵（店家招牌）。順便看夜晚中華街紅燈籠", status: "confirmed", maps: [{ label: "美心酒家（中華街）", query: "美心酒家 横浜中華街" }], proof: { label: "訂位截圖", url: "./assets/reservations/2026-12-29-bishin-shuka.jpg" } },
       { index: 27, day: 6, dateLabel: "12/29（二）Day6", time: "19:30–20:30", title: "回 OMO7 頂樓露台看夜景喝一杯", location: "OMO7 橫濱", transport: "步行", note: "暫排 19:30–20:30；露台至 23:00、飲品至 22:00，入住時再確認", status: "flex", maps: [{ label: "OMO7 橫濱", query: "OMO7横浜 関内" }] },
       { index: 28, day: 6, dateLabel: "12/29（二）Day6", time: "21:00後（待訂）", title: "Bar Prima 睡前調酒", location: "關內（萬代町）", transport: "步行 3 分鐘", note: "就在 OMO7 旁，喝完直接走回飯店；年末建議先用 HotPepper 預約「席のみ」。橫濱調酒大賽獲獎調酒師坐鎮、氣氛親切。店家最有名：Bloody「旨味」（番茄＋日本酒＋特製高湯）、Apple Bouquet 蘋果花束、提拉米蘇調酒、羊肉焗烤咖哩", status: "pending", maps: [{ label: "Bar Prima（關內）", query: "Bar Prima 横浜 関内" }] },
 
@@ -564,7 +566,7 @@
       { index: 3, sortKey: "12/28-1", meal: "午餐／咖啡", date: "12/28", cuisine: "午餐、咖啡與甜點", venue: "中目黑／代官山", note: "店家未定，視散步進度安排", status: "pending", statusText: "店家未定", mapQuery: "中目黒 代官山" },
       { index: 2, sortKey: "12/28-2", meal: "晚餐", date: "12/28 17:00", cuisine: "燒鳥", venue: "TORI TOKYO EBISU／惠比壽", note: "已訂17:00，地址及套餐依確認信", status: "confirmed", statusText: "已訂位 17:00", mapQuery: "TORI TOKYO EBISU 恵比寿" },
       { index: 4, sortKey: "12/29-1", meal: "午餐", date: "12/29", cuisine: "漢堡排", venue: "極味屋／東京車站", note: "原想15:00後，為天亮拍飯店改以較早午餐為方向，尚未定時間", status: "pending", statusText: "時間未定（排隊店）", mapQuery: "極味や 東京駅店" },
-      { index: 11, sortKey: "12/29-2", meal: "晚餐", date: "12/29 17:30", cuisine: "香港屋台料理", venue: "美心酒家／橫濱中華街", note: "週二營業（週三公休）。推薦必點：麻婆豆腐花（影片留言有提到）、香港風鮮蝦雲吞麵（店家招牌）。可由 HotPepper／ぐるなび線上訂位或致電 045-228-9888 確認年末營業", status: "pending", statusText: "待訂位 17:30", mapQuery: "美心酒家 横浜中華街" },
+      { index: 11, sortKey: "12/29-2", meal: "晚餐", date: "12/29 17:30", cuisine: "香港屋台料理", venue: "美心酒家／橫濱中華街", note: "已於 HotPepper 予約確定（2名／禁煙桌／席のみ予約／編號 SED159597，更改取消截止 12/28 23:00）。週二營業（週三公休）。推薦必點：麻婆豆腐花（影片留言有提到）、香港風鮮蝦雲吞麵（店家招牌）。電話 045-228-9888", status: "confirmed", statusText: "已訂位 17:30", mapQuery: "美心酒家 横浜中華街", proofUrl: "./assets/reservations/2026-12-29-bishin-shuka.jpg" },
       { index: 13, sortKey: "12/29-3", meal: "頂樓＆酒吧", date: "12/29 21:00後", cuisine: "夜景露台／調酒", venue: "OMO7 頂樓 ＋ Bar Prima（關內）", note: "19:30–20:30 OMO7 頂樓；21:00 後步行 3 分至 Bar Prima（年末建議先用 HotPepper 預約「席のみ」）。橫濱調酒大賽獲獎調酒師坐鎮、氣氛親切。店家最有名：Bloody「旨味」、Apple Bouquet 蘋果花束、提拉米蘇調酒、羊肉焗烤咖哩", status: "pending", statusText: "待訂位 21:00後", mapQuery: "Bar Prima 横浜 関内" },
       { index: 5, sortKey: "12/30-1", meal: "午餐／小食", date: "12/30", cuisine: "咖啡／中華街小點", venue: "元町／橫濱中華街", note: "中午逛元町老街咖啡＋中華街簡單吃小點心（留胃給晚上；留意美心酒家週三公休）", status: "pending", statusText: "彈性小食", mapQuery: "横浜中華街" },
       { index: 6, sortKey: "12/30-2", meal: "晚餐／酒吧1", date: "12/30 18:45", cuisine: "餐酒館・創意調酒", venue: "Newjack（橫濱站西口）", note: "人氣店建議先用 HotPepper／Tabelog 線上訂位。大賽冠軍調酒師駐店，以花式拋瓶（Flair）與高顏值創意調酒聞名。店家最有名：季節新鮮水果調酒、棉花糖／瞬間煙燻創意調酒", status: "pending", statusText: "待訂位 18:45", mapQuery: "Newjack 横浜 鶴屋町" },
@@ -624,7 +626,7 @@
       { id: "c9", day: "12/29", title: "確認 12/29 東京車站行李寄放方式", detail: "上午 Remm 退房後帶行李至東京站寄放，逛完再取往橫濱" },
       { id: "c10", day: "12/29", title: "確認極味屋午餐時間安排", detail: "需較原想 15:00 提前，以兼顧 15:00 天亮抵達 OMO7 拍照；候位過久需取捨" },
       { id: "c11", day: "12/29", title: "入住時確認橫濱 OMO7 頂樓開放時間", detail: "暫排 19:30–20:30（露台至 23:00、飲品至 22:00）" },
-      { id: "c12", day: "12/29–30", title: "線上訂位：美心酒家（12/29 17:30）、Bar Prima（12/29 21:00後）、Newjack（12/30 18:45）", detail: "美心酒家：HotPepper／ぐるなび或電話 045-228-9888；Bar Prima：HotPepper（可訂席のみ）；Newjack：HotPepper／Tabelog；AMANDA 為立飲免訂位" },
+      { id: "c12", day: "12/29–30", title: "線上訂位：Bar Prima（12/29 21:00後）、Newjack（12/30 18:45）", detail: "美心酒家已訂位（SED159597，2人僅訂座位）；Bar Prima：HotPepper 或電話 045-263-6554；Newjack：HotPepper／Tabelog；AMANDA 為立飲免訂位" },
       { id: "c13", day: "12/31", title: "確認 12/31 大晦日午餐餐廳營業與訂位（PRIMO / 飯店 / 中華街）", detail: "勝烈庵等老店 12/31 通常公休，建議提前確認或預約馬車道 PRIMO 年末午餐" },
       { id: "c14", day: "12/31", title: "核對 12/31 橫濱 → 成田機場 N’EX 實際班次", detail: "預計 14:00–14:30 出發，目標 17:00 前後抵達機場" }
     ];
@@ -720,6 +722,11 @@
               📍 ${escapeHtml(m.label)} <span aria-hidden="true">↗</span>
             </a>
           `).join("");
+          const proofPill = row.proof ? `
+            <a href="${escapeHtml(row.proof.url)}" target="_blank" rel="noopener noreferrer" class="proof-pill">
+              🧾 ${escapeHtml(row.proof.label)} <span aria-hidden="true">↗</span>
+            </a>
+          ` : "";
 
           return `
             <div class="timeline-item">
@@ -733,6 +740,7 @@
                 <h3 class="item-title">${escapeHtml(row.title)}</h3>
                 <div class="meta-tags">
                   ${mapPills}
+                  ${proofPill}
                   ${row.transport && row.transport !== "—" ? `<span class="trans-pill">${icon} ${escapeHtml(row.transport)}</span>` : ""}
                   ${getStatusBadge(row.status)}
                 </div>
@@ -795,6 +803,7 @@
               <a href="${escapeHtml(r.mapUrl || mapsUrl(r.mapQuery))}" target="_blank" rel="noopener noreferrer" class="map-pill">
                 📍 Google Maps <span aria-hidden="true">↗</span>
               </a>
+              ${r.proofUrl ? `<a href="${escapeHtml(r.proofUrl)}" target="_blank" rel="noopener noreferrer" class="proof-pill">🧾 訂位截圖 <span aria-hidden="true">↗</span></a>` : ""}
             </div>
             <p class="dining-note">${escapeHtml(r.note)}</p>
           </article>
