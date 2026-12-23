@@ -197,6 +197,28 @@
     .status-flex { background: var(--amber-50); color: var(--amber-700); border-color: var(--amber-200); }
     .item-note { font-size: 13px; color: var(--slate-600); line-height: 1.6; }
 
+    /* Inline Collapsible Candidate Drawer (Day 1 dinner options) */
+    .candidate-drawer { margin-top: 4px; border: 1px solid var(--slate-200); border-radius: 12px; background: var(--slate-50); overflow: hidden; }
+    .candidate-drawer summary { list-style: none; cursor: pointer; padding: 9px 12px; font-size: 12px; font-weight: 700; color: var(--slate-700); display: flex; align-items: center; justify-content: space-between; gap: 8px; user-select: none; transition: background 0.15s; }
+    .candidate-drawer summary::-webkit-details-marker { display: none; }
+    .candidate-drawer summary:hover { background: var(--slate-100); }
+    .candidate-drawer[open] summary { border-bottom: 1px solid var(--slate-200); background: var(--slate-100); }
+    .drawer-chevron { font-size: 11px; color: var(--slate-500); flex-shrink: 0; transition: transform 0.15s; }
+    .candidate-drawer[open] .drawer-chevron { transform: rotate(180deg); }
+    .drawer-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; }
+    .drawer-group { display: flex; flex-direction: column; gap: 6px; }
+    .drawer-group-title { font-size: 12px; font-weight: 800; color: var(--slate-800); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .drawer-group-hint { font-size: 11px; font-weight: 500; color: var(--slate-500); }
+    .drawer-list { display: flex; flex-direction: column; gap: 6px; }
+    .drawer-item { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--slate-200); background: var(--slate-50); display: flex; flex-direction: column; gap: 4px; }
+    .drawer-item-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .drawer-item-name { font-size: 13px; font-weight: 700; color: var(--slate-900); }
+    .drawer-item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .drawer-tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: #FFFFFF; color: var(--slate-600); border: 1px solid var(--slate-200); }
+    .drawer-tag.warn { background: var(--amber-50); color: var(--amber-700); border-color: var(--amber-200); }
+    .drawer-tag.ok { background: var(--emerald-50); color: var(--emerald-700); border-color: var(--emerald-200); }
+    .drawer-item-note { font-size: 12px; color: var(--slate-600); line-height: 1.5; }
+
     /* Dining */
     .dining-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .dining-card { background: var(--surface); border: 1px solid var(--slate-200); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; transition: transform 0.15s, box-shadow 0.15s; }
@@ -208,6 +230,9 @@
     .status-candidate { background: var(--sky-50); color: var(--sky-700); border-color: var(--sky-200); }
     .candidate-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
     .candidate-section-title { font-size: 16px; font-weight: 800; color: var(--slate-900); display: inline-flex; align-items: center; gap: 8px; }
+    .candidate-collapse-btn { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--slate-200); background: var(--slate-50); cursor: pointer; font-family: inherit; text-align: left; transition: background 0.15s; }
+    .candidate-collapse-btn:hover { background: var(--slate-100); }
+    .candidate-collapse-body.hidden { display: none; }
     .dining-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .dining-date { padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; background: var(--sky-50); color: var(--sky-700); border: 1px solid var(--sky-200); }
     .dining-venue { font-size: 16px; font-weight: 800; color: var(--slate-900); }
@@ -313,7 +338,7 @@
           <div>
             <div class="eyebrow">🎄 2026 WINTER TRIP · 12/24 – 12/31 · 8天7夜</div>
             <h1>東京・草津・橫濱 冬日玩樂行程 ✈️</h1>
-            <p class="hero-sub">2026/12/23 更新｜已訂餐廳標示固定時間，其餘時段為暫定估算</p>
+            <p class="hero-sub">2026/12/24 更新｜已訂餐廳標示固定時間，其餘時段為暫定估算</p>
           </div>
           <button type="button" onclick="window.print()" class="print-btn no-print">🖨️ 列印 / PDF</button>
         </div>
@@ -366,12 +391,12 @@
         <div id="dayChips" class="day-chips"></div>
         <div class="filter-row">
           <div id="itineraryFilterPills" class="filter-pills">
-            <button type="button" data-filter="all" class="filter-pill pill-all-active">全部時段 (39)</button>
+            <button type="button" data-filter="all" class="filter-pill pill-all-active">全部時段 (40)</button>
             <button type="button" data-filter="confirmed" class="filter-pill pill-confirmed-idle">✓ 已訂位</button>
             <button type="button" data-filter="pending" class="filter-pill pill-pending-idle">! 待確認・待補</button>
             <button type="button" data-filter="flex" class="filter-pill pill-flex-idle">◎ 彈性備案</button>
           </div>
-          <span id="itineraryCountHint" class="result-hint">顯示全部 8 天共 39 筆行程</span>
+          <span id="itineraryCountHint" class="result-hint">顯示全部 8 天共 40 筆行程</span>
         </div>
       </div>
       <div id="itineraryContainer" style="display:flex;flex-direction:column;gap:16px;"></div>
@@ -382,15 +407,27 @@
       <div class="controls-card no-print">
         <div class="filter-row no-border">
           <div id="diningFilterPills" class="filter-pills">
-            <button type="button" data-filter="all" class="filter-pill pill-all-active">全部 (15)</button>
+            <button type="button" data-filter="all" class="filter-pill pill-all-active">全部 (16)</button>
             <button type="button" data-filter="confirmed" class="filter-pill pill-confirmed-idle">✓ 已訂位 (5)</button>
             <button type="button" data-filter="included" class="filter-pill pill-included-idle">♨️ 住宿包含 (1)</button>
-            <button type="button" data-filter="pending" class="filter-pill pill-pending-idle">未訂・待定／候選 (9)</button>
+            <button type="button" data-filter="pending" class="filter-pill pill-pending-idle">未訂・待定／候選 (10)</button>
           </div>
-          <span id="diningCountHint" class="result-hint">依日期排序顯示 15 筆餐飲安排</span>
+          <span id="diningCountHint" class="result-hint">依日期排序顯示 16 筆餐飲安排</span>
         </div>
       </div>
       <div id="diningContainer" class="dining-grid"></div>
+      <div id="day1CandidatesSection" style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
+        <button id="toggleDay1Candidates" type="button" aria-expanded="false" class="candidate-collapse-btn">
+          <span class="candidate-section-title">🌙 12/24 抵達夜晚餐加碼待選 <span id="day1CandidatesBadge" class="tab-badge">8 間</span></span>
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="result-hint">六本木深夜步行 1–7 分・東京車站 21:00 前順路</span>
+            <span id="toggleDay1CandidatesLabel" class="raw-toggle-badge">展開 ▼</span>
+          </span>
+        </button>
+        <div id="day1CandidatesBody" class="candidate-collapse-body hidden">
+          <div id="day1CandidatesContainer" class="dining-grid"></div>
+        </div>
+      </div>
       <div id="yokohamaCandidatesSection" style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
         <div class="candidate-section-head">
           <h2 class="candidate-section-title">⚓️ 橫濱待選名單 <span id="yokohamaCandidatesBadge" class="tab-badge">1 間</span></h2>
@@ -573,7 +610,8 @@
     const ITINERARY_ROWS = [
       { index: 1, day: 1, dateLabel: "12/24（四）Day1", time: "15:00–19:00", title: "台灣 → 東京", location: "成田機場", transport: "星宇航空", note: "抵達後以順利入境、前往飯店為主", status: "normal", maps: [{ label: "成田機場", query: "成田国際空港" }] },
       { index: 2, day: 1, dateLabel: "12/24（四）Day1", time: "出關後", title: "成田 → 六本木／Remm入住", location: "六本木", transport: "N’EX＋東京站計程車（暫定）", note: "依出關及接車時間調整，預估21:30–22:15抵達", status: "flex", maps: [{ label: "Remm 六本木", query: "レム六本木" }] },
-      { index: 3, day: 1, dateLabel: "12/24（四）Day1", time: "入住後", title: "附近吃拉麵、回飯店休息", location: "六本木飯店周邊", transport: "步行", note: "竹虎或AFURI為候選，依抵達時間選擇", status: "flex", maps: [{ label: "竹虎 六本木", query: "麺匠 竹虎 六本木店" }, { label: "AFURI 六本木", query: "AFURI 六本木" }] },
+      { index: 3, day: 1, dateLabel: "12/24（四）Day1", time: "入住後", title: "六本木深夜晚餐（現場擇一）", location: "六本木飯店周邊／東京站備選", transport: "步行", note: "優先直奔 Remm 放兩咖 29 吋行李再輕裝出來吃。竹虎開至 09:00 最穩；AFURI 週四僅至 23:00 且全無現金。點下方可展開完整 10 間候選（六本木烏龍麵／壽司／居酒屋＋東京車站順路備選）", status: "flex", maps: [{ label: "竹虎 六本木", query: "麺匠 竹虎 六本木店" }, { label: "AFURI 六本木", query: "AFURI 六本木交差点" }], hasDay1DinnerDrawer: true },
+      { index: 4, day: 1, dateLabel: "12/24（四）Day1", time: "睡前小酌", title: "BAR Mijas 睡前和酒 Bar（視體力）", location: "六本木 6-7-15 永和ビル 5F", transport: "步行 3–4 分", note: "週四 18:30–翌 03:00（L.O. 02:00–02:30）。純米日本酒＆本格燒酎專門，不定期供應十四代（入座直接問老闆當晚開瓶）與新政 No.6／而今；無正餐僅下酒小菜。16 席、Charge ¥1,000＋10%、可吸菸（有空氣清淨機）。隔天約 08:00 去豪德寺，小酌 1–2 杯別喝太晚", status: "flex", maps: [{ label: "BAR Mijas", query: "BAR Mijas 六本木", url: "https://www.google.com/maps/place/Bar+Mijas/@35.66162,139.732768,17z/data=!3m1!5s0x60188b9d700e6e41:0x54d1111b1bdd6c97!4m8!3m7!1s0x60188b9d704e62bd:0x7bca346baf4035a1!8m2!3d35.66162!4d139.732768!9m1!1b1!16s%2Fg%2F1q628pqh3?entry=ttu" }] },
 
       { index: 4, day: 2, dateLabel: "12/25（五）Day2", time: "約08:00", title: "六本木出發前往豪德寺", location: "六本木 → 豪德寺", transport: "電車＋步行", note: "暫定提早出門還願", status: "flex", maps: [{ label: "豪德寺", query: "豪徳寺" }] },
       { index: 5, day: 2, dateLabel: "12/25（五）Day2", time: "上午", title: "豪德寺還願、返回六本木", location: "豪德寺／六本木", transport: "電車＋步行", note: "上午不加其他遠程景點", status: "normal", maps: [{ label: "豪德寺", query: "豪徳寺" }] },
@@ -620,8 +658,9 @@
     ];
 
     const DINING_ROWS = [
-      { index: 7, sortKey: "12/24-1", meal: "晚餐／宵夜", date: "12/24", cuisine: "拉麵", venue: "竹虎／六本木", note: "入住放行李後簡單吃、休息，未訂位", status: "pending", statusText: "候選・未訂位", mapQuery: "麺匠 竹虎 六本木店" },
-      { index: 10, sortKey: "12/24-2", meal: "拉麵備案", date: "12/24", cuisine: "柚子鹽拉麵", venue: "AFURI／六本木", note: "依抵達時間與當天營業選擇", status: "pending", statusText: "備案", mapQuery: "AFURI 六本木" },
+      { index: 7, sortKey: "12/24-1", meal: "晚餐／宵夜", date: "12/24", cuisine: "拉麵", venue: "麺匠 竹虎／六本木店", note: "Remm 步行 3–4 分。週四營業至隔天 09:00（L.O. 08:30）、年中無休，多晚到都吃得到；有半包廂座位，坐完飛機吃很舒服", status: "pending", statusText: "候選・至09:00最穩", mapQuery: "麺匠 竹虎 六本木店" },
+      { index: 10, sortKey: "12/24-2", meal: "拉麵備案", date: "12/24", cuisine: "柚子鹽拉麵", venue: "AFURI／六本木交差點店", note: "Remm 步行 2 分。⚠️ 週日～週四僅開至 23:00（週五六才至 05:00），且為完全無現金支付（刷卡／Suica）；若 22:15 才入住會較趕，視出關速度決定", status: "pending", statusText: "備案・週四至23:00", mapQuery: "AFURI 六本木交差点" },
+      { index: 16, sortKey: "12/24-3", meal: "睡前 Bar", date: "12/24 睡前", cuisine: "和酒酒吧（日本酒／燒酎）", venue: "BAR Mijas（バー ミハス）／六本木", note: "Remm 步行 3–4 分（六本木 6-7-15 永和ビル 5F）。週四 18:30–翌 03:00（L.O. 02:00–02:30）。無正餐僅下酒小菜；專攻純米日本酒＆本格燒酎，不定期進十四代（入座直接問老闆）與新政 No.6／而今。16 席、Charge ¥1,000＋10%、可吸菸", status: "pending", statusText: "睡前 Bar・免訂位", mapQuery: "BAR Mijas 六本木", mapUrl: "https://www.google.com/maps/place/Bar+Mijas/@35.66162,139.732768,17z/data=!3m1!5s0x60188b9d700e6e41:0x54d1111b1bdd6c97!4m8!3m7!1s0x60188b9d704e62bd:0x7bca346baf4035a1!8m2!3d35.66162!4d139.732768!9m1!1b1!16s%2Fg%2F1q628pqh3?entry=ttu" },
       { index: 1, sortKey: "12/25-1", meal: "聖誕晚餐", date: "12/25 20:30", cuisine: "壽喜燒", venue: "SUKIYAKI 六松／六本木", note: "已確認預訂 2 人（Minato City 106-0032）。取消政策：需於 24 小時前取消；原Shabuzen已取消", status: "confirmed", statusText: "已訂位 20:30・2人", mapQuery: "SUKIYAKI 六松 六本木", proofUrl: "./assets/reservations/2026-12-25-sukiyaki-rokumatsu.jpg" },
       { index: 8, sortKey: "12/26-1", meal: "晚餐", date: "12/26 18:00", cuisine: "旅館料理", venue: "草津舘（草津館）", note: "樂天旅遊（ID 21315099531867／編號 22315097505963／電話 0279-88-2027）。訂單入住 17:00、退房 10:00，含早＋晚餐（官網晚餐 18:00、早餐 08:00，1F 食事處），日式客房 16.2㎡／¥55,000（NT$11,107）", status: "included", statusText: "住宿已含・暫定18:00", mapQuery: "草津館 群馬県吾妻郡草津町草津419", mapUrl: "https://maps.app.goo.gl/4uNVkCBp1XP8mEYo7?g_st=ic", proofs: [{ label: "訂單明細", url: "./assets/reservations/2026-12-26-kusatsukan-detail.jpg" }, { label: "行前通知", url: "./assets/reservations/2026-12-26-kusatsukan-reminder.jpg" }] },
       { index: 9, sortKey: "12/27-1", meal: "晚餐", date: "12/27 20:00", cuisine: "內臟燒肉", venue: "新宿熱情荷爾蒙", note: "已確認預訂 5 人（Shinjuku City 160-0023）；想改19:00但尚未改訂", status: "confirmed", statusText: "已訂 20:00・5人（想改19:00）", mapQuery: "新宿 情熱ホルモン", proofUrl: "./assets/reservations/2026-12-27-jonetsu-horumon.jpg" },
@@ -635,6 +674,139 @@
       { index: 14, sortKey: "12/30-3", meal: "酒吧2", date: "12/30 21:00", cuisine: "立飲酒吧", venue: "AMANDA（野毛・宮川町）", note: "免訂位立飲酒吧（17:00–24:00，週日公休，約 500 日圓 Charge）。爵士樂氛圍＋豐富蘭姆酒、龍舌蘭、Mezcal 收藏。店家最有名：煙燻風味 Mezcalita（メスカリータ）、橫濱精釀啤酒", status: "pending", statusText: "立飲・免訂位", mapQuery: "AMANDA 横浜 宮川町" },
       { index: 15, sortKey: "12/30-4", meal: "宵夜拉麵", date: "12/30 22:30", cuisine: "家系拉麵", venue: "横浜家系ラーメン 黄金家（黃金町）", note: "週三營業至 01:00（週二公休）。推薦必點：濃厚金色豚骨家系拉麵 ＋ 蛋飯（目玉焼き丼，影片推薦）", status: "pending", statusText: "免訂位・營業至01:00", mapQuery: "横浜家系ラーメン 黄金家" },
       { index: 12, sortKey: "12/31-1", meal: "大晦日午餐", date: "12/31 12:30", cuisine: "年末特別營業店", venue: "關內／日本大通周邊", note: "12/31 多數老店公休，推薦備選：① 馬車道 PRIMO 年末午餐（需預約）② Hyatt Regency 等飯店餐廳／BASEGATE ③ 中華街或黄金家（建議先確認大晦日營業）", status: "pending", statusText: "需確認12/31營業", mapQuery: "PRIMO 馬車道 横浜" }
+    ];
+
+    const DAY1_DINNER_OPTIONS = [
+      {
+        group: "original",
+        groupTitle: "原有候選（已核對 12/24 週四營業）",
+        groupHint: "Remm 六本木步行 2–4 分",
+        area: "六本木・原候選",
+        venue: "麺匠 竹虎 六本木店",
+        cuisine: "拉麵",
+        distance: "步行 3–4 分",
+        hours: "週四至翌 09:00",
+        hoursTone: "ok",
+        mapQuery: "麺匠 竹虎 六本木店",
+        note: "年中無休，最穩！不管多晚到都吃得到，有半包廂座位，坐完飛機吃很舒服。"
+      },
+      {
+        group: "original",
+        groupTitle: "原有候選（已核對 12/24 週四營業）",
+        groupHint: "Remm 六本木步行 2–4 分",
+        area: "六本木・原備案",
+        venue: "AFURI 六本木交差點店",
+        cuisine: "柚子鹽拉麵",
+        distance: "步行 2 分",
+        hours: "週四僅至 23:00",
+        hoursTone: "warn",
+        mapQuery: "AFURI 六本木交差点",
+        note: "⚠️ 週日～週四只開到 23:00（週五六才開到 05:00），且全無現金支付（刷卡／Suica）。若 22:15 才入住會偏趕，視出關速度決定。"
+      },
+      {
+        group: "roppongi",
+        groupTitle: "六本木深夜口袋名單（22:00 後安心）",
+        groupHint: "先回 Remm 放行李，步行 1–7 分輕裝吃",
+        area: "六本木・深夜",
+        venue: "TsuruTonTan（つるとんたん）六本木",
+        cuisine: "巨碗烏龍麵",
+        distance: "步行 3–4 分",
+        hours: "週四至翌 08:00",
+        hoursTone: "ok",
+        mapQuery: "つるとんたん 六本木 アクソール六本木",
+        note: "已搬新址到 AXALL 六本木 7F。明太子奶油、和牛壽喜燒烏龍麵等選擇多，環境漂亮舒服，適合第一晚暖胃。"
+      },
+      {
+        group: "roppongi",
+        groupTitle: "六本木深夜口袋名單（22:00 後安心）",
+        groupHint: "先回 Remm 放行李，步行 1–7 分輕裝吃",
+        area: "六本木・深夜",
+        venue: "すしざんまい匠 六本木ラピロス店",
+        cuisine: "平價握壽司",
+        distance: "步行 3 分",
+        hours: "至翌 06:30",
+        hoursTone: "ok",
+        mapQuery: "すしざんまい匠 六本木ラピロス店",
+        note: "免訂位、營業到清晨。半夜想解壽司癮又不想被訂位綁死最方便。"
+      },
+      {
+        group: "roppongi",
+        groupTitle: "六本木深夜口袋名單（22:00 後安心）",
+        groupHint: "先回 Remm 放行李，步行 1–7 分輕裝吃",
+        area: "六本木・深夜",
+        venue: "六本木 鮨処 由い（うみ）",
+        cuisine: "深夜板前壽司",
+        distance: "步行 3–4 分",
+        hours: "17:00–03:30",
+        hoursTone: "warn",
+        mapQuery: "六本木 鮨処 由い",
+        note: "有質感的深夜本格板前壽司（週日休）；平安夜建議出發前先確認空位。"
+      },
+      {
+        group: "roppongi",
+        groupTitle: "六本木深夜口袋名單（22:00 後安心）",
+        groupHint: "先回 Remm 放行李，步行 1–7 分輕裝吃",
+        area: "六本木・深夜",
+        venue: "寿司 六式（Sushi Rokushiki）",
+        cuisine: "深夜創作壽司",
+        distance: "步行 6–7 分",
+        hours: "18:00–03:00",
+        hoursTone: "warn",
+        mapQuery: "寿司 六式 六本木",
+        note: "深夜也能吃到的精緻板前創作鮨（週日休）；平安夜建議出發前先確認空位。"
+      },
+      {
+        group: "roppongi",
+        groupTitle: "六本木深夜口袋名單（22:00 後安心）",
+        groupHint: "先回 Remm 放行李，步行 1–7 分輕裝吃",
+        area: "六本木・深夜",
+        venue: "炉家 YANEURA（ヤネウラ）",
+        cuisine: "炭火居酒屋",
+        distance: "步行 1 分",
+        hours: "開至 02:00",
+        hoursTone: "ok",
+        mapQuery: "炉家 YANEURA 六本木",
+        note: "幾乎就在 Remm 正旁邊，炭烤魚介、野菜配小酒（週日休），放完行李下樓即到。"
+      },
+      {
+        group: "tokyo",
+        groupTitle: "東京車站 21:00 前順路備選",
+        groupHint: "⚠️ 留意拖兩咖 29 吋行李在站內移動較累",
+        area: "東京車站・順路",
+        venue: "六厘舎（東京拉麵街）",
+        cuisine: "濃厚沾麵",
+        distance: "東京站一番街 B1",
+        hours: "至 23:00（L.O. 22:30）",
+        hoursTone: "ok",
+        mapQuery: "六厘舎 東京駅",
+        note: "東京車站超經典沾麵，晚上 9 點後排隊比白天短很多。"
+      },
+      {
+        group: "tokyo",
+        groupTitle: "東京車站 21:00 前順路備選",
+        groupHint: "⚠️ 留意拖兩咖 29 吋行李在站內移動較累",
+        area: "東京車站・順路",
+        venue: "東京煮干し らーめん玉（東京拉麵街）",
+        cuisine: "濃厚煮干拉麵",
+        distance: "東京站一番街 B1",
+        hours: "至 23:30（L.O. 23:00）",
+        hoursTone: "ok",
+        mapQuery: "東京煮干し らーめん玉 東京駅",
+        note: "東京拉麵街開最晚的店，出關稍晚到東京站也能吃。"
+      },
+      {
+        group: "tokyo",
+        groupTitle: "東京車站 21:00 前順路備選",
+        groupHint: "⚠️ 留意拖兩咖 29 吋行李在站內移動較累",
+        area: "東京車站・順路",
+        venue: "立鮨 すし横（八重洲地下街）",
+        cuisine: "江戶前立食壽司",
+        distance: "ヤエチカ改札外",
+        hours: "週四至 22:30（L.O. 22:00）",
+        hoursTone: "warn",
+        mapQuery: "立鮨 すし横 八重洲地下街",
+        note: "出站快速吃幾貫江戶前立食壽司，再直接搭計程車回 Remm 六本木。"
+      }
     ];
 
     const YOKOHAMA_CANDIDATES = [
@@ -677,7 +849,7 @@
     ];
 
     const CHECKLIST_ITEMS = [
-      { id: "c1", day: "12/24・全行程", title: "核對年底期間市集、燈飾、餐廳與酒吧營業時間", detail: "包含 12/24 晚上六本木竹虎／AFURI 拉麵營業狀況" },
+      { id: "c1", day: "12/24・全行程", title: "核對年底期間市集、燈飾、餐廳與酒吧營業時間", detail: "12/24 週四六本木竹虎（至09:00）、AFURI（至23:00、全無現金）、BAR Mijas（至03:00）已核對；其餘年末營業持續留意" },
       { id: "c2", day: "12/26", title: "核對草津舘（草津館）訂房方案的供餐與入住時間", detail: "已補訂單：編號 22315097505963／電話 0279-88-2027，一泊二食、入住 17:00、退房 10:00（官網標準晚餐 18:00、早餐 08:00）" },
       { id: "c3", day: "12/26", title: "確認 12/26 與日本朋友自駕出發的會合時間", detail: "上午從東京出發往草津，順路可停八ッ場休息" },
       { id: "c4", day: "12/26", title: "確認 12/26 大件行李寄放 Remm 六本木尺寸件數", detail: "住宿總表已記載：12/26 退房至 12/27 再入住可免費寄放過夜（預計兩個 29 吋行李箱）" },
@@ -792,6 +964,44 @@
       });
     }
 
+    function renderDay1DinnerDrawerHtml() {
+      const groupOrder = ["original", "roppongi", "tokyo"];
+      const groupsHtml = groupOrder.map(key => {
+        const items = DAY1_DINNER_OPTIONS.filter(o => o.group === key);
+        if (items.length === 0) return "";
+        const rowsHtml = items.map(o => `
+          <div class="drawer-item">
+            <div class="drawer-item-top">
+              <span class="drawer-item-name">${escapeHtml(o.venue)}</span>
+              <div class="drawer-item-meta">
+                <span class="drawer-tag">${escapeHtml(o.cuisine)}</span>
+                <span class="drawer-tag">${escapeHtml(o.distance)}</span>
+                <span class="drawer-tag ${o.hoursTone || ""}">${escapeHtml(o.hours)}</span>
+                <a href="${escapeHtml(o.mapUrl || mapsUrl(o.mapQuery))}" target="_blank" rel="noopener noreferrer" class="map-pill">📍 地圖 ↗</a>
+              </div>
+            </div>
+            <div class="drawer-item-note">${escapeHtml(o.note)}</div>
+          </div>
+        `).join("");
+        return `
+          <div class="drawer-group">
+            <div class="drawer-group-title">${escapeHtml(items[0].groupTitle)} <span class="drawer-group-hint">${escapeHtml(items[0].groupHint)}</span></div>
+            <div class="drawer-list">${rowsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <details class="candidate-drawer">
+          <summary>
+            <span>🍽️ 展開 12/24 晚餐候選名單（原候選 2＋六本木深夜 5＋東京車站順路 3）</span>
+            <span class="drawer-chevron" aria-hidden="true">▼</span>
+          </summary>
+          <div class="drawer-body">${groupsHtml}</div>
+        </details>
+      `;
+    }
+
     function renderItinerary() {
       const container = document.getElementById("itineraryContainer");
       const hint = document.getElementById("itineraryCountHint");
@@ -842,6 +1052,7 @@
                   ${getStatusBadge(row.status)}
                 </div>
                 <p class="item-note">${escapeHtml(row.note)}</p>
+                ${row.hasDay1DinnerDrawer ? renderDay1DinnerDrawerHtml() : ""}
               </div>
             </div>
           `;
@@ -910,10 +1121,40 @@
       hint.textContent = `依日期排序顯示 ${rows.length} 筆餐飲安排`;
     }
 
+    function renderDay1Candidates() {
+      const container = document.getElementById("day1CandidatesContainer");
+      const badge = document.getElementById("day1CandidatesBadge");
+      const extras = DAY1_DINNER_OPTIONS.filter(o => o.group !== "original");
+
+      container.innerHTML = extras.map(r => {
+        const href = r.mapUrl || mapsUrl(r.mapQuery);
+        return `
+          <article class="dining-card candidate">
+            <div class="dining-top">
+              <span class="dining-date">${escapeHtml(r.area)}</span>
+              <span class="status-pill status-candidate">${escapeHtml(r.hours)}</span>
+            </div>
+            <h3 class="dining-venue">${escapeHtml(r.venue)}</h3>
+            <div class="dining-pills">
+              <span class="meal-pill">${escapeHtml(r.distance)}</span>
+              <span class="cuisine-pill">${escapeHtml(r.cuisine)}</span>
+              <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="map-pill">
+                📍 Google Maps <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p class="dining-note">${escapeHtml(r.note)}</p>
+          </article>
+        `;
+      }).join("");
+
+      if (badge) badge.textContent = `${extras.length} 間`;
+    }
+
     function renderYokohamaCandidates() {
       const container = document.getElementById("yokohamaCandidatesContainer");
       const badge = document.getElementById("yokohamaCandidatesBadge");
       const tabBadge = document.getElementById("diningTabBadge");
+      const day1ExtrasCount = DAY1_DINNER_OPTIONS.filter(o => o.group !== "original").length;
 
       container.innerHTML = YOKOHAMA_CANDIDATES.map(r => {
         const href = r.mapUrl || mapsUrl(r.mapQuery);
@@ -937,7 +1178,7 @@
       }).join("");
 
       if (badge) badge.textContent = `${YOKOHAMA_CANDIDATES.length} 間`;
-      if (tabBadge) tabBadge.textContent = `${DINING_ROWS.length + YOKOHAMA_CANDIDATES.length}`;
+      if (tabBadge) tabBadge.textContent = `${DINING_ROWS.length + day1ExtrasCount + YOKOHAMA_CANDIDATES.length}`;
     }
 
     function renderLogisticsTable() {
@@ -1120,6 +1361,17 @@
         });
       });
 
+      const toggleDay1 = document.getElementById("toggleDay1Candidates");
+      const day1Body = document.getElementById("day1CandidatesBody");
+      const day1Label = document.getElementById("toggleDay1CandidatesLabel");
+      if (toggleDay1 && day1Body && day1Label) {
+        toggleDay1.addEventListener("click", () => {
+          const hidden = day1Body.classList.toggle("hidden");
+          day1Label.textContent = hidden ? "展開 ▼" : "收合 ▲";
+          toggleDay1.setAttribute("aria-expanded", hidden ? "false" : "true");
+        });
+      }
+
       const toggleRaw = document.getElementById("toggleRawTable");
       const rawBody = document.getElementById("rawTableBody");
       const rawLabel = document.getElementById("toggleRawLabel");
@@ -1208,6 +1460,7 @@
       renderDayChips();
       renderItinerary();
       renderDining();
+      renderDay1Candidates();
       renderYokohamaCandidates();
       renderLogisticsTable();
       renderChecklist();
