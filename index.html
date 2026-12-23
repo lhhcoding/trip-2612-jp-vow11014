@@ -178,8 +178,18 @@
     .meta-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .map-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--sky-50); color: var(--sky-700); border: 1px solid var(--sky-200); transition: all 0.15s; }
     .map-pill:hover { background: var(--sky-100); border-color: var(--sky-300); }
-    .proof-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--emerald-50); color: var(--emerald-700); border: 1px solid var(--emerald-200); transition: all 0.15s; }
+    .proof-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--emerald-50); color: var(--emerald-700); border: 1px solid var(--emerald-200); transition: all 0.15s; cursor: pointer; }
     .proof-pill:hover { background: var(--emerald-100); border-color: var(--emerald-500); }
+    body.lightbox-open { overflow: hidden; }
+    .lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(15, 23, 42, 0.94); display: flex; flex-direction: column; }
+    .lightbox.hidden { display: none; }
+    .lightbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: calc(12px + env(safe-area-inset-top)) 14px 12px; background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid rgba(255, 255, 255, 0.14); color: #FFFFFF; flex-shrink: 0; }
+    .lightbox-title { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lightbox-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .lightbox-btn { display: inline-flex; align-items: center; gap: 4px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; font-family: inherit; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.12); color: #FFFFFF; cursor: pointer; }
+    .lightbox-btn.close { background: #FFFFFF; color: var(--slate-900); border-color: #FFFFFF; }
+    .lightbox-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; display: flex; align-items: flex-start; justify-content: center; padding: 16px 12px calc(24px + env(safe-area-inset-bottom)); }
+    .lightbox-img { max-width: 100%; width: auto; height: auto; border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); background: #FFFFFF; }
     .trans-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; background: #FFFFFF; color: var(--slate-600); border: 1px solid var(--slate-200); }
     .status-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid; }
     .status-confirmed { background: var(--emerald-50); color: var(--emerald-700); border-color: var(--emerald-200); }
@@ -263,6 +273,10 @@
     .check-row.done .check-title { text-decoration: line-through; color: var(--slate-400); }
     .check-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--slate-500); }
     .check-day { padding: 2px 8px; border-radius: 6px; background: #FFFFFF; border: 1px solid var(--slate-200); font-weight: 700; color: var(--slate-700); }
+    .packing-weather { background: var(--sky-50); border: 1px solid var(--sky-200); border-radius: 14px; padding: 12px 16px; font-size: 12px; color: var(--slate-700); line-height: 1.65; }
+    .packing-group { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .packing-group-title { font-size: 14px; font-weight: 800; color: var(--slate-800); padding-bottom: 4px; border-bottom: 1px solid var(--slate-200); display: flex; align-items: center; justify-content: space-between; }
+    .packing-group-count { font-size: 12px; font-weight: 600; color: var(--slate-500); }
 
     .empty-state { background: var(--surface); border: 1px dashed var(--slate-300); border-radius: 16px; padding: 32px; text-align: center; font-size: 14px; color: var(--slate-500); }
     .footer-note { text-align: center; font-size: 12px; color: var(--slate-400); padding-top: 8px; }
@@ -299,7 +313,7 @@
           <div>
             <div class="eyebrow">🎄 2026 WINTER TRIP · 12/24 – 12/31 · 8天7夜</div>
             <h1>東京・草津・橫濱 冬日玩樂行程 ✈️</h1>
-            <p class="hero-sub">2026/12/21 更新｜已訂餐廳標示固定時間，其餘時段為暫定估算</p>
+            <p class="hero-sub">2026/12/23 更新｜已訂餐廳標示固定時間，其餘時段為暫定估算</p>
           </div>
           <button type="button" onclick="window.print()" class="print-btn no-print">🖨️ 列印 / PDF</button>
         </div>
@@ -339,6 +353,9 @@
         </button>
         <button type="button" role="tab" aria-selected="false" data-tab="checklist" class="tab-btn">
           ✅ 待確認清單 <span id="checklistBadge" class="tab-badge">14待辦</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="packing" class="tab-btn">
+          🧳 打包清單 <span id="packingBadge" class="tab-badge">30未帶</span>
         </button>
       </div>
     </nav>
@@ -500,9 +517,45 @@
       </div>
     </section>
 
+    <!-- VIEW 5: PACKING LIST -->
+    <section id="view-packing" class="view-panel hidden">
+      <div class="packing-weather">
+        <div><strong>行程天數：</strong>12/24–12/31（8 天 7 夜）</div>
+        <div><strong>東京＆橫濱（6 晚）：</strong>白天約 10–12°C、早晚 2–5°C，乾冷少雨、室內暖氣強；晚間看燈飾與橫濱港邊／OMO7 頂樓風大偏冷。</div>
+        <div><strong>草津溫泉（12/26–27 兩天一夜）：</strong>白天 2–6°C、夜間 -5～-1°C，常有積雪／結冰；大行李可免費寄放 Remm 六本木，帶行李袋輕裝上山。</div>
+      </div>
+      <div class="checklist-card">
+        <div class="checklist-top">
+          <div>
+            <h2>🧳 8 天 7 夜冬日打包清單</h2>
+            <p id="packingProgressText" class="checklist-sub">已準備 0 / 30 項（勾選狀態會自動儲存在此瀏覽器）</p>
+          </div>
+          <button id="resetPackingBtn" type="button" class="filter-pill pill-all-idle no-print">重設全部勾選</button>
+        </div>
+        <div class="progress-track">
+          <div id="packingProgressBar" class="progress-fill"></div>
+        </div>
+        <div id="packingContainer" class="checklist-list"></div>
+      </div>
+    </section>
+
     <footer class="footer-note">
       東京・草津・橫濱 8天7夜冬日行程｜資料依據：2026/12/12 版行程試算表（36 筆每日行程、12 筆餐飲＆咖啡、24 筆交通＆待確認）
     </footer>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div id="proofLightbox" class="lightbox hidden no-print" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-bar">
+      <div id="lightboxTitle" class="lightbox-title">訂位截圖</div>
+      <div class="lightbox-actions">
+        <a id="lightboxRawLink" href="#" target="_blank" rel="noopener noreferrer" class="lightbox-btn">原圖 ↗</a>
+        <button id="lightboxCloseBtn" type="button" class="lightbox-btn close" aria-label="關閉">✕ 關閉</button>
+      </div>
+    </div>
+    <div id="lightboxBody" class="lightbox-body">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="訂位截圖預覽" />
+    </div>
   </div>
 
   <script>
@@ -641,6 +694,60 @@
     ];
 
     const STORAGE_KEY = "japan_trip_2026_checklist_v1";
+    const PACKING_STORAGE_KEY = "japan_trip_2026_packing_v1";
+
+    const PACKING_GROUPS = [
+      {
+        title: "🧥 衣物＆禦寒",
+        items: [
+          { id: "p1", tag: "8天洋蔥式", title: "上衣／內搭", detail: "發熱衣 6–7 件（含 1–2 件極暖給草津用）＋ 毛衣／衛衣等中層 4–5 件（日本室內暖氣強，方便穿脫為主）" },
+          { id: "p2", tag: "8天份", title: "下身褲子／裙子", detail: "3–4 件（冬天可重複搭；建議含 1–2 件防風／刷毛褲，或搭發熱褲襪）" },
+          { id: "p3", tag: "禦寒重點", title: "厚外套＋薄外套", detail: "厚羽絨／防風保暖大衣 1 件（草津＆夜間必備）＋ 薄外套／針織開襟衫 1 件（室內洋蔥式疊穿）" },
+          { id: "p4", tag: "草津＆夜風", title: "保暖配件：毛帽、圍巾、手套、發熱褲襪", detail: "毛帽（可蓋耳佳）、圍巾／脖圍、保暖手套（可滑手機佳）、發熱褲襪／內搭褲" },
+          { id: "p5", tag: "草津結冰", title: "防滑防潑水鞋／靴子", detail: "好走、防滑防潑水的靴子或運動鞋（草津積雪結冰，帆布鞋易濕滑、勃肯鞋／拖鞋太冷不建議帶；若穿一般鞋建議噴防水噴霧或備簡易防滑冰爪）" },
+          { id: "p6", tag: "1–2套", title: "睡衣😴", detail: "飯店暖氣偏暖，一般長袖即可；草津舘有提供浴衣" },
+          { id: "p7", tag: "8天份", title: "免洗褲、內衣👙、襪子", detail: "免洗褲／內褲 8–9 件（泡湯多換 1 件）、內衣 3–4 件、襪子 8–9 雙（至少含 2 雙厚毛襪／發熱襪給草津用）" },
+          { id: "p8", tag: "必帶", title: "暖暖包", detail: "手握式＋貼式各帶一些，草津零下＋橫濱吹風必備（日本超商也可補貨）" },
+          { id: "p9", tag: "別忘記", title: "惠鈺的衣服", detail: "確認打包帶上" },
+          { id: "p10", tag: "視行李空間", title: "被被", detail: "飯店暖氣＋羽絨被很夠暖；若是習慣的安撫小被被、行李箱放得下再帶" }
+        ]
+      },
+      {
+        title: "🧴 保養＆個人清潔",
+        items: [
+          { id: "p11", tag: "乾冷補強", title: "臉の清潔化妝＋冬季保濕", detail: "洗面乳、卸妝乳、面膜、化妝水、乳液 ＋ 護唇膏、護手霜、高保濕面霜" },
+          { id: "p12", tag: "泡湯保濕", title: "身體乳（省略痱子粉）", detail: "草津強酸性硫磺泉＋乾冷空氣容易乾癢，身體乳必帶；冬天乾冷可省略痱子粉" },
+          { id: "p13", tag: "8天份", title: "牙齒用品", detail: "牙膏、牙刷、毛巾、牙線、漱口水、牙套盒、新舊牙套（確認 8 天內替換日）" },
+          { id: "p14", tag: "防靜電", title: "頭髮用品", detail: "髮捲、髮夾、瀏海貼、圓梳、直髮梳（冬天易靜電，可帶小瓶護髮油）" },
+          { id: "p15", tag: "8–10天份", title: "隱眼＋眼藥水", detail: "隱形眼鏡 8–10 天份（多備 1–2 副）＋ 人工淚液／眼藥水（室內暖氣很乾）" },
+          { id: "p16", tag: "日常消耗", title: "衛生紙、衛生棉、護墊、濕紙巾、酒精", detail: "天冷易流鼻水，袖珍衛生紙多帶幾包" },
+          { id: "p17", tag: "8–10個", title: "口罩備用", detail: "飛機上與電車防乾燥保暖" },
+          { id: "p18", tag: "⚠️ 必託運", title: "指甲刀、小剪刀、修眉刀", detail: "務必放託運行李，不可隨身登機" }
+        ]
+      },
+      {
+        title: "💊 藥品＆配件",
+        items: [
+          { id: "p19", tag: "常備藥", title: "藥品💊", detail: "EVE、乳酸菌、胃藥、維他命、OK 蹦、痘痘藥（可視需要多備喉糖／感冒藥）" },
+          { id: "p20", tag: "⚠️ 泡湯摘除", title: "耳環戒指", detail: "草津泡硫磺泉前一定要摘下，金屬／銀飾會立刻氧化變黑" },
+          { id: "p21", tag: "雪地防眩", title: "眼鏡👓、墨鏡🕶️", detail: "草津雪地反光＆東京冬日晴天有用" },
+          { id: "p22", tag: "摺疊傘", title: "雨傘🌂", detail: "草津飄雪時擋雪好用" },
+          { id: "p23", tag: "保溫瓶佳", title: "水瓶", detail: "冬天裝熱水很實用" }
+        ]
+      },
+      {
+        title: "📱 3C＆證件錢財",
+        items: [
+          { id: "p24", tag: "最重要", title: "護照❗️❗️❗️", detail: "確認效期大於 6 個月" },
+          { id: "p25", tag: "隨身", title: "錢包👛共用、皮夾、鑰匙🔑、零錢包", detail: "共用錢包與個人皮夾零錢包" },
+          { id: "p26", tag: "現金", title: "日幣($)", detail: "草津溫泉街、香油錢、拉麵與立飲酒吧常用" },
+          { id: "p27", tag: "⚠️ 行動電源隨身", title: "手機📱、充電線、行動電源、耳機、SIM 卡針、網路卡", detail: "低溫耗電快行動電源務必帶足；已合併原清單重複的網卡項目，確認張數與天數涵蓋 8 天" },
+          { id: "p28", tag: "防摔", title: "手機掛繩", detail: "冬天戴手套拍照／拿車票好用" },
+          { id: "p29", tag: "注意託運", title: "自拍棒", detail: "藍牙遙控器若含鋰電池留意航空規範，桿身過長需託運" },
+          { id: "p30", tag: "草津兩天一夜", title: "塑膠袋、行李袋、影印資料、筆", detail: "12/26–27 大行李寄放 Remm 六本木，帶行李袋輕裝去草津；塑膠袋裝泡湯換洗衣物；影印住宿／機票／訂位備份" }
+        ]
+      }
+    ];
     let selectedDay = "all";
     let itineraryFilter = "all";
     let diningFilter = "all";
@@ -922,6 +1029,83 @@
       });
     }
 
+    function loadPackingState() {
+      try {
+        const raw = localStorage.getItem(PACKING_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function savePackingState(state) {
+      try {
+        localStorage.setItem(PACKING_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function renderPacking() {
+      const container = document.getElementById("packingContainer");
+      const progressText = document.getElementById("packingProgressText");
+      const progressBar = document.getElementById("packingProgressBar");
+      const badge = document.getElementById("packingBadge");
+      const state = loadPackingState();
+
+      let doneCount = 0;
+      let total = 0;
+
+      container.innerHTML = PACKING_GROUPS.map(group => {
+        let groupDone = 0;
+        const rowsHtml = group.items.map(item => {
+          total += 1;
+          const checked = Boolean(state[item.id]);
+          if (checked) {
+            doneCount += 1;
+            groupDone += 1;
+          }
+          return `
+            <label for="pkg-${item.id}" class="check-row ${checked ? "done" : ""}">
+              <input type="checkbox" id="pkg-${item.id}" data-id="${item.id}" ${checked ? "checked" : ""} />
+              <div>
+                <div class="check-title">${escapeHtml(item.title)}</div>
+                <div class="check-meta">
+                  <span class="check-day">${escapeHtml(item.tag)}</span>
+                  <span>${escapeHtml(item.detail)}</span>
+                </div>
+              </div>
+            </label>
+          `;
+        }).join("");
+
+        return `
+          <div class="packing-group">
+            <div class="packing-group-title">
+              <span>${escapeHtml(group.title)}</span>
+              <span class="packing-group-count">${groupDone}/${group.items.length}</span>
+            </div>
+            ${rowsHtml}
+          </div>
+        `;
+      }).join("");
+
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      const remain = total - doneCount;
+      progressText.textContent = `已準備 ${doneCount} / ${total} 項（勾選狀態會自動儲存在此瀏覽器）`;
+      progressBar.style.width = `${pct}%`;
+      badge.textContent = remain === 0 ? "全帶齊 ✓" : `${remain}未帶`;
+
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener("change", () => {
+          const nextState = loadPackingState();
+          nextState[cb.getAttribute("data-id")] = cb.checked;
+          savePackingState(nextState);
+          renderPacking();
+        });
+      });
+    }
+
     function updatePillGroup(selector, activeVal) {
       document.querySelectorAll(selector).forEach(btn => {
         const val = btn.getAttribute("data-filter");
@@ -936,7 +1120,8 @@
         itinerary: document.getElementById("view-itinerary"),
         dining: document.getElementById("view-dining"),
         logistics: document.getElementById("view-logistics"),
-        checklist: document.getElementById("view-checklist")
+        checklist: document.getElementById("view-checklist"),
+        packing: document.getElementById("view-packing")
       };
 
       buttons.forEach(btn => {
@@ -985,21 +1170,85 @@
         saveChecklistState({});
         renderChecklist();
       });
+
+      document.getElementById("resetPackingBtn").addEventListener("click", () => {
+        savePackingState({});
+        renderPacking();
+      });
     }
 
     function updateFilterPills(selector, activeVal) {
       updatePillGroup(selector, activeVal);
     }
 
+    function setupLightbox() {
+      const overlay = document.getElementById("proofLightbox");
+      const img = document.getElementById("lightboxImg");
+      const title = document.getElementById("lightboxTitle");
+      const rawLink = document.getElementById("lightboxRawLink");
+      const closeBtn = document.getElementById("lightboxCloseBtn");
+      const body = document.getElementById("lightboxBody");
+      let pushedHistory = false;
+
+      function openLightbox(url, label) {
+        img.src = url;
+        img.alt = label || "訂位截圖預覽";
+        title.textContent = label || "訂位截圖";
+        rawLink.href = url;
+        overlay.classList.remove("hidden");
+        document.body.classList.add("lightbox-open");
+        body.scrollTop = 0;
+        if (window.history && window.history.pushState) {
+          window.history.pushState({ lightbox: true }, "");
+          pushedHistory = true;
+        }
+      }
+
+      function closeLightbox(fromPop) {
+        if (overlay.classList.contains("hidden")) return;
+        overlay.classList.add("hidden");
+        document.body.classList.remove("lightbox-open");
+        img.src = "";
+        if (!fromPop && pushedHistory) {
+          pushedHistory = false;
+          window.history.back();
+        } else {
+          pushedHistory = false;
+        }
+      }
+
+      document.addEventListener("click", (e) => {
+        const pill = e.target.closest("a.proof-pill");
+        if (!pill || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        const url = pill.getAttribute("href");
+        const label = pill.textContent.replace("↗", "").trim();
+        openLightbox(url, label);
+      });
+
+      closeBtn.addEventListener("click", () => closeLightbox(false));
+      body.addEventListener("click", (e) => {
+        if (e.target === body) closeLightbox(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox(false);
+      });
+      window.addEventListener("popstate", () => {
+        if (!overlay.classList.contains("hidden")) closeLightbox(true);
+      });
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       setupTabs();
       setupFilters();
+      setupLightbox();
       renderDayChips();
       renderItinerary();
       renderDining();
       renderYokohamaCandidates();
       renderLogisticsTable();
       renderChecklist();
+      renderPacking();
     });
   </script>
 </body>
