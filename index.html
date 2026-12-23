@@ -694,59 +694,39 @@
     ];
 
     const STORAGE_KEY = "japan_trip_2026_checklist_v1";
-    const PACKING_STORAGE_KEY = "japan_trip_2026_packing_v1";
+    const PACKING_STORAGE_KEY = "japan_trip_2026_packing_v2";
 
-    const PACKING_GROUPS = [
-      {
-        title: "🧥 衣物＆禦寒",
-        items: [
-          { id: "p1", tag: "8天洋蔥式", title: "上衣／內搭", detail: "發熱衣 6–7 件（含 1–2 件極暖給草津用）＋ 毛衣／衛衣等中層 4–5 件（日本室內暖氣強，方便穿脫為主）" },
-          { id: "p2", tag: "8天份", title: "下身褲子／裙子", detail: "3–4 件（冬天可重複搭；建議含 1–2 件防風／刷毛褲，或搭發熱褲襪）" },
-          { id: "p3", tag: "禦寒重點", title: "厚外套＋薄外套", detail: "厚羽絨／防風保暖大衣 1 件（草津＆夜間必備）＋ 薄外套／針織開襟衫 1 件（室內洋蔥式疊穿）" },
-          { id: "p4", tag: "草津＆夜風", title: "保暖配件：毛帽、圍巾、手套、發熱褲襪", detail: "毛帽（可蓋耳佳）、圍巾／脖圍、保暖手套（可滑手機佳）、發熱褲襪／內搭褲" },
-          { id: "p5", tag: "草津結冰", title: "防滑防潑水鞋／靴子", detail: "好走、防滑防潑水的靴子或運動鞋（草津積雪結冰，帆布鞋易濕滑、勃肯鞋／拖鞋太冷不建議帶；若穿一般鞋建議噴防水噴霧或備簡易防滑冰爪）" },
-          { id: "p6", tag: "1–2套", title: "睡衣😴", detail: "飯店暖氣偏暖，一般長袖即可；草津舘有提供浴衣" },
-          { id: "p7", tag: "8天份", title: "免洗褲、內衣👙、襪子", detail: "免洗褲／內褲 8–9 件（泡湯多換 1 件）、內衣 3–4 件、襪子 8–9 雙（至少含 2 雙厚毛襪／發熱襪給草津用）" },
-          { id: "p8", tag: "必帶", title: "暖暖包", detail: "手握式＋貼式各帶一些，草津零下＋橫濱吹風必備（日本超商也可補貨）" },
-          { id: "p9", tag: "別忘記", title: "惠鈺的衣服", detail: "確認打包帶上" },
-          { id: "p10", tag: "視行李空間", title: "被被", detail: "飯店暖氣＋羽絨被很夠暖；若是習慣的安撫小被被、行李箱放得下再帶" }
-        ]
-      },
-      {
-        title: "🧴 保養＆個人清潔",
-        items: [
-          { id: "p11", tag: "乾冷補強", title: "臉の清潔化妝＋冬季保濕", detail: "洗面乳、卸妝乳、面膜、化妝水、乳液 ＋ 護唇膏、護手霜、高保濕面霜" },
-          { id: "p12", tag: "泡湯保濕", title: "身體乳（省略痱子粉）", detail: "草津強酸性硫磺泉＋乾冷空氣容易乾癢，身體乳必帶；冬天乾冷可省略痱子粉" },
-          { id: "p13", tag: "8天份", title: "牙齒用品", detail: "牙膏、牙刷、毛巾、牙線、漱口水、牙套盒、新舊牙套（確認 8 天內替換日）" },
-          { id: "p14", tag: "防靜電", title: "頭髮用品", detail: "髮捲、髮夾、瀏海貼、圓梳、直髮梳（冬天易靜電，可帶小瓶護髮油）" },
-          { id: "p15", tag: "8–10天份", title: "隱眼＋眼藥水", detail: "隱形眼鏡 8–10 天份（多備 1–2 副）＋ 人工淚液／眼藥水（室內暖氣很乾）" },
-          { id: "p16", tag: "日常消耗", title: "衛生紙、衛生棉、護墊、濕紙巾、酒精", detail: "天冷易流鼻水，袖珍衛生紙多帶幾包" },
-          { id: "p17", tag: "8–10個", title: "口罩備用", detail: "飛機上與電車防乾燥保暖" },
-          { id: "p18", tag: "⚠️ 必託運", title: "指甲刀、小剪刀、修眉刀", detail: "務必放託運行李，不可隨身登機" }
-        ]
-      },
-      {
-        title: "💊 藥品＆配件",
-        items: [
-          { id: "p19", tag: "常備藥", title: "藥品💊", detail: "EVE、乳酸菌、胃藥、維他命、OK 蹦、痘痘藥（可視需要多備喉糖／感冒藥）" },
-          { id: "p20", tag: "⚠️ 泡湯摘除", title: "耳環戒指", detail: "草津泡硫磺泉前一定要摘下，金屬／銀飾會立刻氧化變黑" },
-          { id: "p21", tag: "雪地防眩", title: "眼鏡👓、墨鏡🕶️", detail: "草津雪地反光＆東京冬日晴天有用" },
-          { id: "p22", tag: "摺疊傘", title: "雨傘🌂", detail: "草津飄雪時擋雪好用" },
-          { id: "p23", tag: "保溫瓶佳", title: "水瓶", detail: "冬天裝熱水很實用" }
-        ]
-      },
-      {
-        title: "📱 3C＆證件錢財",
-        items: [
-          { id: "p24", tag: "最重要", title: "護照❗️❗️❗️", detail: "確認效期大於 6 個月" },
-          { id: "p25", tag: "隨身", title: "錢包👛共用、皮夾、鑰匙🔑、零錢包", detail: "共用錢包與個人皮夾零錢包" },
-          { id: "p26", tag: "現金", title: "日幣($)", detail: "草津溫泉街、香油錢、拉麵與立飲酒吧常用" },
-          { id: "p27", tag: "⚠️ 行動電源隨身", title: "手機📱、充電線、行動電源、耳機、SIM 卡針、網路卡", detail: "低溫耗電快行動電源務必帶足；已合併原清單重複的網卡項目，確認張數與天數涵蓋 8 天" },
-          { id: "p28", tag: "防摔", title: "手機掛繩", detail: "冬天戴手套拍照／拿車票好用" },
-          { id: "p29", tag: "注意託運", title: "自拍棒", detail: "藍牙遙控器若含鋰電池留意航空規範，桿身過長需託運" },
-          { id: "p30", tag: "草津兩天一夜", title: "塑膠袋、行李袋、影印資料、筆", detail: "12/26–27 大行李寄放 Remm 六本木，帶行李袋輕裝去草津；塑膠袋裝泡湯換洗衣物；影印住宿／機票／訂位備份" }
-        ]
-      }
+    const PACKING_ITEMS = [
+      { id: "p1", tag: "8天＋冬日禦寒", title: "衣服、厚薄外套、帽子＆保暖配件", detail: "發熱衣 6–7 件（含 1–2 件極暖給草津用）、中層毛衣／衛衣 4–5 件、下身 3–4 件（建議含防風／刷毛褲）；厚羽絨／防風保暖大衣 1 件＋薄外套／針織開襟衫 1 件；毛帽（可蓋耳佳）、圍巾／脖圍、保暖手套（可滑手機佳）、發熱褲襪" },
+      { id: "p2", tag: "1–2套", title: "睡衣😴", detail: "飯店暖氣偏暖，一般長袖即可；草津舘有提供浴衣" },
+      { id: "p3", tag: "8天份", title: "免洗褲、內衣👙、襪子", detail: "免洗褲／內褲 8–9 件（泡湯多換 1 件）、內衣 3–4 件、襪子 8–9 雙（至少含 2 雙厚毛襪／發熱襪給草津用）" },
+      { id: "p4", tag: "⚠️ 泡湯摘除", title: "耳環戒指", detail: "草津泡硫磺泉前一定要摘下，金屬／銀飾會立刻氧化變黑" },
+      { id: "p5", tag: "冬季乾冷補強", title: "臉の清潔化妝＋冬季保濕", detail: "洗面乳、卸妝乳、面膜、化妝水、乳液 ＋ 護唇膏、護手霜、高保濕面霜" },
+      { id: "p6", tag: "常備藥", title: "藥品💊", detail: "EVE、乳酸菌、胃藥、維他命、OK 蹦、痘痘藥（可視需要多備喉糖／感冒藥）" },
+      { id: "p7", tag: "防靜電", title: "頭髮用品", detail: "髮捲、髮夾、瀏海貼、圓梳、直髮梳（冬天易靜電，可帶小瓶護髮油）" },
+      { id: "p8", tag: "草津結冰調整", title: "鞋子（防滑防潑水鞋／靴子）", detail: "改帶好走、防滑防潑水的靴子或運動鞋（草津積雪結冰，帆布鞋易濕滑、勃肯鞋／拖鞋太冷不建議帶；若穿一般鞋建議噴防水噴霧或備簡易防滑冰爪）" },
+      { id: "p9", tag: "8天份", title: "牙齒用品", detail: "牙膏、牙刷、毛巾、牙線、漱口水、牙套盒、新舊牙套（確認 8 天內替換日）" },
+      { id: "p10", tag: "⚠️ 行動電源隨身", title: "手機📱（充電線、行動電源、耳機、SIM 卡針、網路卡）", detail: "低溫耗電快行動電源務必帶足；確認網路卡張數與天數涵蓋 8 天" },
+      { id: "p11", tag: "隨身", title: "錢包👛共用、皮夾、鑰匙🔑、零錢包", detail: "共用錢包與個人皮夾、鑰匙、零錢包" },
+      { id: "p12", tag: "最重要", title: "護照❗️❗️❗️", detail: "確認效期大於 6 個月" },
+      { id: "p13", tag: "摺疊傘", title: "雨傘🌂", detail: "草津飄雪時擋雪好用" },
+      { id: "p14", tag: "8–10天份", title: "隱眼＋眼藥水", detail: "隱形眼鏡 8–10 天份（多備 1–2 副）＋ 人工淚液／眼藥水（室內暖氣很乾）" },
+      { id: "p15", tag: "保溫瓶佳", title: "水瓶", detail: "冬天裝熱水很實用" },
+      { id: "p16", tag: "日常消耗", title: "衛生紙、衛生棉、護墊、濕紙巾、酒精", detail: "天冷易流鼻水，袖珍衛生紙多帶幾包" },
+      { id: "p17", tag: "隨身", title: "筆", detail: "填寫入境／備用" },
+      { id: "p18", tag: "草津兩天一夜", title: "塑膠袋、行李袋（兩天一夜草津溫泉用）", detail: "12/26–27 大行李免費寄放 Remm 六本木，帶行李袋輕裝去草津；塑膠袋裝泡湯換洗衣物" },
+      { id: "p19", tag: "必帶", title: "暖暖包", detail: "原本打問號 → 建議必帶！手握式＋貼式各帶一些，草津零下＋橫濱吹風必備（日本超商也可補貨）" },
+      { id: "p20", tag: "泡湯保濕", title: "身體乳（痱子粉可省略）", detail: "草津強酸性硫磺泉＋乾冷空氣容易乾癢，身體乳必帶；冬天乾冷可省略痱子粉" },
+      { id: "p21", tag: "雪地防眩", title: "眼鏡👓、墨鏡🕶️", detail: "草津雪地反光＆東京冬日晴天有用" },
+      { id: "p22", tag: "視行李空間", title: "被被", detail: "飯店暖氣＋羽絨被很夠暖；若是習慣的安撫小被被、行李箱放得下再帶" },
+      { id: "p23", tag: "8–10個", title: "口罩備用", detail: "飛機上與電車防乾燥保暖" },
+      { id: "p24", tag: "⚠️ 必託運", title: "指甲刀、小剪刀、修眉刀", detail: "務必放託運行李，不可隨身登機" },
+      { id: "p25", tag: "現金", title: "日幣($)", detail: "草津溫泉街、香油錢、拉麵與立飲酒吧常用" },
+      { id: "p26", tag: "再次確認", title: "網卡", detail: "確認張數與天數涵蓋 8 天（與手機配件一同再次核對）" },
+      { id: "p27", tag: "別忘記", title: "惠鈺的衣服", detail: "確認打包帶上" },
+      { id: "p28", tag: "注意託運", title: "自拍棒", detail: "藍牙遙控器若含鋰電池留意航空規範，桿身過長需託運" },
+      { id: "p29", tag: "紙本備份", title: "影印的資料", detail: "住宿確認單、機票、餐廳訂位備份" },
+      { id: "p30", tag: "防摔", title: "手機掛繩", detail: "冬天戴手套拍照／拿車票好用" }
     ];
     let selectedDay = "all";
     let itineraryFilter = "all";
@@ -1054,41 +1034,24 @@
       const state = loadPackingState();
 
       let doneCount = 0;
-      let total = 0;
-
-      container.innerHTML = PACKING_GROUPS.map(group => {
-        let groupDone = 0;
-        const rowsHtml = group.items.map(item => {
-          total += 1;
-          const checked = Boolean(state[item.id]);
-          if (checked) {
-            doneCount += 1;
-            groupDone += 1;
-          }
-          return `
-            <label for="pkg-${item.id}" class="check-row ${checked ? "done" : ""}">
-              <input type="checkbox" id="pkg-${item.id}" data-id="${item.id}" ${checked ? "checked" : ""} />
-              <div>
-                <div class="check-title">${escapeHtml(item.title)}</div>
-                <div class="check-meta">
-                  <span class="check-day">${escapeHtml(item.tag)}</span>
-                  <span>${escapeHtml(item.detail)}</span>
-                </div>
-              </div>
-            </label>
-          `;
-        }).join("");
-
+      container.innerHTML = PACKING_ITEMS.map(item => {
+        const checked = Boolean(state[item.id]);
+        if (checked) doneCount += 1;
         return `
-          <div class="packing-group">
-            <div class="packing-group-title">
-              <span>${escapeHtml(group.title)}</span>
-              <span class="packing-group-count">${groupDone}/${group.items.length}</span>
+          <label for="pkg-${item.id}" class="check-row ${checked ? "done" : ""}">
+            <input type="checkbox" id="pkg-${item.id}" data-id="${item.id}" ${checked ? "checked" : ""} />
+            <div>
+              <div class="check-title">${escapeHtml(item.title)}</div>
+              <div class="check-meta">
+                <span class="check-day">${escapeHtml(item.tag)}</span>
+                <span>${escapeHtml(item.detail)}</span>
+              </div>
             </div>
-            ${rowsHtml}
-          </div>
+          </label>
         `;
       }).join("");
+
+      const total = PACKING_ITEMS.length;
 
       const pct = total ? Math.round((doneCount / total) * 100) : 0;
       const remain = total - doneCount;
