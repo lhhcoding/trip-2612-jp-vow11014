@@ -792,6 +792,21 @@
     .drawer-tag.ok { background: var(--emerald-50); color: var(--emerald-700); border-color: var(--emerald-200); }
     .drawer-tag.warn { background: var(--amber-50); color: var(--amber-700); border-color: var(--amber-200); }
     .drawer-item-note { font-size: 12px; color: var(--slate-600); line-height: 1.5; }
+    .route-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .route-note-line {
+      font-size: 12px;
+      color: var(--slate-700);
+      line-height: 1.55;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+    }
 
     /* VIEW 2: DINING */
     .dining-grid {
@@ -1386,6 +1401,10 @@
               <div class="kv-detail">N’EX T2 參考約 19:53／20:47／21:47 末班，到東京站轉計程車。勿搭京成線；備案 TYO-NRT 巴士（¥1,500、至 22:45）或 JR 總武線快速。</div>
             </div>
             <div class="kv-item">
+              <div class="kv-title">六本木 → 豪德寺（12/25）</div>
+              <div class="kv-detail">路線 A：Remm 走 7 分至乃木坂搭千代田線 → 代代木上原轉小田急「各站停車」至豪德寺站走 10–15 分（約 ¥350，⚠️ 準急／急行不停）；路線 B：六本木 → 青山一丁目 → 三軒茶屋轉世田谷線至宮之坂站走 5 分（約 ¥626）。寺務所 08:00–15:00。</div>
+            </div>
+            <div class="kv-item">
               <div class="kv-title">東京 ↔ 草津（12/26–27）</div>
               <div class="kv-detail">日本朋友自駕，去程順路停八ッ場（不特地繞路）；回程約 13:00–13:30 出發留塞車緩衝。</div>
             </div>
@@ -1500,7 +1519,7 @@
     </section>
 
     <footer class="footer-note">
-      東京・草津・橫濱 8天7夜冬日行程｜2026/12/24 更新
+      東京・草津・橫濱 8天7夜冬日行程｜2026/12/25 更新
     </footer>
   </div>
 
@@ -1536,8 +1555,8 @@
       { id: "i3", day: 1, time: "入住後", title: "六本木深夜晚餐（現場擇一）", transport: "步行", brief: "先放行李輕裝吃；竹虎至 09:00 最穩，AFURI 僅至 23:00", note: "優先直奔 Remm 放兩咖 29 吋行李再輕裝出來吃。竹虎開至 09:00 最穩；AFURI 週四僅至 23:00 且全無現金。點下方可展開完整 10 間候選（六本木烏龍麵／壽司／居酒屋＋東京車站順路備選）。", status: "flex", maps: [{ label: "竹虎 六本木", query: "麺匠 竹虎 六本木店" }, { label: "AFURI 六本木", query: "AFURI 六本木交差点" }], hasDay1DinnerDrawer: true },
       { id: "i4", day: 1, time: "睡前小酌", title: "BAR Mijas 和酒 Bar（視體力）", transport: "步行 3–4 分", brief: "純米日本酒＆燒酎專門・至 03:00（Charge ¥1,000＋10%）", note: "六本木 6-7-15 永和ビル 5F。週四 18:30–翌 03:00（L.O. 02:00–02:30）。純米日本酒＆本格燒酎專門，不定期供應十四代（入座直接問老闆當晚開瓶）與新政 No.6／而今；無正餐僅下酒小菜。16 席、Charge ¥1,000＋10%、可吸菸（有空氣清淨機）。隔天約 08:00 去豪德寺，小酌 1–2 杯別喝太晚。", status: "flex", maps: [{ label: "BAR Mijas", query: "BAR Mijas 六本木", url: "https://www.google.com/maps/place/Bar+Mijas/@35.66162,139.732768,17z/data=!3m1!5s0x60188b9d700e6e41:0x54d1111b1bdd6c97!4m8!3m7!1s0x60188b9d704e62bd:0x7bca346baf4035a1!8m2!3d35.66162!4d139.732768!9m1!1b1!16s%2Fg%2F1q628pqh3?entry=ttu" }] },
 
-      { id: "i5", day: 2, time: "約 08:00", title: "出發前往豪德寺", transport: "電車＋步行", brief: "暫定提早出門還願", note: "暫定提早出門還願", status: "flex", maps: [{ label: "豪德寺", query: "豪徳寺" }] },
-      { id: "i6", day: 2, time: "上午", title: "豪德寺還願・返回六本木", transport: "電車＋步行", brief: "上午不加其他遠程景點", note: "上午不加其他遠程景點", status: "normal", maps: [{ label: "豪德寺", query: "豪徳寺" }] },
+      { id: "i5", day: 2, time: "約 08:00", title: "出發前往豪德寺", transport: "電車＋步行", brief: "從 Remm 六本木出發｜路線 A 乃木坂轉各停最順／路線 B 世田谷線宮之坂出站走 5 分", note: "從 Remm 六本木出發｜路線 A 乃木坂轉各停最順／路線 B 世田谷線宮之坂出站走 5 分", status: "flex", maps: [{ label: "豪德寺", query: "豪徳寺" }, { label: "路線A 乃木坂→豪德寺", url: "https://www.google.com/maps/dir/?api=1&origin=%E4%B9%83%E6%9C%A8%E5%9D%82%E9%A7%85&destination=%E8%B1%AA%E5%BE%B3%E5%AF%BA&travelmode=transit" }, { label: "路線B 六本木→宮之坂", url: "https://www.google.com/maps/dir/?api=1&origin=%E5%85%AD%E6%9C%AC%E6%9C%A8%E9%A7%85&destination=%E5%AE%AE%E3%81%AE%E5%9D%82%E9%A7%85&travelmode=transit" }], hasGotokujiRouteDrawer: true },
+      { id: "i6", day: 2, time: "上午", title: "豪德寺還願・返回六本木", transport: "電車＋步行", brief: "境內 06:00–17:00・寺務所 08:00–15:00；上午不加其他遠程景點", note: "境內 06:00–17:00（免費），寺務所（招福貓／御守／御朱印）08:00–15:00；還願招福貓直接放回境內「招福貓奉納所」即可。上午不加其他遠程景點。", status: "normal", maps: [{ label: "豪德寺", query: "豪徳寺" }, { label: "回程 豪德寺→Remm", url: "https://www.google.com/maps/dir/?api=1&origin=%E8%B1%AA%E5%BE%B3%E5%AF%BA&destination=%E3%83%AC%E3%83%A0%E5%85%AD%E6%9C%AC%E6%9C%A8&travelmode=transit" }] },
       { id: "i7", day: 2, time: "中午～下午", title: "午餐・六本木聖誕市集", transport: "步行", brief: "Roppongi Hills 午餐未定，市集小食熱飲彈性逛", note: "午餐未定，市集小食與熱飲可彈性安排", status: "flex", maps: [{ label: "Roppongi Hills", query: "六本木ヒルズ" }] },
       { id: "i8", day: 2, time: "下午", title: "麻布台之丘聖誕活動", transport: "步行／地鐵", brief: "與六本木市集擇重點，視體力調整", note: "與六本木市集擇重點，視體力調整", status: "flex", maps: [{ label: "麻布台之丘", query: "麻布台ヒルズ" }] },
       { id: "i9", day: 2, time: "傍晚", title: "六本木櫸坂燈飾散步", transport: "步行", brief: "東京鐵塔改列 12/27 晚餐後彈性", note: "東京鐵塔改列 27 日晚餐後彈性行程", status: "normal", maps: [{ label: "六本木櫸坂", query: "六本木けやき坂通り" }] },
@@ -1597,6 +1616,39 @@
       { id: "d14", meal: "酒吧 2", date: "12/30 21:00", cuisine: "立飲酒吧", venue: "AMANDA（野毛・宮川町）", brief: "免訂位（Charge ¥500）｜煙燻 Mezcalita、橫濱精釀", note: "免訂位立飲酒吧（17:00–24:00，週日公休，約 500 日圓 Charge）。爵士樂氛圍＋豐富蘭姆酒、龍舌蘭、Mezcal 收藏。店家最有名：煙燻風味 Mezcalita（メスカリータ）、橫濱精釀啤酒。", status: "pending", statusText: "立飲免訂位", mapQuery: "AMANDA 横浜 宮川町" },
       { id: "d15", meal: "宵夜拉麵", date: "12/30 22:30", cuisine: "家系拉麵", venue: "横浜家系ラーメン 黄金家", brief: "週三至 01:00｜必點：濃厚金色豚骨拉麵＋蛋飯", note: "週三營業至 01:00（週二公休）。推薦必點：濃厚金色豚骨家系拉麵 ＋ 蛋飯（目玉焼き丼，影片推薦）。", status: "pending", statusText: "至 01:00", mapQuery: "横浜家系ラーメン 黄金家" },
       { id: "d16", meal: "大晦日午餐", date: "12/31 12:30", cuisine: "年末特別營業", venue: "關內／日本大通周邊", brief: "老店多公休；備選 PRIMO／飯店／BASEGATE／中華街", note: "12/31 多數老店公休，推薦備選：① 馬車道 PRIMO 年末午餐（需預約）② Hyatt Regency 等飯店餐廳／BASEGATE ③ 中華街或黄金家（建議先確認大晦日營業）。", status: "pending", statusText: "需確認營業", mapQuery: "PRIMO 馬車道 横浜" }
+    ];
+
+    const GOTOKUJI_ROUTES = [
+      {
+        name: "路線 A：最順・轉車最少（推薦）",
+        badge: "推薦",
+        badgeTone: "ok",
+        tags: ["搭車 20–25 分", "含步行約 40–45 分", "IC 約 ¥350"],
+        steps: "Remm 六本木步行 7 分 → 乃木坂站（東京 Metro 千代田線，往代代木上原）→ 代代木上原站轉乘「小田急小田原線・各站停車」→ 豪德寺站下車，步行 10–15 分抵達豪德寺。",
+        links: [
+          { label: "🧭 路線 A 導航（乃木坂→豪德寺）", origin: "乃木坂駅", destination: "豪徳寺", mode: "transit" },
+          { label: "🚶 Remm → 乃木坂站", origin: "レム六本木", destination: "乃木坂駅", mode: "walking" },
+          { label: "🚶 豪德寺站 → 豪德寺", origin: "豪徳寺駅", destination: "豪徳寺", mode: "walking" }
+        ]
+      },
+      {
+        name: "路線 B：出站走最近・世田谷線（可遇招財貓電車）",
+        badge: "出站走 5 分",
+        badgeTone: "",
+        tags: ["搭車約 40 分", "轉車 2 次", "IC 約 ¥626"],
+        steps: "Remm 六本木步行 1 分 → 六本木站（都營大江戶線 1 站）→ 青山一丁目站轉「半藏門線（直通東急田園都市線）」→ 三軒茶屋站轉「東急世田谷線」→ 宮之坂站下車，步行 5 分抵達豪德寺。",
+        links: [
+          { label: "🧭 路線 B 導航（六本木→宮之坂）", origin: "六本木駅", destination: "宮の坂駅", mode: "transit" },
+          { label: "🚶 宮之坂站 → 豪德寺（5 分）", origin: "宮の坂駅", destination: "豪徳寺", mode: "walking" }
+        ]
+      }
+    ];
+
+    const GOTOKUJI_NOTES = [
+      { warn: true, text: "⚠️ 小田急「準急／急行」不停豪德寺站：務必搭「各站停車」。從乃木坂若搭到直通小田急的「各停」可直達免換車；若搭到準急，記得在代代木上原或下北澤換各停。" },
+      { warn: false, text: "🕗 開放＆寺務所時間：境內 06:00–17:00（免費入場）；寺務所（招福貓／御守／御朱印）08:00–15:00。08:00 出發抵達剛好開門、人也最少。" },
+      { warn: false, text: "🐱 還願方式：帶回來還願的招福貓直接放回境內「招福貓奉納所」即可（不用排寺務所）；若要新請一隻或拿御朱印才需至寺務所辦理。" },
+      { warn: false, text: "🚃 回程小提案：去程走路線 A 最省時；回程若想體驗世田谷線「幸福的招財貓電車」，可改從宮之坂站搭往三軒茶屋回六本木（備案也可走新宿轉大江戶線）。" }
     ];
 
     const DAY1_DINNER_OPTIONS = [
@@ -1737,6 +1789,10 @@
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
     }
 
+    function mapsDirUrl(origin, destination, mode = "transit") {
+      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=${encodeURIComponent(mode)}`;
+    }
+
     function getTodayMmDd() {
       const now = new Date();
       const m = String(now.getMonth() + 1).padStart(2, "0");
@@ -1818,6 +1874,51 @@
           renderItinerary();
         });
       });
+    }
+
+    function renderGotokujiRouteDrawerHtml() {
+      const routesHtml = GOTOKUJI_ROUTES.map(r => `
+        <div class="drawer-item">
+          <div class="drawer-item-top">
+            <span class="drawer-item-name">${escapeHtml(r.name)}</span>
+            <div class="drawer-item-meta">
+              ${r.badge ? `<span class="drawer-tag ${r.badgeTone || ""}">${escapeHtml(r.badge)}</span>` : ""}
+              ${(r.tags || []).map(t => `<span class="drawer-tag">${escapeHtml(t)}</span>`).join("")}
+            </div>
+          </div>
+          <div class="drawer-item-note">${escapeHtml(r.steps)}</div>
+          <div class="action-row">
+            ${(r.links || []).map(l => `
+              <a href="${escapeHtml(mapsDirUrl(l.origin, l.destination, l.mode))}" target="_blank" rel="noopener noreferrer" class="act-link">
+                ${escapeHtml(l.label)} ↗
+              </a>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      const notesHtml = GOTOKUJI_NOTES.map(n => `
+        <div class="${n.warn ? "note-alert" : "route-note-line"}">${escapeHtml(n.text)}</div>
+      `).join("");
+
+      return `
+        <details class="candidate-drawer" open>
+          <summary>
+            <span>🚃 豪德寺 2 條交通路線（Google Maps 導航）＆ 注意事項</span>
+            <span class="drawer-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="drawer-body">
+            <div class="drawer-group">
+              <div class="drawer-group-title">📍 兩條推薦路線 <span class="drawer-group-hint">從 Remm 六本木出發，點按鈕直接開 Google Maps 導航</span></div>
+              <div class="drawer-list">${routesHtml}</div>
+            </div>
+            <div class="drawer-group">
+              <div class="drawer-group-title">📌 注意事項 <span class="drawer-group-hint">乘車避雷・寺務所時間・還願提醒</span></div>
+              <div class="route-notes">${notesHtml}</div>
+            </div>
+          </div>
+        </details>
+      `;
     }
 
     function renderDay1DinnerDrawerHtml() {
@@ -1947,6 +2048,7 @@
                   </div>
                 ` : ""}
                 ${extra ? `<div class="note-box ${isExpanded ? "" : "hidden"}" data-note-box="${row.id}">${formatNoteBoxHtml(row.note)}</div>` : ""}
+                ${row.hasGotokujiRouteDrawer ? renderGotokujiRouteDrawerHtml() : ""}
                 ${row.hasDay1DinnerDrawer ? renderDay1DinnerDrawerHtml() : ""}
               </div>
             </div>
