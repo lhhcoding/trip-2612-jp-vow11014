@@ -393,7 +393,7 @@
           🚆 交通＆住宿 <span class="tab-badge">24項</span>
         </button>
         <button type="button" role="tab" aria-selected="false" data-tab="checklist" class="tab-btn">
-          ✅ 待確認清單 <span id="checklistBadge" class="tab-badge">14待辦</span>
+          ✅ 待確認清單 <span id="checklistBadge" class="tab-badge">15待辦</span>
         </button>
         <button type="button" role="tab" aria-selected="false" data-tab="packing" class="tab-btn">
           🧳 打包清單 <span id="packingBadge" class="tab-badge">30未帶</span>
@@ -463,14 +463,14 @@
               <span>去程｜12/24（四）台灣 → 成田機場</span>
               <span class="flight-time" style="color:var(--sky-700);border-color:var(--sky-200);">15:00 – 19:00</span>
             </div>
-            <p>抵達後以順利入境、前往飯店為主。暫選 N’EX 到東京站，再搭計程車至 Remm 六本木（依出關後班次決定，預估 21:30–22:15 抵達）。</p>
+            <p>抵達後以順利入境、前往飯店為主。暫選 N’EX 到東京站，再搭計程車至 Remm 六本木（依出關後班次決定，預估 21:30–22:15 抵達）。⚠️ 受 12/23 押上線脫軌影響，<strong>勿改搭京成線</strong>；若今晚 N’EX 滿席或排隊久，立刻轉搭 <strong>TYO-NRT 巴士</strong>（¥1,500、至約 22:45）或 JR 總武線快速進東京站，並順手先劃 12/31 回程 N’EX 位。</p>
           </div>
           <div class="flight-box back">
             <div class="flight-head">
               <span>回程｜12/31（四）成田機場 → 台灣</span>
               <span class="flight-time" style="color:var(--indigo-700);border-color:var(--indigo-200);">20:10 – 23:20</span>
             </div>
-            <p>14:00–14:30 由橫濱取行李出發，預留年末交通及機場報到時間，建議約 17:00 前後抵達成田機場（N’EX 列首選，班次待核對）。</p>
+            <p>14:00–14:30 由橫濱取行李出發，預留年末交通及機場報到時間，建議約 17:00 前後抵達成田機場（N’EX 列首選；⚠️ 大晦日＋押上線事故轉移人潮易滿席，建議 12/24 抵日後就先劃好 12/31 指定席，備案為橫濱 YCAT 利木津巴士）。</p>
           </div>
         </div>
 
@@ -519,10 +519,10 @@
         <div class="info-card">
           <h2>🚆 交通銜接重點</h2>
           <ul class="bullet-list">
-            <li><strong>成田 → 六本木（12/24）：</strong>暫選 N’EX 到東京站＋計程車至 Remm，依出關及接車時間調整。</li>
+            <li><strong>成田 → 六本木（12/24）：</strong>暫選 N’EX 到東京站＋計程車至 Remm（T2 晚間參考約 19:53／20:47／21:47 末班）。⚠️ 押上線脫軌勿改搭京成線；若 N’EX 滿席即改搭 TYO-NRT 巴士（¥1,500、末班約 22:45）或 JR 總武線快速。</li>
             <li><strong>東京 ↔ 草津（12/26–27）：</strong>日本朋友自駕，去程順路可停八ッ場休息（不特地繞路）；回程約 13:00–13:30 出發，預留塞車緩衝。</li>
             <li><strong>東京站 → 關內 OMO7（12/29）：</strong>JR 加轉乘約 45–60 分鐘估算，另留東京站取行李及步行時間。</li>
-            <li><strong>橫濱 → 成田機場（12/31）：</strong>N’EX 列首選，實際班次待核對；目標 17:00 抵達。</li>
+            <li><strong>橫濱 → 成田機場（12/31）：</strong>N’EX 列首選、目標 17:00 抵達；受大晦日＋押上線事故轉移人潮影響，建議 12/24 買票時順手先劃 12/31 指定席（備案：橫濱 YCAT 機場巴士）。</li>
           </ul>
         </div>
 
@@ -559,7 +559,7 @@
         <div class="checklist-top">
           <div>
             <h2>✅ 出發前待確認／待補事項</h2>
-            <p id="checklistProgressText" class="checklist-sub">已完成 0 / 13 項（勾選狀態會自動儲存在此瀏覽器）</p>
+            <p id="checklistProgressText" class="checklist-sub">已完成 0 / 15 項（勾選狀態會自動儲存在此瀏覽器）</p>
           </div>
           <button id="resetChecklistBtn" type="button" class="filter-pill pill-all-idle no-print">重設全部勾選</button>
         </div>
@@ -625,7 +625,7 @@
 
     const ITINERARY_ROWS = [
       { index: 1, day: 1, dateLabel: "12/24（四）Day1", time: "15:00–19:00", title: "台灣 → 東京", location: "成田機場", transport: "星宇航空", note: "抵達後以順利入境、前往飯店為主", status: "normal", maps: [{ label: "成田機場", query: "成田国際空港" }] },
-      { index: 2, day: 1, dateLabel: "12/24（四）Day1", time: "出關後", title: "成田 → 六本木／Remm入住", location: "六本木", transport: "N’EX＋東京站計程車（暫定）", note: "依出關及接車時間調整，預估21:30–22:15抵達", status: "flex", maps: [{ label: "Remm 六本木", query: "レム六本木" }] },
+      { index: 2, day: 1, dateLabel: "12/24（四）Day1", time: "出關後", title: "成田 → 六本木／Remm入住", location: "六本木", transport: "N’EX＋東京站計程車（備案：TYO-NRT巴士）", note: "依出關及接車時間調整，預估 21:30–22:15 抵達。⚠️ 押上線脫軌勿改搭京成線；N’EX T2 晚間參考班次約 19:53／20:47／21:47（末班），若滿席或排隊久即改搭 TYO-NRT 巴士（¥1,500、班次密至約 22:45）或 JR 總武線快速至東京站轉計程車；買票時順手先劃 12/31 回程 N’EX 指定席", status: "flex", maps: [{ label: "Remm 六本木", query: "レム六本木" }] },
       { index: 3, day: 1, dateLabel: "12/24（四）Day1", time: "入住後", title: "六本木深夜晚餐（現場擇一）", location: "六本木飯店周邊／東京站備選", transport: "步行", note: "優先直奔 Remm 放兩咖 29 吋行李再輕裝出來吃。竹虎開至 09:00 最穩；AFURI 週四僅至 23:00 且全無現金。點下方可展開完整 10 間候選（六本木烏龍麵／壽司／居酒屋＋東京車站順路備選）", status: "flex", maps: [{ label: "竹虎 六本木", query: "麺匠 竹虎 六本木店" }, { label: "AFURI 六本木", query: "AFURI 六本木交差点" }], hasDay1DinnerDrawer: true },
       { index: 4, day: 1, dateLabel: "12/24（四）Day1", time: "睡前小酌", title: "BAR Mijas 睡前和酒 Bar（視體力）", location: "六本木 6-7-15 永和ビル 5F", transport: "步行 3–4 分", note: "週四 18:30–翌 03:00（L.O. 02:00–02:30）。純米日本酒＆本格燒酎專門，不定期供應十四代（入座直接問老闆當晚開瓶）與新政 No.6／而今；無正餐僅下酒小菜。16 席、Charge ¥1,000＋10%、可吸菸（有空氣清淨機）。隔天約 08:00 去豪德寺，小酌 1–2 杯別喝太晚", status: "flex", maps: [{ label: "BAR Mijas", query: "BAR Mijas 六本木", url: "https://www.google.com/maps/place/Bar+Mijas/@35.66162,139.732768,17z/data=!3m1!5s0x60188b9d700e6e41:0x54d1111b1bdd6c97!4m8!3m7!1s0x60188b9d704e62bd:0x7bca346baf4035a1!8m2!3d35.66162!4d139.732768!9m1!1b1!16s%2Fg%2F1q628pqh3?entry=ttu" }] },
 
@@ -643,7 +643,7 @@
 
       { index: 14, day: 4, dateLabel: "12/27（日）Day4", time: "上午", title: "草津舘早餐、溫泉街散步／湯揉表演", location: "草津溫泉", transport: "步行", note: "官網早餐 08:00、退房 10:00（訂單編號 22315097505963／電話 0279-88-2027；退房後可寄行李、免費停車至 12:00）；若前一天已看表演，改散步、咖啡", status: "flex", maps: [{ label: "草津舘", query: "草津館 群馬県吾妻郡草津町草津419", url: "https://maps.app.goo.gl/4uNVkCBp1XP8mEYo7?g_st=ic" }, { label: "草津溫泉街", query: "草津温泉 湯畑" }] },
       { index: 15, day: 4, dateLabel: "12/27（日）Day4", time: "午餐後約13:00", title: "草津出發，慢慢返回東京", location: "草津 → 東京", transport: "朋友開車", note: "約13:00–13:30暫定；途中休息，預留塞車緩衝", status: "flex", maps: [{ label: "草津溫泉", query: "草津温泉" }, { label: "Remm 六本木", query: "レム六本木" }] },
-      { index: 16, day: 4, dateLabel: "12/27（日）Day4", time: "20:00（已訂）", title: "新宿熱情荷爾蒙；飯後拍鐵塔可選", location: "新宿／芝公園4號地", transport: "電車／計程車", note: "已確認預訂（5人／Shinjuku City 160-0023）。想提早至19:00，尚未改訂；不排montbell", status: "confirmed", maps: [{ label: "新宿熱情荷爾蒙", query: "新宿 情熱ホルモン" }, { label: "芝公園4號地", query: "芝公園 4号地" }], proof: { label: "訂位截圖", url: "./assets/reservations/2026-12-27-jonetsu-horumon.jpg" } },
+      { index: 16, day: 4, dateLabel: "12/27（日）Day4", time: "20:00（已訂）", title: "新宿熱情荷爾蒙；飯後拍鐵塔可選", location: "新宿／芝公園4號地", transport: "電車／計程車", note: "已確認預訂（5人／Shinjuku City 160-0023）。想提早至19:00，尚未改訂；不排montbell。若飯後去芝公園 4 號地，避開都營淺草線大門站，搭大江戶線（赤羽橋／六本木）或計程車最穩", status: "confirmed", maps: [{ label: "新宿熱情荷爾蒙", query: "新宿 情熱ホルモン" }, { label: "芝公園4號地", query: "芝公園 4号地" }], proof: { label: "訂位截圖", url: "./assets/reservations/2026-12-27-jonetsu-horumon.jpg" } },
 
       { index: 17, day: 5, dateLabel: "12/28（一）Day5", time: "上午", title: "睡飽、早餐、慢慢準備出門", location: "Remm六本木", transport: "—", note: "豪德寺已移至25日上午", status: "normal", maps: [{ label: "Remm 六本木", query: "レム六本木" }] },
       { index: 18, day: 5, dateLabel: "12/28（一）Day5", time: "約12:00–13:30", title: "中目黑午餐、目黑川散步", location: "中目黑", transport: "電車＋步行", note: "咖啡店及午餐未定，可彈性短逛", status: "flex", maps: [{ label: "中目黑／目黑川", query: "中目黒 目黒川" }] },
@@ -664,12 +664,12 @@
       { index: 31, day: 7, dateLabel: "12/30（三）Day7", time: "14:00–16:30", title: "山下公園 → 大棧橋港邊散步", location: "橫濱港", transport: "步行", note: "沿著海邊往北散步，看海港與跨港視野", status: "flex", maps: [{ label: "山下公園", query: "山下公園" }, { label: "大棧橋", query: "横浜港大さん橋国際客船ターミナル" }] },
       { index: 32, day: 7, dateLabel: "12/30（三）Day7", time: "16:30–18:30", title: "紅磚倉庫夕景 → 港未來空中纜車／地標塔", location: "紅磚倉庫／港未來 21", transport: "步行／纜車", note: "看紅磚倉庫港灣夕景與點燈（聖誕市集已結束），接著可搭 YOKOHAMA AIR CABIN 橫濱空中纜車，或上橫濱地標塔 69F Sky Garden 看高空夜景", status: "flex", maps: [{ label: "橫濱紅磚倉庫", query: "横浜赤レンガ倉庫" }, { label: "YOKOHAMA AIR CABIN", query: "YOKOHAMA AIR CABIN 運河パーク駅" }, { label: "橫濱地標塔", query: "横浜ランドマークタワー" }], shopTip: { label: "🧴 Mediplus 順路買", note: "港未來往櫻木町動線順路補貨。", stores: [{ name: "AINZ & TULPE 港未來東急廣場店", detail: "みなとみらい東急スクエア ② 1F（地標塔旁）", query: "アインズ&トルペ みなとみらい東急スクエア店" }, { name: "AINZ & TULPE Colette Mare 櫻木町店", detail: "コレットマーレ 1F（櫻木町站旁）", query: "アインズ&トルペ コレットマーレ桜木町店" }] } },
       { index: 33, day: 7, dateLabel: "12/30（三）Day7", time: "18:45–20:30（已訂）", title: "橫濱站西口「Newjack」餐酒＋調酒", location: "橫濱站西口（鶴屋町）", transport: "電車 1 站＋步行 4 分", note: "已於 HotPepper 予約確定（2名／禁煙桌／席のみ予約／編號 SED160422，12/30 00:00 前可更改取消）。集結大賽冠軍調酒師，以花式拋瓶（Flair）與高顏值創意調酒聞名。店家最有名：季節新鮮水果調酒、棉花糖／瞬間煙燻創意調酒", status: "confirmed", maps: [{ label: "Newjack（橫濱站）", query: "Newjack 横浜 鶴屋町" }], proof: { label: "訂位截圖", url: "./assets/reservations/2026-12-30-newjack.png" }, shopTip: { label: "🧴 Mediplus 順路買", note: "提早到橫濱站西口可順路買，離 Newjack 走路約 3 分鐘（未稅滿 ¥5,000 可退稅、帶護照）。", stores: [{ name: "HANDS 橫濱店", detail: "橫濱 MORE'S 5–7F（橫濱站西口）", query: "ハンズ 横浜店 横浜モアーズ" }] } },
-      { index: 34, day: 7, dateLabel: "12/30（三）Day7", time: "21:00–22:30", title: "野毛「AMANDA」立飲酒吧第二攤", location: "野毛（宮川町）", transport: "電車至櫻木町／日ノ出町", note: "免訂位立飲酒吧（約 500 日圓 Charge）。爵士樂氛圍＋豐富蘭姆酒、龍舌蘭、Mezcal 收藏。店家最有名：煙燻風味 Mezcalita（メスカリータ）、橫濱精釀啤酒", status: "flex", maps: [{ label: "AMANDA（野毛）", query: "AMANDA 横浜 宮川町" }] },
+      { index: 34, day: 7, dateLabel: "12/30（三）Day7", time: "21:00–22:30", title: "野毛「AMANDA」立飲酒吧第二攤", location: "野毛（宮川町）", transport: "JR 根岸線／地鐵至櫻木町步行（避開京急）", note: "免訂位立飲酒吧（約 500 日圓 Charge）。爵士樂氛圍＋豐富蘭姆酒、龍舌蘭、Mezcal 收藏。店家最有名：煙燻風味 Mezcalita（メスカリータ）、橫濱精釀啤酒。⚠️ 押上線事故波及京急線減班／誤點，建議從橫濱站搭 JR 根岸線或市營地下鐵藍線至櫻木町站步行 5–7 分，避開京急日ノ出町站", status: "flex", maps: [{ label: "AMANDA（野毛）", query: "AMANDA 横浜 宮川町" }] },
       { index: 35, day: 7, dateLabel: "12/30（三）Day7", time: "22:30–23:30", title: "黃金町「黄金家」家系拉麵宵夜收尾", location: "黃金町・日ノ出町", transport: "步行 5–7 分", note: "週三營業至 01:00（週二公休）。推薦必點：濃厚金色豚骨家系拉麵 ＋ 蛋飯（目玉焼き丼，影片推薦）；吃完散步或搭一站回 OMO7", status: "flex", maps: [{ label: "横浜家系ラーメン 黄金家", query: "横浜家系ラーメン 黄金家" }] },
 
       { index: 36, day: 8, dateLabel: "12/31（四）Day8", time: "上午～12:30", title: "退房寄行李、日本大通散步", location: "關內／日本大通", transport: "步行", note: "行李寄放 OMO7，散步橫濱開港紀念會館、神奈川縣廳歷史建築群＋咖啡，保持在關內周邊不跑遠", status: "normal", maps: [{ label: "日本大通", query: "日本大通り 横浜" }, { label: "橫濱開港紀念會館", query: "横浜市開港記念会館" }] },
       { index: 37, day: 8, dateLabel: "12/31（四）Day8", time: "12:30–13:30", title: "關內／日本大通大晦日午餐・取行李", location: "關內／日本大通", transport: "步行", note: "12/31 許多老店（如勝烈庵）公休！建議備選：① 關內／BASEGATE 或大型飯店餐廳（如 Hyatt Regency 橫濱）② 馬車道 PRIMO 年末特別午餐（需預約）③ 中華街或黄金家（建議提前確認當日營業）；飯後回 OMO7 取行李", status: "pending", maps: [{ label: "OMO7 橫濱", query: "OMO7横浜 関内" }, { label: "PRIMO（馬車道）", query: "PRIMO 馬車道 横浜" }] },
-      { index: 38, day: 8, dateLabel: "12/31（四）Day8", time: "約14:00–17:00", title: "橫濱 → 成田機場", location: "成田機場", transport: "N’EX等方案待確認", note: "14:00–14:30出發，目標17:00抵達，班次待核對", status: "pending", maps: [{ label: "橫濱站", query: "横浜駅" }, { label: "成田機場", query: "成田国際空港" }] },
+      { index: 38, day: 8, dateLabel: "12/31（四）Day8", time: "約14:00–17:00", title: "橫濱 → 成田機場", location: "成田機場", transport: "N’EX（建議先劃位）／備案 YCAT 巴士", note: "14:00–14:30出發，目標17:00抵達。⚠️ 大晦日尖峰＋押上線事故轉移人潮，建議 12/24 抵日後就先劃好 12/31 橫濱→成田 N’EX 指定席（備案：橫濱 YCAT 利木津巴士或 JR 總武線快速）", status: "pending", maps: [{ label: "橫濱站", query: "横浜駅" }, { label: "成田機場", query: "成田国際空港" }] },
       { index: 39, day: 8, dateLabel: "12/31（四）Day8", time: "20:10–23:20", title: "東京 → 台灣", location: "成田機場", transport: "星宇航空", note: "建議約17:00前後抵達機場", status: "normal", maps: [{ label: "成田機場", query: "成田国際空港" }] }
     ];
 
@@ -840,8 +840,8 @@
     const LOGISTICS_ROWS = [
       { index: 1, item: "去程航班", detail: "12/24星宇15:00–19:00，台灣 → 成田；各地當地時間" },
       { index: 2, item: "回程航班", detail: "12/31星宇20:10–23:20，成田 → 台灣；各地當地時間" },
-      { index: 3, item: "成田 → 六本木", detail: "暫選N’EX到東京站，再搭計程車至Remm；依出關後班次決定" },
-      { index: 4, item: "橫濱 → 成田", detail: "N’EX列首選，實際班次待核對；目標17:00抵達機場" },
+      { index: 3, item: "成田 → 六本木", detail: "暫選N’EX到東京站＋計程車至Remm（押上線脫軌勿改搭京成線）；若N’EX滿席即改搭TYO-NRT巴士（¥1,500、至約22:45）或JR總武線快速" },
+      { index: 4, item: "橫濱 → 成田", detail: "N’EX列首選、目標17:00抵達；大晦日＋押上線事故轉移人潮易滿席，建議12/24抵日後即先劃好12/31指定席（備案：橫濱YCAT機場巴士）" },
       { index: 5, item: "12/29行李", detail: "六本木退房帶行李至東京站寄放；逛完取行李往橫濱" },
       { index: 6, item: "東京站 → 關內", detail: "JR加轉乘約45–60分鐘估算，另留取行李及步行時間" },
       { index: 7, item: "12/25安排", detail: "約08:00出發豪德寺；下午市集、傍晚燈飾，20:30六松已訂" },
@@ -878,7 +878,8 @@
       { id: "c11", day: "12/29", title: "入住時確認橫濱 OMO7 頂樓開放時間", detail: "暫排 19:30–20:30（露台至 23:00、飲品至 22:00）" },
       { id: "c12", day: "12/29–30", title: "追蹤 Bar Prima（12/29 21:00後）Visa 無限秘書訂位回覆", detail: "已送交 Visa 無限秘書（預計 12/25 21:00 前回覆）；美心酒家（SED159597）、Newjack（SED160422）皆已訂位；AMANDA 為立飲免訂位（可順便確認 12/30 年末營業）" },
       { id: "c13", day: "12/31", title: "確認 12/31 大晦日午餐餐廳營業與訂位（PRIMO / 飯店 / 中華街）", detail: "勝烈庵等老店 12/31 通常公休，建議提前確認或預約馬車道 PRIMO 年末午餐" },
-      { id: "c14", day: "12/31", title: "核對 12/31 橫濱 → 成田機場 N’EX 實際班次", detail: "預計 14:00–14:30 出發，目標 17:00 前後抵達機場" }
+      { id: "c14", day: "12/24→12/31", title: "抵日後順手先劃 12/31 橫濱 → 成田機場 N’EX 指定席", detail: "受大晦日尖峰＋押上線脫軌轉移人潮影響易滿席，建議 12/24 在成田買票時一併核對並劃好 12/31 約 14:00–14:30 班次（目標 17:00 抵達；備案：橫濱 YCAT 機場巴士）" },
+      { id: "c15", day: "12/24 今晚", title: "成田 T2 鎖定 JR N’EX（避開京成線），滿席即轉 TYO-NRT 巴士", detail: "N’EX T2 晚間參考班次約 19:53／20:47／21:47（末班）；若排隊久或滿席，立刻改搭 TYO-NRT 巴士（¥1,500、末班約 22:45）或 JR 總武線快速到東京站再搭計程車（若晚到六本木，晚餐避開 23:00 打烊的 AFURI）" }
     ];
 
     const STORAGE_KEY = "japan_trip_2026_checklist_v1";
