@@ -1406,7 +1406,7 @@
             </div>
             <div class="kv-item">
               <div class="kv-title">東京 ↔ 草津（12/26–27）</div>
-              <div class="kv-detail">日本朋友自駕，去程順路停八ッ場（不特地繞路）；回程約 13:00–13:30 出發留塞車緩衝。</div>
+              <div class="kv-detail">去程 07:40 Remm 退房免費寄放 2 咖大行李 → 07:55 搭電車（惠比壽轉 JR 湘南新宿線約 55 分）→ 09:00 大宮站會合日本朋友自駕 → 順停道の駅 八ッ場ふるさと館 → 約 12:30–13:00 抵草津；回程 12/27 約 13:00–13:30 出發（順停上里 SA／Pasar 三芳 PA），週日關越道預抓 3.5–4.5 小時塞車緩衝。</div>
             </div>
             <div class="kv-item">
               <div class="kv-title">東京站 → 關內 OMO7（12/29）</div>
@@ -1541,8 +1541,8 @@
     const DAYS_META = [
       { day: 1, iso: "12/24", date: "12/24（四）", title: "抵達東京・入住六本木", area: "成田 → 六本木", stay: "Remm 六本木", theme: "rose" },
       { day: 2, iso: "12/25", date: "12/25（五）", title: "豪德寺・六本木＆麻布台聖誕・六松", area: "豪德寺／六本木", stay: "Remm 六本木", theme: "rose" },
-      { day: 3, iso: "12/26", date: "12/26（六）", title: "朋友自駕草津溫泉・湯畑・湯揉", area: "草津溫泉", stay: "草津舘", theme: "amber" },
-      { day: 4, iso: "12/27", date: "12/27（日）", title: "草津早晨・返東京・新宿熱情荷爾蒙", area: "草津 → 新宿", stay: "Remm 六本木", theme: "amber" },
+      { day: 3, iso: "12/26", date: "12/26（六）", title: "大宮會合自駕草津・八ッ場・湯畑美食・湯揉夜景", area: "草津溫泉", stay: "草津舘", theme: "amber" },
+      { day: 4, iso: "12/27", date: "12/27（日）", title: "清晨湯畑＆裏草津・返東京塔景房・新宿熱情荷爾蒙", area: "草津 → 新宿", stay: "Remm 六本木", theme: "amber" },
       { day: 5, iso: "12/28", date: "12/28（一）", title: "中目黑・代官山・惠比壽燒鳥＆水晶燈", area: "中目黑／惠比壽", stay: "Remm 六本木", theme: "violet" },
       { day: 6, iso: "12/29", date: "12/29（二）", title: "東京車站・極味屋・OMO7・美心・Bar Prima", area: "東京站 → 橫濱", stay: "橫濱 OMO7", theme: "sky" },
       { day: 7, iso: "12/30", date: "12/30（三）", title: "山手元町港區・空中纜車・Newjack・野毛", area: "橫濱港區／野毛", stay: "橫濱 OMO7", theme: "sky" },
@@ -1563,13 +1563,18 @@
       { id: "i10", day: 2, time: "20:30", title: "SUKIYAKI 六松壽喜燒", transport: "步行／計程車", brief: "2 人已訂・目標 20:15 到店（24h 前可取消）", note: "已確認預訂（2人／Minato City 106-0032）。取消政策：需於 24 小時前取消。目標 20:15 到店；原 Shabuzen 訂位已取消。", status: "confirmed", maps: [{ label: "SUKIYAKI 六松", query: "SUKIYAKI 六松 六本木" }], proof: { label: "訂位截圖", url: "./assets/reservations/2026-12-25-sukiyaki-rokumatsu.jpg" } },
       { id: "i11", day: 2, time: "晚餐後", title: "回 Remm 休息／附近酒吧", transport: "步行", brief: "彈性小酌，隔天與朋友出發草津", note: "酒吧彈性安排，隔天與朋友出發草津", status: "flex", maps: [{ label: "Remm 六本木", query: "レム六本木" }] },
 
-      { id: "i12", day: 3, time: "上午", title: "與日本朋友自駕往草津", transport: "朋友開車", brief: "會合時間待確認；順路可停八ッ場休息", note: "會合時間待確認；順路可停八ッ場休息，不特地繞路。大件行李可免費隔夜寄放 Remm 六本木。", status: "pending", maps: [{ label: "八ッ場道の駅", query: "道の駅 八ッ場ふるさと館" }, { label: "草津溫泉", query: "草津温泉" }] },
-      { id: "i13", day: 3, time: "中午～下午", title: "午餐・湯畑溫泉街・湯揉表演", transport: "步行", brief: "暫排 16:00 場次（來不及改隔天上午）", note: "暫排 16:00 表演，場次與購票方式再確認；來不及改 27 日上午。", status: "pending", maps: [{ label: "草津湯畑", query: "草津温泉 湯畑" }, { label: "熱乃湯", query: "熱乃湯 草津温泉" }] },
-      { id: "i14", day: 3, time: "17:00 入住", title: "草津舘晚餐・泡湯・湯畑夜景", transport: "步行", brief: "一泊二食・編號 22315097505963（晚餐 18:00／免費代客停車）", note: "樂天旅遊訂單（ID 21315099531867／編號 22315097505963／電話 0279-88-2027）。訂單入住 17:00、退房 10:00，含早＋晚餐（官網晚餐 18:00），日式客房 16.2㎡／¥55,000（NT$11,107）；回覆店家「汽車／第一次」。館內有自家源泉「若乃湯」與白旗源泉；免費停車（開至玄關卸行李由工作人員代停）。", status: "flex", maps: [{ label: "草津舘", query: "草津館 群馬県吾妻郡草津町草津419", url: "https://maps.app.goo.gl/4uNVkCBp1XP8mEYo7?g_st=ic" }, { label: "湯畑", query: "草津温泉 湯畑" }], proofs: [{ label: "訂單明細", url: "./assets/reservations/2026-12-26-kusatsukan-detail.jpg" }, { label: "行前通知", url: "./assets/reservations/2026-12-26-kusatsukan-reminder.jpg" }] },
+      { id: "i12", day: 3, time: "07:40–09:00", title: "Remm 退房寄行李 → 前往大宮站會合", transport: "電車＋步行", brief: "07:40 退房免費寄放 2 咖 29 吋大行李 → 07:55 搭車（惠比壽轉湘南新宿線約 55 分）→ 09:00 抵大宮站", note: "07:40 離開房間下樓退房，將 2 咖 29 吋行李免費寄放 Remm 六本木（12/27 回來續住），僅帶兩天一夜行李袋輕裝出發。\n07:55 從六本木站進站，推薦搭日比谷線至惠比壽（6 分）轉 JR 湘南新宿線直達大宮站（約 32 分），含轉乘與出站找朋友全程抓 55–65 分，預計 08:50–08:55 抵達大宮站。\n⚠️ 提早與朋友確認約在大宮站「西口」或「東口」上車點（大宮站很大，西口圓環周邊較好臨停）。", status: "normal", maps: [{ label: "Remm 六本木", query: "レム六本木" }, { label: "🧭 Remm→大宮站導航", url: "https://www.google.com/maps/dir/?api=1&origin=%E3%83%AC%E3%83%A0%E5%85%AD%E6%9C%AC%E6%9C%A8&destination=%E5%A4%A7%E5%AE%AE%E9%A7%85&travelmode=transit" }, { label: "大宮站", query: "大宮駅" }], drawerKey: "d3Transit" },
+      { id: "i12b", day: 3, time: "09:00–12:45", title: "大宮站會合自駕往草津・順停八ッ場", transport: "朋友開車", brief: "09:00 大宮站上車（待確認西口／東口＆雪胎）；約 11:30 順停八ッ場吃咖哩麵包＆泡湖景足湯", note: "09:00 於大宮站與日本朋友會合上車，走關越道（渋川伊香保 IC 下）往草津。平常車程 2.5–3 小時，12/26 年末週六高坂 SA 一帶易小塞，加中途休息預抓 3.5–4 小時（預計 12:30–13:00 抵達草津）。\n中途不繞路順停「道の駅 八ッ場ふるさと館」（約 11:30–12:00 前後）：推薦買 Yショップ 現烤水壩咖哩麵包（07:30–17:00）＋館後免費八ッ場湖景天然足湯＆手湯伸展醒神。\n⚠️ 確認兩件事：① 大宮站西口／東口確切上車點 ② 朋友車輛已備雪胎（スタッドレス，草津海拔 1,200m 易結冰）。", status: "pending", maps: [{ label: "大宮站", query: "大宮駅" }, { label: "道の駅 八ッ場ふるさと館", query: "道の駅 八ッ場ふるさと館" }, { label: "🧭 開車 大宮→八ッ場", url: "https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E5%AE%AE%E9%A7%85&destination=%E9%81%93%E3%81%AE%E9%A7%85%20%E5%85%AB%E3%83%83%E5%A0%B4%E3%81%B5%E3%82%8B%E3%81%95%E3%81%A8%E9%A4%A8&travelmode=driving" }, { label: "🧭 開車 八ッ場→草津舘", url: "https://www.google.com/maps/dir/?api=1&origin=%E9%81%93%E3%81%AE%E9%A7%85%20%E5%85%AB%E3%83%83%E5%A0%B4%E3%81%B5%E3%82%8B%E3%81%95%E3%81%A8%E9%A4%A8&destination=%E8%8D%89%E6%B4%A5%E9%A4%A8%20%E7%BE%A4%E9%A6%AC%E7%9C%8C%E5%90%BE%E5%A6%BB%E9%83%A1%E8%8D%89%E6%B4%A5%E7%94%BA%E8%8D%89%E6%B4%A5419&travelmode=driving" }], drawerKey: "d3Drive" },
+      { id: "i13", day: 3, time: "13:00–16:45", title: "草津午餐・溫泉街邊走邊吃・熱乃湯湯揉", transport: "步行", brief: "先赴草津舘卸行李代停 → 14:00 前午餐 → 西の河原通小吃 → 16:00 湯揉（僅收現金／PayPay）", note: "抵達草津可先開到草津舘玄關卸行李（免費代客停車，入住 14:00–17:00，提早到可先問櫃檯寄包）。\n因 18:00 要吃草津舘懷石晚餐，午餐建議 14:00 前吃完（三國家蕎麥麵／湯川テラス上州牛／或直接溫泉街小吃）。\n熱乃湯「湯揉與舞蹈表演」下午場為 15:30／16:00／16:30（年末旺季有機會加開 15:00），大人 ¥700。\n⚠️ 無網路預約，各場開演前 30 分鐘現場窗口售票，僅收現金或 PayPay（不收信用卡）；週六人多建議提前 35–40 分鐘排隊（來不及可改 12/27 上午冬季場 10:00／10:30／11:00）。", status: "flex", maps: [{ label: "草津湯畑", query: "草津温泉 湯畑" }, { label: "熱乃湯（湯揉）", query: "熱乃湯 草津温泉" }, { label: "三國家 蕎麥", query: "石臼挽蕎麦 三國家 草津" }, { label: "湯川テラス", query: "湯川テラス 草津温泉" }, { label: "西の河原露天風呂", query: "西の河原露天風呂" }], drawerKey: "d3Food" },
+      { id: "i14", day: 3, time: "17:00 入住", title: "草津舘一泊二食（18:00 晚餐）・館內雙源泉泡湯", transport: "步行", brief: "編號 22315097505963｜自家源泉「若乃湯」＆「白旗源泉」・免費代客停車", note: "樂天旅遊訂單（ID 21315099531867／編號 22315097505963／電話 0279-88-2027）。訂單入住 17:00、退房 10:00，含早＋晚餐（官網晚餐 18:00、1F 食事處），日式客房 16.2㎡／¥55,000（NT$11,107）；回覆店家「汽車／第一次」。館內必泡自家稀有源泉「若乃湯」與草津代表「白旗源泉」；免費停車（開至玄關卸行李由工作人員代停）。\n⚠️ 草津屬強酸性硫磺泉，入池前務必摘除銀飾與戒指避免變黑。", status: "flex", maps: [{ label: "草津舘", query: "草津館 群馬県吾妻郡草津町草津419", url: "https://maps.app.goo.gl/4uNVkCBp1XP8mEYo7?g_st=ic" }, { label: "湯畑", query: "草津温泉 湯畑" }], proofs: [{ label: "訂單明細", url: "./assets/reservations/2026-12-26-kusatsukan-detail.jpg" }, { label: "行前通知", url: "./assets/reservations/2026-12-26-kusatsukan-reminder.jpg" }] },
+      { id: "i14b", day: 3, time: "19:30–22:00", title: "湯畑冬日聖誕樹點燈散步 ＆ 溫泉街微醺", transport: "步行", brief: "湯畑聖誕樹點燈至 24:00・光泉寺階梯拍夜景・飯後足湯 Bar／居酒屋彈性小酌", note: "冬季限定「湯畑ツリー＆イルミネーション 2026」（11/21–2/23，17:00–24:00）：湯路廣場 13 公尺高、3 萬顆暖金色聖誕樹燈飾＋湯畑七彩蒸氣夜燈；走上光泉寺山門階梯俯瞰湯畑全景最美。\n飯後若想跟朋友微醺續攤，可去湯畑草菴足湯 Bar、復古居酒屋「鮫鱈鯉」或串燒「香心」（點下方抽屜看地圖）。\n⚠️ 夜間標高 1,200m 氣溫約 -5～0°C，出門散步務必穿厚羽絨＋毛帽圍巾手套。", status: "flex", maps: [{ label: "湯路廣場（點燈）", query: "草津温泉 湯路広場" }, { label: "光泉寺（夜景俯瞰）", query: "草津山 光泉寺" }, { label: "湯畑草菴 足湯Bar", query: "湯畑草菴 足湯カフェ" }], drawerKey: "d3Night" },
 
-      { id: "i15", day: 4, time: "上午", title: "草津舘早餐・溫泉街散步／湯揉", transport: "步行", brief: "早餐 08:00・退房 10:00（可寄行李與停至 12:00）", note: "官網早餐 08:00、退房 10:00（訂單編號 22315097505963／電話 0279-88-2027；退房後可寄行李、免費停車至 12:00）；若前一天已看表演，改散步、咖啡。", status: "flex", maps: [{ label: "草津舘", query: "草津館 群馬県吾妻郡草津町草津419", url: "https://maps.app.goo.gl/4uNVkCBp1XP8mEYo7?g_st=ic" }, { label: "溫泉街", query: "草津温泉 湯畑" }] },
-      { id: "i16", day: 4, time: "約 13:00", title: "草津出發返回東京", transport: "朋友開車", brief: "13:00–13:30 暫定出發，預留塞車緩衝", note: "約 13:00–13:30 暫定；途中休息，預留塞車緩衝。", status: "flex", maps: [{ label: "Remm 六本木", query: "レム六本木" }] },
-      { id: "i17", day: 4, time: "20:00", title: "新宿熱情荷爾蒙（飯後鐵塔可選）", transport: "電車／計程車", brief: "5 人已訂・想改 19:00 未改訂；不排 montbell", note: "已確認預訂（5人／Shinjuku City 160-0023）。想提早至 19:00，尚未改訂；不排 montbell。\n⚠️ 若飯後去芝公園 4 號地拍鐵塔，避開都營淺草線大門站，搭大江戶線（赤羽橋／六本木）或計程車最穩。", status: "confirmed", maps: [{ label: "新宿熱情荷爾蒙", query: "新宿 情熱ホルモン" }, { label: "芝公園4號地", query: "芝公園 4号地" }], proof: { label: "訂位截圖", url: "./assets/reservations/2026-12-27-jonetsu-horumon.jpg" } },
+      { id: "i15", day: 4, time: "06:30–09:30", title: "清晨無人湯畑拍照・晨湯・08:00 草津舘早餐", transport: "步行", brief: "07:00 前湯畑零下蒸氣最濃幾乎無人・回館泡晨湯＋08:00 旅館早餐", note: "草津舘就在湯畑正前方，06:30–07:00 下樓走 10 秒即可拍到幾乎無遊客、低溫蒸氣噴發最壯觀的夢幻空景。拍完回館泡個晨湯，08:00 享用旅館早餐（訂單編號 22315097505963）。", status: "normal", maps: [{ label: "草津舘", query: "草津館 群馬県吾妻郡草津町草津419", url: "https://maps.app.goo.gl/4uNVkCBp1XP8mEYo7?g_st=ic" }, { label: "草津湯畑", query: "草津温泉 湯畑" }] },
+      { id: "i15b", day: 4, time: "10:00–12:30", title: "10:00 退房寄行李 → 裏草津文青散步・伴手禮・輕午餐", transport: "步行", brief: "免費停車至 12:00｜裏草津免費顏湯＋月の貌咖啡；若前日未看湯揉改 10:00／10:30／11:00 場", note: "10:00 退房（行李寄放櫃檯、免費停車至 12:00；電話 0279-88-2027）。\n若 12/26 已看完湯揉，推薦散步去「裏草津・地藏區」（湯畑走 3–4 分）：體驗免費顏湯（蒸臉溫泉）與手洗乃湯、去「地藏咖啡 月の貌」（09:00–17:00）喝咖啡吃巴斯克起司蛋糕、順逛光泉寺與採買湯之花／溫泉饅頭伴手禮。\n出發前約 11:30–12:30 吃輕午餐（補吃前日沒吃的湯川テラス／三國家，或買小吃上車，留胃給晚上燒肉）。\n⚠️ 若改今天看熱乃湯湯揉：12–2 月冬季上午場為 10:00／10:30／11:00（無 09:30 場），開演前 30 分現金／PayPay 購票。", status: "flex", maps: [{ label: "裏草津・地藏", query: "裏草津 地蔵" }, { label: "地藏咖啡 月の貌", query: "地蔵カフェ 月の貌 草津" }, { label: "光泉寺", query: "草津山 光泉寺" }, { label: "熱乃湯（上午場）", query: "熱乃湯 草津温泉" }], drawerKey: "d4Morning" },
+      { id: "i16", day: 4, time: "13:00–17:30", title: "草津出發返東京（中途順停關越道 SA 休息採買）", transport: "朋友開車", brief: "13:00–13:30 出發，週日年末關越道預抓 3.5–4.5 小時；順停上里 SA 或 Pasar 三芳 PA", note: "12:00 左右取車、吃飽或買好路上點心後，約 13:00–13:30 從草津出發返回東京（不額外繞去伊香保等景點）。\n12/27 週日下午＋年末返程，關越道上行（花園／坂戶西／鶴ヶ島／練馬周邊）極易塞車，保守預抓 3.5–4.5 小時（約 17:00–18:00 抵東京）。\n途中不繞路順停「上里 SA（上り）」或「Pasar 三芳 PA（上り）」休息上廁所、買群馬／埼玉限定伴手禮與熱咖啡。", status: "flex", maps: [{ label: "🧭 開車 草津→Remm", url: "https://www.google.com/maps/dir/?api=1&origin=%E8%8D%89%E6%B4%A5%E9%A4%A8%20%E7%BE%A4%E9%A6%AC%E7%9C%8C%E5%90%BE%E5%A6%BB%E9%83%A1%E8%8D%89%E6%B4%A5%E7%94%BA%E8%8D%89%E6%B4%A5419&destination=%E3%83%AC%E3%83%A0%E5%85%AD%E6%9C%AC%E6%9C%A8&travelmode=driving" }, { label: "上里 SA（上り）", query: "関越自動車道 上里サービスエリア 上り" }, { label: "Pasar 三芳 PA（上り）", query: "Pasar三芳 上り" }, { label: "Remm 六本木", query: "レム六本木" }], drawerKey: "d4Return" },
+      { id: "i16b", day: 4, time: "17:30–19:30", title: "重返 Remm 六本木 Check-in（塔景房！）・小憩往新宿", transport: "地鐵＋步行", brief: "領回 2 咖 29 吋行李入住塔景房・換輕裝搭大江戶線 9 分直達新宿（不排 montbell）", note: "領回寄放的 2 咖 29 吋大行李，辦理 12/27–29 新訂單入住（一休 IN1672822259・禁菸塔景半雙人房，進房先看窗外東京鐵塔！）。\n稍作整理換套不怕沾燒肉味的輕便衣服，從六本木站搭都營大江戶線 9 分鐘直達新宿。\n若提早到新宿且晚餐維持 20:00，可先去新宿西口「思出橫丁」拍紅燈籠街景或喝杯 0 次會（明確不排 montbell）。", status: "normal", maps: [{ label: "Remm 六本木", query: "レム六本木" }, { label: "🧭 六本木→新宿導航", url: "https://www.google.com/maps/dir/?api=1&origin=%E3%83%AC%E3%83%A0%E5%85%AD%E6%9C%AC%E6%9C%A8&destination=%E6%96%B0%E5%AE%BF%20%E6%83%85%E7%86%B1%E3%83%9B%E3%83%AB%E3%83%A2%E3%83%B3&travelmode=transit" }, { label: "思出橫丁", query: "新宿西口 思い出横丁" }] },
+      { id: "i17", day: 4, time: "20:00", title: "新宿熱情荷爾蒙晚餐（5 人已訂）", transport: "步行", brief: "5 人已訂・想改 19:00 尚未改訂（未改訂前以 20:00 為準）；不排 montbell", note: "已確認預訂（5人／Shinjuku City 160-0023）。想提早至 19:00，尚未改訂，未改訂前以 20:00 為準；本日明確不排 montbell。", status: "confirmed", maps: [{ label: "新宿熱情荷爾蒙", query: "新宿 情熱ホルモン" }], proof: { label: "訂位截圖", url: "./assets/reservations/2026-12-27-jonetsu-horumon.jpg" } },
+      { id: "i17b", day: 4, time: "22:00 後", title: "飯後彈性收尾：芝公園拍鐵塔／新宿續攤／回塔景房", transport: "電車／計程車", brief: "鐵塔亮燈至 24:00（整點 2 分鐘純白閃燈）；避開淺草線，搭大江戶線或計程車最穩", note: "視體力與朋友興致 3 選 1：\nA. 芝公園 4 號地拍東京鐵塔：亮燈至 24:00，22:00／23:00 整點有 2 分鐘「純白煌めき」限定閃燈。\nB. 新宿三丁目／黃金街跟朋友續攤小酌一杯。\nC. 直接回 Remm 六本木，在塔景房配超商宵夜看窗外鐵塔夜景休息。\n⚠️ 若去芝公園 4 號地，避開都營淺草線大門站，改搭大江戶線（赤羽橋／六本木）或直接搭計程車最穩。", status: "flex", maps: [{ label: "芝公園 4 號地", query: "芝公園 4号地" }, { label: "新宿黃金街", query: "新宿ゴールデン街" }, { label: "Remm 六本木", query: "レム六本木" }] },
 
       { id: "i18", day: 5, time: "上午", title: "睡飽・早餐・輕鬆準備出門", transport: "", brief: "豪德寺已移至 12/25 上午", note: "豪德寺已移至 25 日上午", status: "normal", maps: [{ label: "Remm 六本木", query: "レム六本木" }] },
       { id: "i19", day: 5, time: "12:00–13:30", title: "中目黑午餐・目黑川散步", transport: "電車＋步行", brief: "店家未定，彈性短逛", note: "咖啡店及午餐未定，可彈性短逛", status: "flex", maps: [{ label: "中目黑／目黑川", query: "中目黒 目黒川" }] },
@@ -1651,6 +1656,326 @@
       { warn: false, text: "🚃 回程小提案：去程走路線 A 最省時；回程若想體驗世田谷線「幸福的招財貓電車」，可改從宮之坂站搭往三軒茶屋回六本木（備案也可走新宿轉大江戶線）。" }
     ];
 
+    const KUSATSU_DRAWERS = {
+      d3Transit: {
+        summary: "🚃 Remm 六本木 → 大宮站 2 條地鐵路線（07:55 出發・約 55 分）",
+        groups: [
+          {
+            title: "📍 推薦轉乘路線",
+            hint: "07:40 下樓退房寄放 2 咖 29 吋行李，07:55 進站搭車",
+            items: [
+              {
+                name: "路線 A：惠比壽轉 JR 湘南新宿線（推薦）",
+                badge: "推薦",
+                badgeTone: "ok",
+                tags: ["約 52–55 分", "轉車 1 次", "IC 約 ¥750–¥794"],
+                note: "六本木站（東京 Metro 日比谷線，6 分）→ 惠比壽站轉「JR 湘南新宿線」→ 直達大宮站（約 32 分）。惠比壽轉車動線比新宿單純、不用繞大站。",
+                links: [
+                  { label: "🧭 全程導航（Remm→大宮站）", origin: "レム六本木", destination: "大宮駅", mode: "transit" },
+                  { label: "🚆 惠比壽 → 大宮站", origin: "恵比寿駅", destination: "大宮駅", mode: "transit" }
+                ]
+              },
+              {
+                name: "路線 B：上野轉 JR 上野東京線（備案）",
+                badge: "轉車單純",
+                badgeTone: "",
+                tags: ["約 60 分", "轉車 1 次", "IC 約 ¥740"],
+                note: "六本木站（東京 Metro 日比谷線）→ 上野站轉「JR 上野東京線（高崎線／東北本線）」→ 直達大宮站。",
+                links: [
+                  { label: "🚆 六本木 → 上野站", origin: "六本木駅", destination: "上野駅", mode: "transit" },
+                  { label: "🚆 上野 → 大宮站", origin: "上野駅", destination: "大宮駅", mode: "transit" }
+                ]
+              }
+            ]
+          }
+        ],
+        notes: [
+          { warn: false, text: "🕖 時間軸抓穩：07:40 離開房間退房寄大行李（10–15 分）→ 07:55 進站搭電車（約 55 分）→ 08:50–08:55 抵達大宮站找上車點。" },
+          { warn: true, text: "⚠️ 大宮站很大：務必提前跟朋友確認約在「西口」或「東口」（開車接人通常約西口圓環周邊較好臨停）。" }
+        ]
+      },
+      d3Drive: {
+        summary: "🚗 大宮 → 八ッ場 → 草津行車分段導航 ＆ 中途順停亮點",
+        groups: [
+          {
+            title: "🗺️ 分段 Google Maps 開車導航",
+            hint: "走關越道（渋川伊香保 IC 下）",
+            items: [
+              {
+                name: "第 1 段：大宮站 → 道の駅 八ッ場ふるさと館",
+                badge: "約 2–2.5 hr",
+                badgeTone: "",
+                tags: ["09:00 出發", "約 11:30–12:00 抵達"],
+                note: "從大宮站出發走關越道北上，渋川伊香保 IC 下後沿國道 145 號直達八ッ場湖畔。",
+                links: [
+                  { label: "🧭 開車 大宮→八ッ場", origin: "大宮駅", destination: "道の駅 八ッ場ふるさと館", mode: "driving" },
+                  { label: "📍 八ッ場ふるさと館", query: "道の駅 八ッ場ふるさと館" }
+                ]
+              },
+              {
+                name: "第 2 段：八ッ場 → 草津舘",
+                badge: "約 30–35 分",
+                badgeTone: "ok",
+                tags: ["預計 12:30–13:00 抵達"],
+                note: "從八ッ場順路直上草津，抵達先開到草津舘玄關卸行李（免費代客停車）。",
+                links: [
+                  { label: "🧭 開車 八ッ場→草津舘", origin: "道の駅 八ッ場ふるさと館", destination: "草津館 群馬県吾妻郡草津町草津419", mode: "driving" },
+                  { label: "🧭 大宮直達草津舘", origin: "大宮駅", destination: "草津館 群馬県吾妻郡草津町草津419", mode: "driving" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "⏸️ 中途順停「道の駅 八ッ場ふるさと館」必看",
+            hint: "不繞路休息點，上廁所＋伸展",
+            items: [
+              {
+                name: "Yショップ（現烤水壩咖哩麵包）",
+                tags: ["07:30–17:00"],
+                note: "店內現烤名物「ダムカレーパン（水壩咖哩麵包）」，當車上點心或墊胃超剛好。",
+                links: [{ label: "📍 八ッ場ふるさと館", query: "道の駅 八ッ場ふるさと館" }]
+              },
+              {
+                name: "免費八ッ場湖景天然足湯＆手湯",
+                tags: ["免費"],
+                note: "位於道の駅後方，邊泡天然溫泉足湯邊看八ッ場あがつま湖景，冬日伸展醒神。"
+              },
+              {
+                name: "八ッ場食堂（水壩咖哩）",
+                tags: ["10:30–15:00", "送水壩卡"],
+                note: "點水壩咖哩會送紀念水壩卡；但建議留胃進草津吃午餐與溫泉街小吃。"
+              }
+            ]
+          }
+        ],
+        notes: [
+          { warn: true, text: "⚠️ 確認雪胎（スタッドレス）：草津海拔約 1,200m，12 月底山路易積雪結冰，行前與朋友確認冬胎／雪鏈。" },
+          { warn: false, text: "🚗 12/26 為年末週六：關越道高坂 SA 一帶上午容易車多，全程加休息建議預抓 3.5–4 小時。" }
+        ]
+      },
+      d3Food: {
+        summary: "🍜 草津午餐 3 選 1・溫泉街散步美食 ＆ 熱乃湯冬季攻略",
+        groups: [
+          {
+            title: "🍽️ 午餐 3 選 1（建議 14:00 前吃完）",
+            hint: "晚上 18:00 吃草津舘懷石晚餐，留點胃空間",
+            items: [
+              {
+                name: "石臼挽蕎麦 三國家（みくにや）",
+                badge: "百年名店",
+                badgeTone: "ok",
+                tags: ["手打蕎麥"],
+                note: "自家石臼現磨手打蕎麥麵，招牌大木板「三國そば」很適合跟朋友分食，棉籽油炸天婦羅也強。",
+                links: [{ label: "📍 三國家 地圖", query: "石臼挽蕎麦 三國家 草津" }]
+              },
+              {
+                name: "湯川テラス（Yukawa Terrace）",
+                badge: "全日營業",
+                badgeTone: "",
+                tags: ["10:00–20:30", "足湯座位"],
+                note: "湯畑走 1 分、老舖奈良屋監修，不怕卡午休。推薦上州牛＋鮭魚卵釜飯、上州牛握壽司、寬烏龍麵。",
+                links: [{ label: "📍 湯川テラス 地圖", query: "湯川テラス 草津温泉" }]
+              },
+              {
+                name: "西の河原通邊走邊吃當午餐",
+                tags: ["彈性"],
+                note: "沿湯畑 → 西の河原通直接一路吃下方口袋名單小吃，時間最彈性。"
+              }
+            ]
+          },
+          {
+            title: "🍡 湯畑＆西の河原通散步美食口袋名單",
+            hint: "多數店家 17:00–19:00 前打烊",
+            items: [
+              {
+                name: "松むら饅頭",
+                tags: ["溫泉饅頭"],
+                note: "昭和初期創業老舖，現蒸黑糖皮＋細緻こしあん。",
+                links: [{ label: "📍 松むら饅頭", query: "松むら饅頭 草津" }]
+              },
+              {
+                name: "本家ちちや",
+                tags: ["雙色餡饅頭"],
+                note: "人氣白餡＋紅豆雙色內餡，很適合邊走邊吃。",
+                links: [{ label: "📍 本家ちちや", query: "本家ちちや 湯畑店 草津" }]
+              },
+              {
+                name: "草津温泉プリン（草津溫泉布丁）",
+                tags: ["打卡甜點"],
+                note: "招牌「夜の湯畑プリン」藍色果凍淋檸檬汁會變色。",
+                links: [{ label: "📍 草津溫泉布丁", query: "草津温泉プリン" }]
+              },
+              {
+                name: "草津ガラス蔵（草津玻璃藏）",
+                tags: ["溫泉蛋"],
+                note: "門口現煮半熟溫泉蛋，暖手又好吃。",
+                links: [{ label: "📍 草津玻璃藏", query: "草津ガラス蔵" }]
+              },
+              {
+                name: "やきとり静",
+                tags: ["炭火烤雞串"],
+                note: "湯畑旁現烤炭火串燒，軟骨雞肉丸超香。",
+                links: [{ label: "📍 やきとり静", query: "やきとり静 草津" }]
+              },
+              {
+                name: "だんべえ茶屋",
+                tags: ["地酒試飲"],
+                note: "提供上州＆信州地酒試飲組，愛喝日本酒超推。",
+                links: [{ label: "📍 だんべえ茶屋", query: "だんべえ茶屋 草津" }]
+              }
+            ]
+          },
+          {
+            title: "♨️ 熱乃湯「湯揉表演」冬季規則 ＆ 彈性大露天湯",
+            hint: "週六旺季建議提前排隊買票",
+            items: [
+              {
+                name: "熱乃湯「湯もみと踊り」ショー",
+                badge: "¥700",
+                badgeTone: "warn",
+                tags: ["下午 15:30／16:00／16:30", "僅現金／PayPay"],
+                note: "年末旺季可能加開 15:00。無網路預約，各場開演前 30 分窗口開賣（不收信用卡）；建議開演前 35–40 分排隊。",
+                links: [{ label: "📍 熱乃湯 地圖", query: "熱乃湯 草津温泉" }]
+              },
+              {
+                name: "西の河原露天風呂（彈性加碼）",
+                badge: "¥800",
+                badgeTone: "",
+                tags: ["冬季 09:00–20:00", "最終入場 19:30"],
+                note: "500㎡ 森林超大雪見露天溫泉，和旅館內湯體驗完全不同（時間夠才加）。",
+                links: [{ label: "📍 西の河原露天風呂", query: "西の河原露天風呂" }]
+              }
+            ]
+          }
+        ]
+      },
+      d3Night: {
+        summary: "✨ 湯畑冬日聖誕樹點燈 ＆ 溫泉街飯後微醺備案",
+        groups: [
+          {
+            title: "🎄 冬季限定點燈（17:00–24:00）",
+            hint: "草津舘出門即到，夜間務必全套保暖",
+            items: [
+              {
+                name: "湯畑ツリー＆イルミネーション 2026",
+                badge: "免費",
+                badgeTone: "ok",
+                tags: ["11/21–2/23", "17:00–24:00"],
+                note: "湯路廣場 13 公尺高、3 萬顆暖金色聖誕樹燈飾，搭配湯畑七彩蒸氣夜燈超夢幻。",
+                links: [{ label: "📍 湯路廣場", query: "草津温泉 湯路広場" }]
+              },
+              {
+                name: "光泉寺山門階梯（夜景俯瞰）",
+                tags: ["最佳拍點"],
+                note: "走上階梯往下俯瞰整個湯畑蒸氣與點燈全景。",
+                links: [{ label: "📍 光泉寺", query: "草津山 光泉寺" }]
+              }
+            ]
+          },
+          {
+            title: "🍶 飯後小酌備案（視體力彈性去）",
+            hint: "都在湯畑步行圈內",
+            items: [
+              {
+                name: "湯畑草菴 足湯カフェ／Bar",
+                tags: ["離草津舘 2 分"],
+                note: "邊泡暖腳足湯邊喝熱飲或微醺調酒，冬天超舒服。",
+                links: [{ label: "📍 湯畑草菴", query: "湯畑草菴 足湯カフェ" }]
+              },
+              {
+                name: "レトロ居酒屋 鮫鱈鯉（さめたらこい）",
+                tags: ["關東煮＋地酒"],
+                note: "在地人也愛的復古深夜居酒屋，氛圍濃厚。",
+                links: [{ label: "📍 鮫鱈鯉", query: "鮫鱈鯉 草津" }]
+              },
+              {
+                name: "やきとり居酒屋 香心（かざね）",
+                tags: ["質感串燒"],
+                note: "現烤伊達雞串燒、白レバー配地酒，環境有質感。",
+                links: [{ label: "📍 香心", query: "やきとり居酒屋 香心 草津" }]
+              }
+            ]
+          }
+        ]
+      },
+      d4Morning: {
+        summary: "🌿 裏草津文青區・必買伴手禮 ＆ 熱乃湯冬季上午場",
+        groups: [
+          {
+            title: "☕ 裏草津・地藏文青散步",
+            hint: "從湯畑步行 3–4 分，安靜有質感",
+            items: [
+              {
+                name: "顏湯（蒸臉溫泉）＆ 手洗乃湯",
+                badge: "免費",
+                badgeTone: "ok",
+                tags: ["裏草津地藏"],
+                note: "冬天溫熱蒸氣敷臉超舒服，又不用怕弄濕頭髮。",
+                links: [{ label: "📍 裏草津・地藏", query: "裏草津 地蔵" }]
+              },
+              {
+                name: "地藏咖啡「月の貌」",
+                tags: ["09:00–17:00"],
+                note: "木質文青空間，推薦巴斯克起司蛋糕或摩卡霜淇淋，悠閒收尾。",
+                links: [{ label: "📍 月の貌 地圖", query: "地蔵カフェ 月の貌 草津" }]
+              },
+              {
+                name: "光泉寺（白天全景）",
+                tags: ["湯畑俯瞰"],
+                note: "補拍白天的湯畑與溫泉街俯瞰視角。",
+                links: [{ label: "📍 光泉寺", query: "草津山 光泉寺" }]
+              }
+            ]
+          },
+          {
+            title: "🎁 上車前必買伴手禮清單",
+            hint: "湯畑周邊店家順路採買",
+            items: [
+              {
+                name: "湯之花（湯の花）・溫泉饅頭・花豆甘納豆・群馬地酒",
+                note: "草津天然結晶「湯之花」入浴劑最經典；現蒸饅頭推薦松むら或本家ちちや；也能帶支群馬地酒回東京塔景房喝。",
+                links: [{ label: "📍 湯畑周邊伴手禮", query: "草津温泉 湯畑 お土産" }]
+              }
+            ]
+          }
+        ],
+        notes: [
+          { warn: true, text: "⚠️ 熱乃湯冬季上午場（12–2 月）：為 10:00／10:30／11:00（無 09:30 場！）。若 12/26 未看，開演前 30 分現金／PayPay 窗口購票。" },
+          { warn: false, text: "🅿️ 草津舘退房 10:00 後可寄放行李於櫃檯，車輛免費停至 12:00（電話 0279-88-2027）。" }
+        ]
+      },
+      d4Return: {
+        summary: "🛣️ 返程關越道順停休息站（上里 SA／Pasar 三芳 PA）＆ 塞車提醒",
+        groups: [
+          {
+            title: "☕ 不繞路順停休息站",
+            hint: "13:00–13:30 出發，不繞去伊香保",
+            items: [
+              {
+                name: "上里 SA（上り）",
+                tags: ["關越道上行"],
+                note: "群馬＆埼玉限定點心、熱食、洗手間齊全，中段休息好站。",
+                links: [
+                  { label: "📍 上里 SA（上り）", query: "関越自動車道 上里サービスエリア 上り" },
+                  { label: "🧭 開車 草津舘→上里SA", origin: "草津館 群馬県吾妻郡草津町草津419", destination: "関越自動車道 上里サービスエリア 上り", mode: "driving" },
+                  { label: "🧭 開車 上里SA→Remm", origin: "関越自動車道 上里サービスエリア 上り", destination: "レム六本木", mode: "driving" }
+                ]
+              },
+              {
+                name: "Pasar 三芳 PA（上り）",
+                tags: ["大型商場型"],
+                note: "快到東京前最大的商場型休息站，伴手禮採買與咖啡選擇最豐富。",
+                links: [{ label: "📍 Pasar 三芳 PA（上り）", query: "Pasar三芳 上り" }]
+              }
+            ]
+          }
+        ],
+        notes: [
+          { warn: true, text: "⚠️ 12/27 週日下午＋年末返程：關越道上行（花園／坂戶西／鶴ヶ島／練馬）容易塞車，預抓 3.5–4.5 小時（約 17:00–18:00 抵東京）。" }
+        ]
+      }
+    };
+
     const DAY1_DINNER_OPTIONS = [
       { group: "original", groupTitle: "原有候選（已核對 12/24 週四營業）", groupHint: "Remm 六本木步行 2–4 分", area: "六本木・原候選", venue: "麺匠 竹虎 六本木店", cuisine: "拉麵", distance: "步行 3–4 分", hours: "週四至翌 09:00", hoursTone: "ok", mapQuery: "麺匠 竹虎 六本木店", note: "年中無休，最穩！不管多晚到都吃得到，有半包廂座位，坐完飛機吃很舒服。" },
       { group: "original", groupTitle: "原有候選（已核對 12/24 週四營業）", groupHint: "Remm 六本木步行 2–4 分", area: "六本木・原備案", venue: "AFURI 六本木交差點店", cuisine: "柚子鹽拉麵", distance: "步行 2 分", hours: "週四僅至 23:00", hoursTone: "warn", mapQuery: "AFURI 六本木交差点", note: "⚠️ 週日～週四只開到 23:00（週五六才開到 05:00），且全無現金支付（刷卡／Suica）。若 22:15 才入住會偏趕，視出關速度決定。" },
@@ -1685,13 +2010,13 @@
       { index: 5, item: "12/29行李", detail: "六本木退房帶行李至東京站寄放；逛完取行李往橫濱" },
       { index: 6, item: "東京站 → 關內", detail: "JR加轉乘約45–60分鐘估算，另留取行李及步行時間" },
       { index: 7, item: "12/25安排", detail: "約08:00出發豪德寺；下午市集、傍晚燈飾，20:30六松已訂" },
-      { index: 8, item: "12/26–27草津", detail: "朋友自駕、住草津舘（〒377-1711 群馬県吾妻郡草津町草津419，湯畑正前方）；含晚餐，入住14:00–17:00、晚餐18:00、早餐08:00、退房10:00；會合時間待補" },
+      { index: 8, item: "12/26–27草津", detail: "07:40 Remm 退房寄行李 → 07:55 搭車 → 09:00 大宮站會合朋友自駕（順停八ッ場ふるさと館）→ 住草津舘（〒377-1711 群馬県吾妻郡草津町草津419，晚餐 18:00、早餐 08:00、退房 10:00）；12/27 13:00–13:30 出發返東京（順停上里 SA／Pasar 三芳 PA）" },
       { index: 9, item: "12/28已訂位", detail: "TORI TOKYO EBISU 17:00；白天中目黑／代官山，晚餐後惠比壽花園廣場" },
       { index: 10, item: "橫濱住宿", detail: "OMO7：12/29、30兩晚，12/31退房；29日希望天亮拍飯店" },
       { index: 11, item: "12/31機場", detail: "約14:00–14:30取行李出發，預留年末交通及機場報到時間" },
       { index: 12, item: "六本木住宿", detail: "Remm：12/24、25、27、28四晚；12/26草津外宿，12/29退房" },
       { index: 13, item: "草津住宿與行李", detail: "12/26大件行李是否能隔夜寄放Remm需確認；草津舘免費停車9台，抵達先開至玄關卸行李由工作人員移車，退房後可停至12:00" },
-      { index: 14, item: "草津湯揉表演", detail: "暫排12/26 16:00；場次及購票方式待核對，來不及改27日上午" },
+      { index: 14, item: "草津湯揉表演", detail: "冬季場次上午 10:00/10:30/11:00、下午 15:30/16:00/16:30（¥700，無網訂，開演前 30 分現場現金／PayPay 購票）；暫排 12/26 16:00，來不及改 12/27 上午" },
       { index: 15, item: "12/27晚餐", detail: "新宿熱情荷爾蒙目前20:00已訂；希望改19:00，未改訂前以20:00為準" },
       { index: 16, item: "東京鐵塔拍照", detail: "暫放27日晚餐後，Shiba Park Area 4；視回程時間與體力決定" },
       { index: 17, item: "時間使用方式", detail: "2026/12/12更新。已訂餐廳標示固定時間，其餘時段為暫定估算" },
@@ -1707,9 +2032,9 @@
     const CHECKLIST_ITEMS = [
       { id: "c1", day: "12/24・全行程", title: "核對年底期間市集、燈飾、餐廳與酒吧營業時間", detail: "12/24 週四六本木竹虎（至09:00）、AFURI（至23:00、全無現金）、BAR Mijas（至03:00）已核對；其餘年末營業持續留意" },
       { id: "c2", day: "12/26", title: "核對草津舘（草津館）訂房方案的供餐與入住時間", detail: "已補訂單：編號 22315097505963／電話 0279-88-2027，一泊二食、入住 17:00、退房 10:00（官網標準晚餐 18:00、早餐 08:00）" },
-      { id: "c3", day: "12/26", title: "確認 12/26 與日本朋友自駕出發的會合時間", detail: "上午從東京出發往草津，順路可停八ッ場休息" },
+      { id: "c3", day: "12/26", title: "確認 12/26 大宮站會合出口與朋友雪胎（已約 09:00）", detail: "07:40 Remm 退房寄行李 → 07:55 搭電車（惠比壽轉湘南新宿線）→ 09:00 大宮站會合；行前確認西口／東口上車點與車輛雪胎（スタッドレス）" },
       { id: "c4", day: "12/26", title: "確認 12/26 大件行李寄放 Remm 六本木尺寸件數", detail: "住宿總表已記載：12/26 退房至 12/27 再入住可免費寄放過夜（預計兩個 29 吋行李箱）" },
-      { id: "c5", day: "12/26–27", title: "核對草津熱乃湯「湯揉表演」場次與購票方式", detail: "暫排 12/26 16:00，若來不及則改 12/27 上午" },
+      { id: "c5", day: "12/26–27", title: "核對草津熱乃湯「湯揉表演」場次與購票方式", detail: "已核對冬季場次：上午 10:00/10:30/11:00、下午 15:30/16:00/16:30（¥700，無網訂，開演前 30 分現場現金／PayPay 購票，年末可能加開 15:00）；暫排 12/26 16:00，來不及改 12/27 上午" },
       { id: "c6", day: "12/27", title: "確認「新宿熱情荷爾蒙」是否改訂至 19:00（目前 20:00・5人）", detail: "另確認飯後芝公園 4 號地拍鐵塔體力" },
       { id: "c7", day: "12/28", title: "補齊 TORI TOKYO EBISU 餐廳門牌地址", detail: "已補確認信：預約編號 NXPW3FMVCW（17:00–19:00、2名吧台禁煙、おまかせ ¥7,700/人＋座位費 ¥550）" },
       { id: "c8", day: "12/28", title: "挑選中目黑／代官山午餐與咖啡店家（彈性）", detail: "兩區可擇一重點逛，避免排太滿" },
@@ -1921,6 +2246,60 @@
       `;
     }
 
+    function renderSectionedDrawerHtml(drawerKey) {
+      const cfg = KUSATSU_DRAWERS[drawerKey];
+      if (!cfg) return "";
+
+      const groupsHtml = (cfg.groups || []).map(g => {
+        const itemsHtml = (g.items || []).map(item => `
+          <div class="drawer-item">
+            <div class="drawer-item-top">
+              <span class="drawer-item-name">${escapeHtml(item.name)}</span>
+              <div class="drawer-item-meta">
+                ${item.badge ? `<span class="drawer-tag ${item.badgeTone || ""}">${escapeHtml(item.badge)}</span>` : ""}
+                ${(item.tags || []).map(t => `<span class="drawer-tag">${escapeHtml(t)}</span>`).join("")}
+              </div>
+            </div>
+            ${item.note ? `<div class="drawer-item-note">${escapeHtml(item.note)}</div>` : ""}
+            ${(item.links && item.links.length) ? `
+              <div class="action-row">
+                ${item.links.map(l => {
+                  const href = l.url ? l.url : (l.query ? mapsUrl(l.query) : mapsDirUrl(l.origin, l.destination, l.mode));
+                  return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="act-link">${escapeHtml(l.label)} ↗</a>`;
+                }).join("")}
+              </div>
+            ` : ""}
+          </div>
+        `).join("");
+
+        return `
+          <div class="drawer-group">
+            <div class="drawer-group-title">${escapeHtml(g.title)} ${g.hint ? `<span class="drawer-group-hint">${escapeHtml(g.hint)}</span>` : ""}</div>
+            <div class="drawer-list">${itemsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      const notesHtml = (cfg.notes && cfg.notes.length) ? `
+        <div class="drawer-group">
+          <div class="drawer-group-title">📌 注意事項</div>
+          <div class="route-notes">
+            ${cfg.notes.map(n => `<div class="${n.warn ? "note-alert" : "route-note-line"}">${escapeHtml(n.text)}</div>`).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      return `
+        <details class="candidate-drawer">
+          <summary>
+            <span>${escapeHtml(cfg.summary)}</span>
+            <span class="drawer-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="drawer-body">${groupsHtml}${notesHtml}</div>
+        </details>
+      `;
+    }
+
     function renderDay1DinnerDrawerHtml() {
       const groupOrder = ["original", "roppongi", "tokyo"];
       const groupsHtml = groupOrder.map(key => {
@@ -2049,6 +2428,7 @@
                 ` : ""}
                 ${extra ? `<div class="note-box ${isExpanded ? "" : "hidden"}" data-note-box="${row.id}">${formatNoteBoxHtml(row.note)}</div>` : ""}
                 ${row.hasGotokujiRouteDrawer ? renderGotokujiRouteDrawerHtml() : ""}
+                ${row.drawerKey ? renderSectionedDrawerHtml(row.drawerKey) : ""}
                 ${row.hasDay1DinnerDrawer ? renderDay1DinnerDrawerHtml() : ""}
               </div>
             </div>
