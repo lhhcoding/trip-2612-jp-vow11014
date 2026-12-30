@@ -2983,7 +2983,30 @@
       { id: "p30", tag: "防摔", title: "手機掛繩", detail: "冬天戴手套拍照／拿車票超防摔" }
     ];
 
-    let selectedDay = "all";
+    function getTodayMmDd() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Tokyo",
+          month: "2-digit",
+          day: "2-digit"
+        }).formatToParts(new Date());
+        const m = parts.find(p => p.type === "month")?.value;
+        const d = parts.find(p => p.type === "day")?.value;
+        if (m && d) return `${m}/${d}`;
+      } catch (e) {}
+      const now = new Date();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${m}/${d}`;
+    }
+
+    function getDefaultSelectedDay() {
+      const todayMmDd = getTodayMmDd();
+      const match = DAYS_META.find(d => d.iso === todayMmDd);
+      return match ? match.day : "all";
+    }
+
+    let selectedDay = getDefaultSelectedDay();
     let itineraryFilter = "all";
     let showAllItineraryNotes = false;
     const expandedItineraryIds = new Set();
@@ -3015,13 +3038,6 @@
 
     function mapsDirUrl(origin, destination, mode = "transit") {
       return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=${encodeURIComponent(mode)}`;
-    }
-
-    function getTodayMmDd() {
-      const now = new Date();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${m}/${d}`;
     }
 
     function getTransportIcon(transport) {
@@ -3090,6 +3106,10 @@
       }).join("");
 
       container.innerHTML = allPill + pills;
+      const activePill = container.querySelector(".day-pill.active");
+      if (activePill && typeof activePill.scrollIntoView === "function") {
+        activePill.scrollIntoView({ inline: "center", block: "nearest" });
+      }
       container.querySelectorAll(".day-pill").forEach(btn => {
         btn.addEventListener("click", () => {
           const val = btn.getAttribute("data-day");
